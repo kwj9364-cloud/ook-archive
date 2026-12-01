@@ -164,14 +164,26 @@
       border-left: 1px solid var(--border-subtle);
       border-right: 1px solid var(--border-subtle);
       overflow: hidden;
-      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-radius 0.28s ease, filter 0.28s ease;
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-radius 0.28s ease;
       transform-origin: center top;
     }
 
     body.modal-open #app-container {
-      transform: scale(0.972);
+      transform: scale(0.975);
       border-radius: 22px;
-      filter: brightness(0.94);
+    }
+
+    /* 라이트박스 열림 시 뒤쪽 레이어 GPU 합성 및 블러 중복 해제 (iOS Safari 크래시 방지) */
+    body.lightbox-open #app-container {
+      transform: none;
+      border-radius: 0;
+    }
+    body.lightbox-open .modal-overlay {
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+    body.lightbox-open #diary-sheet {
+      visibility: hidden;
     }
 
     main {
@@ -421,9 +433,7 @@
       position: absolute;
       bottom: 5px;
       right: 5px;
-      background: rgba(0,0,0,0.52);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
+      background: rgba(0, 0, 0, 0.68);
       color: #fff;
       font-size: 0.62rem;
       font-weight: 700;
@@ -483,9 +493,15 @@
       font-size: 0.9rem;
       font-weight: 600;
       color: var(--text-main);
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+    }
+    .schedule-card-mini .sch-title-text {
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
+      min-width: 0;
     }
     .dday-badge {
       font-size: 0.72rem;
@@ -550,7 +566,7 @@
       overflow-x: auto;
       scroll-snap-type: x mandatory;
       gap: 14px;
-      padding: 4px 2px 10px;
+      padding: 4px 2px 12px;
       scrollbar-width: none;
     }
     #cal-timeline-feed.layout-photobook::-webkit-scrollbar { display: none; }
@@ -560,20 +576,20 @@
       justify-content: center;
       align-items: center;
       gap: 6px;
-      padding: 4px 0 2px;
+      margin-top: 2px;
     }
     .photobook-dot {
       width: 6px;
       height: 6px;
-      border-radius: 99px;
+      border-radius: 50%;
       background: var(--text-sub);
       opacity: 0.28;
-      transition: all 0.2s ease;
+      transition: transform 0.18s ease, opacity 0.18s ease, background-color 0.18s ease;
     }
     .photobook-dot.active {
-      width: 16px;
       background: var(--text-main);
-      opacity: 0.9;
+      opacity: 1;
+      transform: scale(1.25);
     }
 
     .cal-timeline-card {
@@ -661,6 +677,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 6px 10px;
     }
     .cal-card-date-label {
       font-size: 0.85rem;
@@ -669,6 +687,8 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
     .badge-wrap {
       display: flex;
@@ -799,16 +819,20 @@
       object-fit: cover;
     }
 
-    /* Diary Read View: Auto Collage Grid, Metadata Spec Bar & Backlinks */
+    /* Diary Read View: Spacious Editorial Layout & Full-Bleed Collage */
     .diary-read-container {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 20px;
+      padding-bottom: 24px;
+    }
+    #diary-read-gallery-wrap {
+      margin: 0 -20px;
     }
     .editorial-collage-grid {
       display: grid;
-      gap: 5px;
-      border-radius: 18px;
+      gap: 3px;
+      border-radius: 0;
       overflow: hidden;
       background: var(--card-inner);
     }
@@ -820,30 +844,30 @@
     }
     .editorial-collage-grid.cols-3 {
       grid-template-columns: 1.35fr 1fr;
-      grid-template-rows: repeat(2, 145px);
+      grid-template-rows: repeat(2, 165px);
     }
     .editorial-collage-grid.cols-3 .ec-tile:first-child {
       grid-row: span 2;
     }
     .editorial-collage-grid.cols-4 {
       grid-template-columns: repeat(2, 1fr);
-      grid-template-rows: repeat(2, 150px);
+      grid-template-rows: repeat(2, 170px);
     }
     .ec-tile {
       position: relative;
       width: 100%;
       height: 100%;
-      min-height: 155px;
+      min-height: 175px;
       overflow: hidden;
       cursor: zoom-in;
       background: var(--card-inner);
     }
     .editorial-collage-grid.cols-1 .ec-tile {
-      min-height: 240px;
-      max-height: 360px;
+      min-height: 265px;
+      max-height: 400px;
     }
     .editorial-collage-grid.cols-1.ratio-original .ec-tile {
-      max-height: 440px;
+      max-height: 460px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -856,7 +880,7 @@
     }
     .editorial-collage-grid.cols-1.ratio-original .ec-tile img {
       height: auto;
-      max-height: 440px;
+      max-height: 460px;
       object-fit: contain;
     }
     .ec-more-overlay {
@@ -1046,9 +1070,7 @@
       width: 30px;
       height: 30px;
       border-radius: 50%;
-      background: rgba(0, 0, 0, 0.45);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
+      background: rgba(0, 0, 0, 0.62);
       color: #fff;
       border: none;
       display: flex;
@@ -1089,28 +1111,48 @@
       gap: 6px;
       align-items: center;
     }
+    .diary-read-mood-strip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 1.05rem;
+      padding: 3px 9px;
+      border-radius: 9px;
+      background: var(--pill-bg);
+      border: 1px solid var(--border-subtle);
+      letter-spacing: 1px;
+    }
     .diary-read-essay-box {
       background: transparent;
       border: none;
-      border-top: 1px solid var(--border-subtle);
-      border-bottom: 1px solid var(--border-subtle);
       border-radius: 0;
-      padding: 18px 4px;
-      font-size: 0.98rem;
+      padding: 18px 4px 22px;
+      font-size: 1.04rem;
       font-weight: 500;
-      line-height: 1.78;
+      line-height: 1.9;
+      letter-spacing: -0.2px;
       color: var(--text-main);
       white-space: pre-wrap;
       word-break: break-word;
       user-select: text;
       -webkit-user-select: text;
     }
+    .diary-read-colophon {
+      text-align: center;
+      font-family: "Space Mono", monospace;
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--text-sub);
+      opacity: 0.55;
+      padding: 10px 0 4px;
+    }
 
-    /* Fullscreen Lightbox */
+    /* Fullscreen Lightbox (iOS 메모리 경량화 단일 뷰어) */
     .photo-lightbox-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.94);
+      background: #000000;
       z-index: 2000;
       display: none;
       flex-direction: column;
@@ -1118,6 +1160,11 @@
       align-items: center;
     }
     .photo-lightbox-overlay.active { display: flex; }
+    .photo-lightbox-overlay .gallery-nav-arrow {
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      background: rgba(255, 255, 255, 0.16);
+    }
     .lightbox-top-bar {
       position: absolute;
       top: 0;
@@ -1150,30 +1197,22 @@
       font-size: 1rem;
       cursor: pointer;
     }
-    .lightbox-scroller {
+    .lightbox-stage {
       width: 100%;
       height: 100%;
-      display: flex;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      scrollbar-width: none;
-    }
-    .lightbox-scroller::-webkit-scrollbar { display: none; }
-    .lightbox-slide {
-      flex: 0 0 100%;
-      width: 100%;
-      height: 100%;
-      scroll-snap-align: start;
+      position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 20px;
+      touch-action: pan-y;
     }
-    .lightbox-slide img {
+    .lightbox-stage img {
       max-width: 100%;
       max-height: 85vh;
       object-fit: contain;
       border-radius: 10px;
+      display: block;
     }
 
     /* Timeline / Archive Tab */
@@ -1225,8 +1264,7 @@
     .showcase-top-row, .showcase-bottom { position: relative; z-index: 2; }
     .showcase-top-row { display: flex; justify-content: space-between; align-items: center; }
     .showcase-badge {
-      background: rgba(255,255,255,0.22);
-      backdrop-filter: blur(6px);
+      background: rgba(0, 0, 0, 0.56);
       color: #fff;
       font-size: 0.65rem;
       font-weight: 800;
@@ -1277,11 +1315,11 @@
     }
     .archive-visual img { width: 100%; height: 100%; object-fit: cover; }
     .archive-content { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-    .archive-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
-    .archive-tag-group { display: flex; align-items: center; gap: 5px; }
-    .archive-tag { font-size: 0.68rem; font-weight: 800; padding: 2px 7px; border-radius: 7px; background: var(--pill-bg); color: var(--accent-blue); }
-    .archive-rating-pill { font-size: 0.7rem; font-weight: 700; color: #f59e0b; }
-    .archive-actions { display: flex; gap: 4px; }
+    .archive-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px 8px; margin-bottom: 4px; }
+    .archive-tag-group { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; min-width: 0; }
+    .archive-tag { font-size: 0.68rem; font-weight: 800; padding: 2px 7px; border-radius: 7px; background: var(--pill-bg); color: var(--accent-blue); white-space: nowrap; }
+    .archive-rating-pill { font-size: 0.7rem; font-weight: 700; color: #f59e0b; white-space: nowrap; }
+    .archive-actions { display: flex; gap: 4px; flex-shrink: 0; margin-left: auto; }
     .archive-actions button {
       width: 26px;
       height: 26px;
@@ -1713,9 +1751,7 @@
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.45);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
+      background: rgba(0, 0, 0, 0.54);
       z-index: 1000;
       display: none;
       justify-content: center;
@@ -1731,6 +1767,7 @@
       max-height: 90vh;
       max-height: 90dvh;
       overflow-y: auto;
+      overflow-x: hidden;
       display: flex;
       flex-direction: column;
       gap: 14px;
@@ -1739,8 +1776,11 @@
       transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
     }
     #diary-sheet {
-      min-height: 88vh;
-      min-height: 88dvh;
+      min-height: 92vh;
+      min-height: 92dvh;
+      max-height: 95vh;
+      max-height: 95dvh;
+      gap: 18px;
     }
     #diary-edit-view {
       padding-bottom: 120px;
@@ -1787,62 +1827,71 @@
       line-height: 1.15;
     }
 
-    /* Shimmer Skeleton Loading for Images */
-    @keyframes imgShimmer {
-      0% { background-position: -200% 0; }
-      100% { background-position: 200% 0; }
-    }
-    .cal-cell.has-thumb,
-    .cal-card-single-photo,
-    .cal-card-photo-scroller,
-    .diary-read-gallery-outer,
-    .collage-tile,
-    .wlog-thumb-box,
-    .archive-visual,
-    .showcase-card,
-    .search-result-thumb,
-    .ticket-poster-wrap {
-      background-image: linear-gradient(90deg, var(--card-inner) 25%, rgba(150, 150, 160, 0.14) 50%, var(--card-inner) 75%);
-      background-size: 200% 100%;
-      animation: imgShimmer 1.6s infinite linear;
-    }
-    .cal-cell.has-thumb img,
-    .cal-card-single-photo img,
-    .cal-card-photo-slide img,
-    .diary-read-slide img,
-    .collage-tile img,
-    .wlog-thumb-box img,
-    .archive-visual img,
-    .showcase-bg-img,
-    .search-result-thumb img,
-    .ticket-poster-wrap img {
-      opacity: 0;
-      transition: opacity 0.28s ease;
-    }
-    .img-loaded {
-      opacity: 1 !important;
-    }
-
     .sheet-header { 
       display: flex; 
       justify-content: space-between; 
       align-items: center; 
+      gap: 10px;
       min-height: 36px;
     }
-    .sheet-header-title-box { 
-      display: flex; 
-      align-items: center; 
-      gap: 8px; 
-      flex: 1; 
-      min-width: 0;
+    /* 일기 모달 전용 에디토리얼 2단 헤더 */
+    .diary-header-2row {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-subtle);
     }
-    .sheet-header h3 { 
-      font-size: 1.08rem; 
-      font-weight: 700; 
-      color: var(--text-main);
+    .diary-header-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      min-height: 32px;
+    }
+    .diary-header-issue-tag {
+      font-family: "Space Mono", monospace;
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--text-sub);
+      text-transform: uppercase;
+    }
+    .diary-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .diary-header-date-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 2px 0;
+    }
+    .diary-editorial-headline {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      flex: 1;
+      min-width: 0;
+      text-align: center;
+    }
+    .diary-editorial-headline .editorial-date-kicker {
+      font-size: 0.66rem;
+      letter-spacing: 0.9px;
+      color: var(--accent-blue);
+    }
+    .diary-editorial-headline .editorial-date-main {
+      font-family: var(--display-font);
+      font-size: 1.42rem;
+      font-weight: 900;
+      letter-spacing: -0.6px;
+      line-height: 1.15;
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
     .day-shift-btn, .sheet-close-btn {
       width: 34px;
@@ -2103,9 +2152,7 @@
     .ticket-modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.68);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      background: rgba(0, 0, 0, 0.74);
       z-index: 1000;
       display: none;
       justify-content: center;
@@ -2212,7 +2259,8 @@
       transition: transform 0.15s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.2s ease;
     }
     .fab-today-write:active { transform: scale(0.9); }
-    .fab-today-write.hidden-fab {
+    .fab-today-write.hidden-fab,
+    body.modal-open .fab-today-write {
       opacity: 0;
       pointer-events: none;
       transform: scale(0.85);
@@ -2222,9 +2270,7 @@
     nav.bottom-nav {
       width: 100%;
       flex-shrink: 0;
-      background: var(--nav-glass);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
+      background: var(--bg);
       border-top: 1px solid var(--border-subtle);
       display: flex;
       justify-content: center;
@@ -2521,12 +2567,12 @@
         </div>
 
         <div class="matrix-board-box">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-            <div>
-              <div style="font-size:1.05rem; font-weight:800;" id="matrix-year-title">2026 LIFE MATRIX</div>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <div style="min-width:0; flex:1;">
+              <div style="font-size:1.02rem; font-weight:800; line-height:1.2;" id="matrix-year-title">2026 LIFE MATRIX</div>
               <span style="font-size:0.74rem; color:var(--accent-blue); font-weight:600;" id="matrix-recorded-count">0일 기록됨</span>
             </div>
-            <div class="matrix-mode-toggle">
+            <div class="matrix-mode-toggle" style="flex-shrink:0;">
               <button type="button" class="matrix-mode-btn active" id="btn-matrix-grass" onclick="setYearlyMatrixMode('grass')">잔디</button>
               <button type="button" class="matrix-mode-btn" id="btn-matrix-photo" onclick="setYearlyMatrixMode('photo')">포토</button>
             </div>
@@ -2574,7 +2620,7 @@
   </button>
 </div>
 
-<!-- [풀스크린 라이트박스] 사진 원본 비율 확대 뷰어 -->
+<!-- [풀스크린 라이트박스] iOS 메모리 경량화 단일 뷰어 -->
 <div class="photo-lightbox-overlay" id="photo-lightbox" onclick="closePhotoLightbox()">
   <div class="lightbox-top-bar" onclick="event.stopPropagation()">
     <span class="lightbox-counter" id="lightbox-counter">1 / 1</span>
@@ -2582,39 +2628,43 @@
   </div>
   <button type="button" class="gallery-nav-arrow prev" id="lb-prev-btn" onclick="event.stopPropagation(); scrollPhotoLightbox(-1)" style="width:38px; height:38px;"><i class="fa-solid fa-chevron-left"></i></button>
   <button type="button" class="gallery-nav-arrow next" id="lb-next-btn" onclick="event.stopPropagation(); scrollPhotoLightbox(1)" style="width:38px; height:38px;"><i class="fa-solid fa-chevron-right"></i></button>
-  <div class="lightbox-scroller" id="lightbox-scroller" onclick="event.stopPropagation()" onscroll="updateLightboxCounter()"></div>
+  <div class="lightbox-stage" id="lightbox-stage" onclick="event.stopPropagation()">
+    <img id="lightbox-active-img" decoding="async" alt="확대 사진">
+    <span class="film-date-stamp" id="lightbox-date-stamp" style="bottom:28px; right:24px; font-size:0.9rem;"></span>
+  </div>
 </div>
 
 <!-- [모달 1] 일기 열람 및 작성 모달 -->
 <div class="modal-overlay" id="diary-modal" onclick="closeDiaryModal()">
   <div class="bottom-sheet" id="diary-sheet" onclick="event.stopPropagation()">
     <div class="sheet-grabber-wrap"><div class="sheet-grabber-bar"></div></div>
-    <div class="sheet-header">
-      <div class="sheet-header-title-box">
+    <div class="diary-header-2row">
+      <div class="diary-header-top-row">
+        <span class="diary-header-issue-tag">DAILY ARCHIVE</span>
+        <div class="diary-header-actions">
+          <button class="fav-heart-btn" id="btn-diary-fav" onclick="toggleDiaryFavorite()" title="즐겨찾기"><i class="fa-regular fa-heart"></i></button>
+          <button class="circle-icon-btn" id="btn-switch-to-edit" style="width: 34px; height: 34px; display: none;" onclick="switchDiaryModalMode('edit')" title="수정"><i class="fa-solid fa-pen"></i></button>
+          <button class="circle-icon-btn" style="width: 34px; height: 34px;" onclick="openScheduleModalFromDiary()" title="일정 관리"><i class="fa-regular fa-calendar-plus"></i></button>
+          <button class="sheet-close-btn" onclick="closeDiaryModal()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+      </div>
+      <div class="diary-header-date-nav">
         <button class="day-shift-btn" onclick="navigateDay(-1)"><i class="fa-solid fa-chevron-left"></i></button>
-        <div class="editorial-date-stack" id="diary-sheet-title">
-          <span class="editorial-date-kicker">TUESDAY · NOV 10, 2026</span>
-          <span class="editorial-date-main">11월 10일 (화)</span>
+        <div class="diary-editorial-headline">
+          <span class="editorial-date-kicker" id="diary-date-kicker">TUESDAY · NOV 10, 2026</span>
+          <span class="editorial-date-main" id="diary-date-main">11월 10일 (화)</span>
         </div>
         <button class="day-shift-btn" onclick="navigateDay(1)"><i class="fa-solid fa-chevron-right"></i></button>
-      </div>
-      <div style="display: flex; align-items: center; gap: 6px;">
-        <button class="fav-heart-btn" id="btn-diary-fav" onclick="toggleDiaryFavorite()" title="즐겨찾기"><i class="fa-regular fa-heart"></i></button>
-        <button class="btn-header-edit" id="btn-switch-to-edit" onclick="switchDiaryModalMode('edit')" style="display: none;">
-          <i class="fa-solid fa-pen"></i> 수정
-        </button>
-        <button class="circle-icon-btn" style="width: 34px; height: 34px;" onclick="openScheduleModalFromDiary()" title="일정 관리"><i class="fa-regular fa-calendar-plus"></i></button>
-        <button class="sheet-close-btn" onclick="closeDiaryModal()"><i class="fa-solid fa-xmark"></i></button>
       </div>
     </div>
 
     <!-- [VIEW 1] 감성 일기장 열람(Read) 화면 -->
     <div id="diary-read-view" class="diary-read-container" style="display: none;">
       <div id="diary-read-gallery-wrap"></div>
-      <div id="diary-read-spec-strip"></div>
       <div class="diary-read-meta-row" id="diary-read-meta"></div>
       <div class="diary-read-essay-box" id="diary-read-essay"></div>
       <div id="diary-read-backlinks"></div>
+      <div class="diary-read-colophon" id="diary-read-colophon">— OOK ARCHIVE —</div>
       <button type="button" class="btn-read-quick-edit" onclick="switchDiaryModalMode('edit')">
         <i class="fa-solid fa-pen"></i> 이 기록 수정하기
       </button>
@@ -3020,6 +3070,7 @@
   let inspectorSelectedDate = '';
   let currentDiaryModalMode = 'read';
   let currentLightboxPhotos = [];
+  let currentLightboxIndex = 0;
   let diaryDeleteConfirmTimer = null;
   let pendingDeleteArchiveId = null;
   let archiveDeleteTimer = null;
@@ -3039,13 +3090,6 @@
   const DAY_LABELS = ['일', '월', '화', '수', '목', '금', '토'];
   const DAY_ENG = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
   const DAY_FULL_ENG = ['SUNDAY', 'MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY'];
-
-  // 이미지 로딩 완료 시 스켈레톤에서 부드럽게 페이드인
-  document.addEventListener('load', (e) => {
-    if (e.target && e.target.tagName === 'IMG') {
-      e.target.classList.add('img-loaded');
-    }
-  }, true);
 
   function safeSaveLocal() {
     try {
@@ -3113,7 +3157,14 @@
     return document.body.classList.contains('modal-open');
   }
 
-  // Firebase 실시간 동기화 리스너 (모달 편집 중 강제 덮어쓰기 충돌 방지)
+  function renderActiveTabOnly() {
+    if (currentActiveTab === 'calendar') renderCalendar();
+    else if (currentActiveTab === 'timeline') renderArchive();
+    else if (currentActiveTab === 'tasks') renderTasks();
+    else if (currentActiveTab === 'overview') renderCurrentOverviewView();
+  }
+
+  // Firebase 실시간 동기화 리스너 (모달 편집 중 강제 덮어쓰기 충돌 방지 + 활성 탭만 지연 렌더링)
   if (dbRef) {
     dbRef.on('value', (snapshot) => {
       const data = snapshot.val();
@@ -3133,10 +3184,7 @@
       safeSaveLocal();
 
       if (!isAnyModalOpen()) {
-        renderCalendar();
-        renderArchive();
-        renderTasks();
-        renderCurrentOverviewView();
+        renderActiveTabOnly();
       }
 
       const ind = document.getElementById('sync-indicator');
@@ -3148,74 +3196,65 @@
     });
   }
 
-  function syncLocalToFirebase(isManual = false) {
-    if (isRemoteUpdating || !dbRef) return;
+  function syncLocalToFirebase(showFeedback = false) {
+    if (!dbRef || isRemoteUpdating) return;
     const ind = document.getElementById('sync-indicator');
+    const statusTxt = document.getElementById('cloud-status-text');
     if (ind) ind.classList.add('syncing');
+    if (statusTxt && showFeedback) statusTxt.innerText = '동기화 중...';
 
-    const payload = {
-      updatedAt: Date.now(),
+    dbRef.set({
       diaries: diaryStore,
       archives: archiveStore,
       tasks: taskStore,
       schedules: scheduleStore,
       userBadges: userBadgePool,
-      userEmojis: userEmojiPool
-    };
-
-    dbRef.set(payload)
-      .then(() => {
-        if (ind) setTimeout(() => ind.classList.remove('syncing'), 400);
-      })
-      .catch(err => {
-        console.error("Firebase Sync Error:", err);
-      });
-  }
-
-  function compressImage(file, maxWidth = 1280, quality = 0.85) {
-    return new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.readAsDataURL(file);
-      reader.onload = ev => {
-        const img = new Image();
-        img.src = ev.target.result;
-        img.onload = () => {
-          let width = img.width;
-          let height = img.height;
-          if (width > maxWidth) {
-            height = Math.round((height * maxWidth) / width);
-            width = maxWidth;
-          }
-          const canvas = document.createElement('canvas');
-          canvas.width = width;
-          canvas.height = height;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, width, height);
-          resolve(canvas.toDataURL('image/jpeg', quality));
-        };
-        img.onerror = reject;
-      };
-      reader.onerror = reject;
+      userEmojis: userEmojiPool,
+      updatedAt: Date.now()
+    }).then(() => {
+      if (ind) ind.classList.remove('syncing');
+      if (statusTxt) statusTxt.innerText = showFeedback ? '동기화 완료!' : '연결됨';
+      if (showFeedback) {
+        triggerHaptic(8);
+        setTimeout(() => { if (statusTxt) statusTxt.innerText = '연결됨'; }, 2000);
+      }
+    }).catch(err => {
+      console.error('Firebase Sync Error:', err);
+      if (ind) ind.classList.remove('syncing');
+      if (statusTxt) statusTxt.innerText = '오프라인 저장됨';
     });
   }
 
-  function formatYMD(d) {
-    const y = d.getFullYear();
-    const m = String(d.getMonth() + 1).padStart(2, '0');
-    const day = String(d.getDate()).padStart(2, '0');
-    return `${y}-${m}-${day}`;
-  }
-
-  function calcDday(targetDateStr) {
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-    const [y, m, d] = targetDateStr.split('-').map(Number);
-    const target = new Date(y, m - 1, d);
-    target.setHours(0, 0, 0, 0);
-    const diffDays = Math.round((target - today) / (1000 * 60 * 60 * 24));
-    if (diffDays === 0) return 'D-Day';
-    if (diffDays > 0) return `D-${diffDays}`;
-    return `D+${Math.abs(diffDays)}`;
+  function compressImage(file, maxSize = 1280, quality = 0.85) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          let w = img.width;
+          let h = img.height;
+          if (w > maxSize || h > maxSize) {
+            if (w > h) {
+              h = Math.round((h * maxSize) / w);
+              w = maxSize;
+            } else {
+              w = Math.round((w * maxSize) / h);
+              h = maxSize;
+            }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          resolve(canvas.toDataURL('image/jpeg', quality));
+        };
+        img.onerror = reject;
+        img.src = e.target.result;
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
   }
 
   function applyTheme(theme) {
@@ -3223,30 +3262,21 @@
     document.body.classList.remove('theme-dark', 'theme-sepia');
     if (theme === 'dark') document.body.classList.add('theme-dark');
     else if (theme === 'sepia') document.body.classList.add('theme-sepia');
-    document.querySelectorAll('[id^="theme-btn-"]').forEach(btn => btn.classList.remove('active'));
-    const activeBtn = document.getElementById(`theme-btn-${theme}`);
-    if (activeBtn) activeBtn.classList.add('active');
 
-    const themeColors = { light: '#fafafa', dark: '#111113', sepia: '#f6f2e9' };
+    ['light', 'dark', 'sepia'].forEach(t => {
+      const btn = document.getElementById(`theme-btn-${t}`);
+      if (btn) btn.classList.toggle('active', t === theme);
+    });
     const metaTheme = document.querySelector('meta[name="theme-color"]');
-    if (metaTheme) metaTheme.setAttribute('content', themeColors[theme] || '#fafafa');
+    if (metaTheme) {
+      metaTheme.setAttribute('content', theme === 'dark' ? '#111113' : (theme === 'sepia' ? '#f6f2e9' : '#fafafa'));
+    }
   }
 
   function setAppTheme(theme) {
     triggerHaptic(6);
-    applyTheme(theme);
     try { localStorage.setItem('min_theme', theme); } catch (e) {}
-  }
-
-  function openTodayDiaryQuick() {
-    triggerHaptic(8);
-    const today = new Date();
-    const todayStr = formatYMD(today);
-    if (viewDate.getFullYear() !== today.getFullYear() || viewDate.getMonth() !== today.getMonth()) {
-      viewDate = new Date(today.getFullYear(), today.getMonth(), 1);
-      renderCalendar();
-    }
-    openDiaryModal(todayStr);
+    applyTheme(theme);
   }
 
   function applyFont(font) {
@@ -3255,72 +3285,92 @@
     if (font === 'serif') document.body.classList.add('font-serif');
     else if (font === 'hand') document.body.classList.add('font-hand');
     else if (font === 'retro') document.body.classList.add('font-retro');
-    document.querySelectorAll('[id^="font-btn-"]').forEach(btn => btn.classList.remove('active'));
-    const activeBtn = document.getElementById(`font-btn-${font}`);
-    if (activeBtn) activeBtn.classList.add('active');
+
+    ['sans', 'serif', 'hand', 'retro'].forEach(f => {
+      const btn = document.getElementById(`font-btn-${f}`);
+      if (btn) btn.classList.toggle('active', f === font);
+    });
   }
 
   function setAppFont(font) {
     triggerHaptic(6);
-    applyFont(font);
     try { localStorage.setItem('min_font', font); } catch (e) {}
+    applyFont(font);
   }
 
   function applyPhotoRatioMode(mode) {
     photoRatioMode = mode;
-    document.querySelectorAll('[id^="ratio-btn-"]').forEach(btn => btn.classList.remove('active'));
-    const activeBtn = document.getElementById(`ratio-btn-${mode}`);
-    if (activeBtn) activeBtn.classList.add('active');
+    ['crop', 'original'].forEach(r => {
+      const btn = document.getElementById(`ratio-btn-${r}`);
+      if (btn) btn.classList.toggle('active', r === mode);
+    });
   }
 
   function setPhotoRatioMode(mode) {
     triggerHaptic(6);
-    applyPhotoRatioMode(mode);
     try { localStorage.setItem('min_photo_ratio', mode); } catch (e) {}
-    renderCalTimelineFeed();
-    if (currentDiaryModalMode === 'read' && selectedDateStr) {
-      renderDiaryReadView();
-    }
+    applyPhotoRatioMode(mode);
+    renderActiveTabOnly();
   }
 
   function applyFeedLayoutMode(mode) {
     feedLayoutMode = mode;
-    document.querySelectorAll('.feed-layout-btn').forEach(btn => btn.classList.remove('active'));
-    const activeBtn = document.getElementById(`feed-btn-${mode}`);
-    if (activeBtn) activeBtn.classList.add('active');
-    const feed = document.getElementById('cal-timeline-feed');
-    if (feed) {
-      feed.classList.remove('layout-grid2', 'layout-list', 'layout-photobook');
-      if (mode === 'grid2') feed.classList.add('layout-grid2');
-      else if (mode === 'list') feed.classList.add('layout-list');
-      else if (mode === 'photobook') feed.classList.add('layout-photobook');
-    }
+    ['card', 'grid2', 'list', 'photobook'].forEach(m => {
+      const btn = document.getElementById(`feed-btn-${m}`);
+      if (btn) btn.classList.toggle('active', m === mode);
+    });
   }
 
   function setFeedLayoutMode(mode) {
     triggerHaptic(6);
-    applyFeedLayoutMode(mode);
     try { localStorage.setItem('min_feed_layout', mode); } catch (e) {}
-    renderCalTimelineFeed();
+    applyFeedLayoutMode(mode);
+    renderCalendar();
+  }
+
+  function formatYMD(dateObj) {
+    const y = dateObj.getFullYear();
+    const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+    const d = String(dateObj.getDate()).padStart(2, '0');
+    return `${y}-${m}-${d}`;
   }
 
   function updateTodayJumpButtons() {
     const now = new Date();
     const isCurrentMonth = (viewDate.getFullYear() === now.getFullYear() && viewDate.getMonth() === now.getMonth());
-    const calBtn = document.getElementById('btn-cal-today');
-    const ovBtn = document.getElementById('btn-ov-today');
-    if (calBtn) calBtn.style.display = isCurrentMonth ? 'none' : 'inline-flex';
-    if (ovBtn) ovBtn.style.display = isCurrentMonth ? 'none' : 'inline-flex';
+    const calTodayBtn = document.getElementById('btn-cal-today');
+    const ovTodayBtn = document.getElementById('btn-ov-today');
+    if (calTodayBtn) calTodayBtn.style.display = isCurrentMonth ? 'none' : 'inline-flex';
+    if (ovTodayBtn) ovTodayBtn.style.display = isCurrentMonth ? 'none' : 'inline-flex';
   }
 
   function jumpToToday() {
-    triggerHaptic(8);
+    triggerHaptic(6);
     viewDate = new Date();
-    renderCalendar();
-    renderCurrentOverviewView();
+    renderActiveTabOnly();
+  }
+
+  function openTodayDiaryQuick() {
+    triggerHaptic(8);
+    const todayStr = formatYMD(new Date());
+    openDiaryModal(todayStr);
+  }
+
+  function onCalendarDateClick(dateStr) {
+    triggerHaptic(6);
+    const todayStr = formatYMD(new Date());
+    if (dateStr > todayStr && !diaryStore[dateStr]) {
+      openScheduleModal(dateStr);
+    } else {
+      openDiaryModal(dateStr);
+    }
   }
 
   function renderCalendar() {
+    const grid = document.getElementById('cal-grid');
+    if (!grid) return;
+    grid.innerHTML = '';
+
     const y = viewDate.getFullYear();
     const m = viewDate.getMonth();
     document.getElementById('cal-year-text').innerText = y;
@@ -3328,23 +3378,20 @@
     updateTodayJumpButtons();
     updateStreakBadges();
 
-    const firstDayIndex = new Date(y, m, 1).getDay();
-    const lastDate = new Date(y, m + 1, 0).getDate();
-    const grid = document.getElementById('cal-grid');
-    grid.innerHTML = '';
-
-    for (let i = 0; i < firstDayIndex; i++) {
-      const empty = document.createElement('div');
-      empty.className = 'cal-cell empty';
-      grid.appendChild(empty);
-    }
-
+    const firstDayIdx = new Date(y, m, 1).getDay();
+    const daysInMonth = new Date(y, m + 1, 0).getDate();
     const todayStr = formatYMD(new Date());
 
-    for (let day = 1; day <= lastDate; day++) {
-      const curDateObj = new Date(y, m, day);
-      const dStr = formatYMD(curDateObj);
-      const dayOfWeek = curDateObj.getDay();
+    for (let i = 0; i < firstDayIdx; i++) {
+      const emptyCell = document.createElement('div');
+      emptyCell.className = 'cal-cell empty';
+      grid.appendChild(emptyCell);
+    }
+
+    for (let d = 1; d <= daysInMonth; d++) {
+      const dObj = new Date(y, m, d);
+      const dStr = formatYMD(dObj);
+      const dayOfWeek = dObj.getDay();
 
       const cell = document.createElement('div');
       cell.className = 'cal-cell';
@@ -3352,24 +3399,26 @@
       if (dayOfWeek === 6) cell.classList.add('is-sat');
       if (dStr === todayStr) cell.classList.add('today');
 
-      const num = document.createElement('span');
-      num.className = 'day-num';
-      num.innerText = day;
-      cell.appendChild(num);
+      const numSpan = document.createElement('span');
+      numSpan.className = 'day-num';
+      numSpan.innerText = d;
+      cell.appendChild(numSpan);
 
       const entry = diaryStore[dStr];
       if (entry && entry.photos && entry.photos.length > 0) {
         cell.classList.add('has-thumb');
         const img = document.createElement('img');
+        img.loading = 'lazy';
+        img.decoding = 'async';
         img.src = entry.photos[0];
         img.className = 'thumb-img';
         cell.appendChild(img);
 
         if (entry.photos.length > 1) {
-          const cnt = document.createElement('span');
-          cnt.className = 'cal-photo-count-badge';
-          cnt.innerText = `+${entry.photos.length - 1}`;
-          cell.appendChild(cnt);
+          const cntBadge = document.createElement('span');
+          cntBadge.className = 'cal-photo-count-badge';
+          cntBadge.innerText = `+${entry.photos.length - 1}`;
+          cell.appendChild(cntBadge);
         }
       } else if (entry) {
         const emojis = entry.emojis || (entry.emoji ? [entry.emoji] : []);
@@ -3381,120 +3430,118 @@
         }
       }
 
-      const schedules = scheduleStore[dStr];
-      if (schedules && schedules.length > 0) {
-        const dotsBox = document.createElement('div');
-        dotsBox.className = 'cal-schedule-dots';
-        const dotCount = Math.min(schedules.length, 3);
-        for (let k = 0; k < dotCount; k++) {
-          const dot = document.createElement('div');
+      const daySchedules = scheduleStore[dStr] || [];
+      if (daySchedules.length > 0) {
+        const dotWrap = document.createElement('div');
+        dotWrap.className = 'cal-schedule-dots';
+        for (let k = 0; k < Math.min(daySchedules.length, 3); k++) {
+          const dot = document.createElement('span');
           dot.className = 'cal-dot';
-          dotsBox.appendChild(dot);
+          dotWrap.appendChild(dot);
         }
-        cell.appendChild(dotsBox);
+        cell.appendChild(dotWrap);
       }
 
-      cell.onclick = () => {
-        triggerHaptic(6);
-        onCalendarDateClick(dStr);
-      };
+      cell.onclick = () => onCalendarDateClick(dStr);
       grid.appendChild(cell);
     }
 
-    renderCalTimelineFeed();
     renderUpcomingSchedules();
-  }
-
-  function onCalendarDateClick(dateStr) {
-    const todayStr = formatYMD(new Date());
-    selectedDateStr = dateStr;
-    if (dateStr > todayStr) openScheduleModal(dateStr);
-    else openDiaryModal(dateStr);
+    renderMonthDiaryFeed();
   }
 
   function renderUpcomingSchedules() {
     const wrap = document.getElementById('cal-upcoming-schedules');
     const list = document.getElementById('cal-upcoming-list');
+    if (!wrap || !list) return;
     list.innerHTML = '';
 
-    const todayStr = formatYMD(new Date());
-    const futureDates = Object.keys(scheduleStore).filter(d => d >= todayStr && scheduleStore[d].length > 0).sort();
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const todayStr = formatYMD(today);
 
-    if (futureDates.length === 0) {
+    const upcoming = [];
+    Object.keys(scheduleStore).forEach(dStr => {
+      if (dStr >= todayStr) {
+        (scheduleStore[dStr] || []).forEach(item => {
+          upcoming.push({ dateStr: dStr, ...item });
+        });
+      }
+    });
+
+    upcoming.sort((a, b) => a.dateStr.localeCompare(b.dateStr));
+    const topItems = upcoming.slice(0, 3);
+
+    if (topItems.length === 0) {
       wrap.style.display = 'none';
       return;
     }
 
     wrap.style.display = 'flex';
-    futureDates.slice(0, 4).forEach(dStr => {
-      const ddayText = calcDday(dStr);
-      const isToday = (ddayText === 'D-Day');
+    topItems.forEach(item => {
+      const [yy, mm, dd] = item.dateStr.split('-').map(Number);
+      const targetDate = new Date(yy, mm - 1, dd);
+      const diffDays = Math.round((targetDate - today) / (1000 * 60 * 60 * 24));
+      const ddayText = diffDays === 0 ? 'D-Day' : `D-${diffDays}`;
 
-      scheduleStore[dStr].forEach(sch => {
-        const item = document.createElement('div');
-        item.className = 'schedule-card-mini';
-        item.onclick = () => {
-          triggerHaptic(6);
-          openScheduleModal(dStr);
-        };
-        item.innerHTML = `
-          <div class="sch-info">
-            <span class="dday-badge ${isToday ? 'highlight' : ''}">${ddayText}</span>
-            <span>${sch.title}</span>
-            ${sch.time ? `<span style="font-size:0.75rem; color:var(--text-sub); font-weight:400;">${sch.time}</span>` : ''}
-          </div>
-          <div style="font-size:0.75rem; color:var(--text-sub);">${dStr.slice(5)}</div>
-        `;
-        list.appendChild(item);
-      });
+      const card = document.createElement('div');
+      card.className = 'schedule-card-mini';
+      card.onclick = () => openScheduleModal(item.dateStr);
+      card.innerHTML = `
+        <div class="sch-info">
+          <span class="dday-badge ${diffDays === 0 ? 'highlight' : ''}">${ddayText}</span>
+          <span class="sch-title-text">${item.title}${item.time ? ` · ${item.time}` : ''}</span>
+        </div>
+        <span style="font-size:0.75rem; color:var(--text-sub); flex-shrink:0;">${mm}.${dd}</span>
+      `;
+      list.appendChild(card);
     });
   }
 
-  function renderCalTimelineFeed() {
+  function renderMonthDiaryFeed() {
     const container = document.getElementById('cal-timeline-feed');
-    const pbDotsBox = document.getElementById('cal-photobook-dots');
-    container.innerHTML = '';
-    if (pbDotsBox) {
-      pbDotsBox.innerHTML = '';
-      pbDotsBox.style.display = 'none';
-    }
-    applyFeedLayoutMode(feedLayoutMode);
+    const dotsBar = document.getElementById('cal-photobook-dots');
+    const countBadge = document.getElementById('cal-month-record-badge');
+    const headingEl = document.getElementById('cal-feed-month-heading');
+    if (!container) return;
 
     const y = viewDate.getFullYear();
     const m = viewDate.getMonth();
-    const monthPrefix = `${y}-${String(m + 1).padStart(2, '0')}`;
+    const prefix = `${y}-${String(m + 1).padStart(2, '0')}`;
 
-    document.getElementById('cal-feed-month-heading').innerText = `${m + 1}월의 기록`;
+    if (headingEl) headingEl.innerText = `${m + 1}월의 기록`;
+
+    container.className = '';
+    if (feedLayoutMode === 'grid2') container.classList.add('layout-grid2');
+    else if (feedLayoutMode === 'list') container.classList.add('layout-list');
+    else if (feedLayoutMode === 'photobook') container.classList.add('layout-photobook');
+
     const sortedDates = Object.keys(diaryStore)
-      .filter(d => d.startsWith(monthPrefix))
+      .filter(d => d.startsWith(prefix))
       .sort((a, b) => new Date(b) - new Date(a));
 
-    document.getElementById('cal-month-record-badge').innerText = `${sortedDates.length}개`;
+    if (countBadge) countBadge.innerText = `${sortedDates.length}개`;
+    container.innerHTML = '';
 
-    if (sortedDates.length === 0) {
-      container.classList.remove('layout-grid2', 'layout-list', 'layout-photobook');
-      container.innerHTML = `<div style="background:var(--card-bg); border-radius:var(--radius-md); padding:32px 16px; text-align:center; color:var(--text-sub); font-size:0.86rem; border:1px dashed var(--border-subtle);">이 달의 기록이 아직 없어요</div>`;
-      return;
+    if (dotsBar) {
+      if (feedLayoutMode === 'photobook' && sortedDates.length > 1) {
+        dotsBar.style.display = 'flex';
+        dotsBar.innerHTML = sortedDates.map((_, i) => `<span class="photobook-dot ${i === 0 ? 'active' : ''}"></span>`).join('');
+        container.onscroll = () => {
+          const idx = Math.round(container.scrollLeft / (container.clientWidth * 0.92));
+          dotsBar.querySelectorAll('.photobook-dot').forEach((dot, i) => dot.classList.toggle('active', i === idx));
+        };
+      } else {
+        dotsBar.style.display = 'none';
+        dotsBar.innerHTML = '';
+        container.onscroll = null;
+      }
     }
 
-    if (feedLayoutMode === 'photobook' && pbDotsBox && sortedDates.length > 1) {
-      pbDotsBox.style.display = 'flex';
-      const maxDots = Math.min(sortedDates.length, 10);
-      for (let i = 0; i < maxDots; i++) {
-        const dot = document.createElement('span');
-        dot.className = 'photobook-dot' + (i === 0 ? ' active' : '');
-        pbDotsBox.appendChild(dot);
-      }
-      container.onscroll = () => {
-        const cardW = container.clientWidth * 0.92;
-        if (cardW <= 0) return;
-        const activeIdx = Math.min(maxDots - 1, Math.max(0, Math.round(container.scrollLeft / cardW)));
-        pbDotsBox.querySelectorAll('.photobook-dot').forEach((d, idx) => {
-          d.classList.toggle('active', idx === activeIdx);
-        });
-      };
-    } else {
-      container.onscroll = null;
+    if (sortedDates.length === 0) {
+      container.className = '';
+      container.innerHTML = `<div style="text-align:center; padding:36px 16px; color:var(--text-sub); font-size:0.85rem; background:var(--card-bg); border-radius:20px; border:1px dashed var(--border-subtle);">이 달에 남긴 기록이 없어요</div>`;
+      return;
     }
 
     sortedDates.forEach((dateStr, cardIndex) => {
@@ -3504,7 +3551,7 @@
       const photos = entry.photos || [];
       const badges = entry.badges || (entry.withWho ? [entry.withWho] : []);
       const emojis = entry.emojis || (entry.emoji ? [entry.emoji] : []);
-      const favHeartHtml = entry.favorite ? `<i class="fa-solid fa-heart" style="color:#ff3b30; font-size:0.8rem;"></i>` : '';
+      const favHeartHtml = entry.favorite ? `<span style="color:#ff3b30;">♥</span>` : '';
 
       // 1) 2열 갤러리형
       if (feedLayoutMode === 'grid2') {
@@ -3512,7 +3559,7 @@
         gCard.className = 'feed-grid2-card';
         gCard.onclick = () => { triggerHaptic(6); openDiaryModal(dateStr); };
         const mediaHtml = photos.length > 0
-          ? `<img src="${photos[0]}">${photos.length > 1 ? `<span class="cal-photo-count-badge">+${photos.length - 1}</span>` : ''}`
+          ? `<img loading="lazy" decoding="async" src="${photos[0]}">${photos.length > 1 ? `<span class="cal-photo-count-badge">+${photos.length - 1}</span>` : ''}`
           : `<span>${emojis[0] || '📖'}</span>`;
         const summary = (entry.text || '').trim() || badges.map(b => '#' + b).join(' ') || emojis.join('') || `${mm}월 ${dd}일`;
         gCard.innerHTML = `
@@ -3531,7 +3578,7 @@
         const lRow = document.createElement('div');
         lRow.className = 'feed-list-row';
         lRow.onclick = () => { triggerHaptic(6); openDiaryModal(dateStr); };
-        const thumbHtml = photos.length > 0 ? `<img src="${photos[0]}">` : `<span>${emojis[0] || '📖'}</span>`;
+        const thumbHtml = photos.length > 0 ? `<img loading="lazy" decoding="async" src="${photos[0]}">` : `<span>${emojis[0] || '📖'}</span>`;
         const summary = (entry.text || '').trim() || badges.map(b => '#' + b).join(' ') || `${mm}월 ${dd}일 기록`;
         lRow.innerHTML = `
           <div class="feed-list-thumb">${thumbHtml}</div>
@@ -3555,7 +3602,7 @@
         pbCard.onclick = () => { triggerHaptic(6); openDiaryModal(dateStr); };
         const stamp = formatFilmStamp(dateStr);
         const frameInner = photos.length > 0
-          ? `<img src="${photos[0]}"><span class="film-date-stamp">${stamp}</span>${photos.length > 1 ? `<span class="cal-photo-count-badge" style="top:10px; right:10px; bottom:auto;">1/${photos.length}</span>` : ''}`
+          ? `<img loading="lazy" decoding="async" src="${photos[0]}"><span class="film-date-stamp">${stamp}</span>${photos.length > 1 ? `<span class="cal-photo-count-badge" style="top:10px; right:10px; bottom:auto;">1/${photos.length}</span>` : ''}`
           : `<span>${emojis[0] || '📖'}</span>`;
         pbCard.innerHTML = `
           <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -3586,7 +3633,7 @@
         const stamp = formatFilmStamp(dateStr);
         photoHtml = `
           <div class="cal-card-single-photo${ratioCls}">
-            <img src="${photos[0]}">
+            <img loading="lazy" decoding="async" src="${photos[0]}">
             <span class="film-date-stamp">${stamp}</span>
           </div>
         `;
@@ -3594,7 +3641,7 @@
         const stamp = formatFilmStamp(dateStr);
         const slides = photos.map((src, idx) => `
           <div class="cal-card-photo-slide">
-            <img src="${src}">
+            <img loading="lazy" decoding="async" src="${src}">
             <span class="cal-photo-count-badge" style="top:10px; right:10px; bottom:auto;">${idx + 1}/${photos.length}</span>
             <span class="film-date-stamp">${stamp}</span>
           </div>
@@ -3605,14 +3652,14 @@
       }
 
       const badgePillsHtml = badges.map(b => `<span class="badge-pill clickable-person" onclick="event.stopPropagation(); openPersonProfileModal('${b}')">#${b}</span>`).join('');
-      const emojiPillsHtml = emojis.length > 0 ? `<span class="badge-pill" style="font-size:0.95rem; letter-spacing:1px;">${emojis.join('')}</span>` : '';
+      const emojiPillsHtml = emojis.length > 0 ? `<span class="badge-pill" style="font-size:0.92rem; letter-spacing:1px; max-width:100%; flex-wrap:wrap;">${emojis.join('')}</span>` : '';
 
       card.innerHTML = `
         ${photoHtml}
         <div class="cal-card-content">
           <div class="cal-card-date-row">
             <span class="cal-card-date-label">${mm}월 ${dd}일 ${dayName}요일 ${favHeartHtml}</span>
-            <div style="display:flex; gap:4px; align-items:center;">
+            <div style="display:flex; gap:4px; align-items:center; flex-wrap:wrap; justify-content:flex-end; max-width:100%;">
               ${emojiPillsHtml}
             </div>
           </div>
@@ -3710,7 +3757,7 @@
 
       let thumbHtml = `<span style="font-size:0.95rem; color:var(--text-sub);">+</span>`;
       if (hasPhoto) {
-        thumbHtml = `<img src="${entry.photos[0]}">`;
+        thumbHtml = `<img loading="lazy" decoding="async" src="${entry.photos[0]}">`;
       } else if (emojis.length > 0) {
         thumbHtml = `<span>${emojis[0]}</span>`;
       } else if (entry) {
@@ -3819,7 +3866,7 @@
         const tile = document.createElement('div');
         tile.className = 'collage-tile';
         tile.innerHTML = `
-          <img src="${item.url}">
+          <img loading="lazy" decoding="async" src="${item.url}">
           <span class="collage-tile-date">${Number(item.dayNum)}</span>
         `;
         tile.onclick = () => {
@@ -4028,7 +4075,7 @@
         if (!firstActiveDate) firstActiveDate = dStr;
         const count = (entry.photos ? entry.photos.length : 0) + (entry.text ? 1 : 0);
         if (yearlyMatrixMode === 'photo' && entry.photos && entry.photos.length > 0) {
-          cell.innerHTML = `<img src="${entry.photos[0]}">`;
+          cell.innerHTML = `<img loading="lazy" decoding="async" src="${entry.photos[0]}">`;
         } else {
           if (count >= 3) cell.classList.add('c-high');
           else if (count >= 1) cell.classList.add('c-mid');
@@ -4070,7 +4117,7 @@
       
       const thumbBox = document.getElementById('insp-thumb');
       if (entry.photos && entry.photos.length > 0) {
-        thumbBox.innerHTML = `<img src="${entry.photos[0]}" style="width:100%; height:100%; object-fit:cover; border-radius:8px;">`;
+        thumbBox.innerHTML = `<img loading="lazy" decoding="async" src="${entry.photos[0]}" style="width:100%; height:100%; object-fit:cover; border-radius:8px;">`;
       } else {
         thumbBox.innerHTML = emojis[0] || '📖';
       }
@@ -4132,7 +4179,7 @@
       diaryStore[selectedDateStr].favorite = tempDiaryFavorite;
       safeSaveLocal();
       syncLocalToFirebase();
-      renderCalendar();
+      renderActiveTabOnly();
     } else {
       saveCurrentDiaryDraft();
     }
@@ -4141,10 +4188,10 @@
   function renderDiaryReadView() {
     const entry = diaryStore[selectedDateStr] || { text: '', photos: [], badges: [], emojis: [] };
     const galleryWrap = document.getElementById('diary-read-gallery-wrap');
-    const specStrip = document.getElementById('diary-read-spec-strip');
     const metaRow = document.getElementById('diary-read-meta');
     const essayBox = document.getElementById('diary-read-essay');
     const backlinksBox = document.getElementById('diary-read-backlinks');
+    const colophonEl = document.getElementById('diary-read-colophon');
 
     // 1. Auto Editorial Collage Frame (1~4장 이상 자동 그리드 배열)
     const photos = entry.photos || [];
@@ -4159,7 +4206,7 @@
         const isLastWithMore = (idx === 3 && count > 4);
         return `
           <div class="ec-tile" onclick="openPhotoLightbox(${idx})">
-            <img src="${src}">
+            <img loading="lazy" decoding="async" src="${src}">
             ${idx === 0 ? `<span class="film-date-stamp" style="left:10px; right:auto; bottom:10px;">${stamp}</span>` : ''}
             ${isLastWithMore ? `<div class="ec-more-overlay">+${count - 4}</div>` : ''}
           </div>
@@ -4177,33 +4224,23 @@
       galleryWrap.style.display = 'none';
     }
 
-    // 2. Micro Metadata Spec Strip
+    // 2. Mood Emojis & Clickable Person Badges (중복 스펙 바 제거 후 한 줄로 정갈하게 배치)
     const badges = entry.badges || (entry.withWho ? [entry.withWho] : []);
     const emojis = entry.emojis || (entry.emoji ? [entry.emoji] : []);
-    const specParts = [`DATE · ${selectedDateStr.replace(/-/g, '.')}`];
-    if (photos.length > 0) specParts.push(`SHOTS · ${photos.length}`);
-    if (badges.length > 0) specParts.push(`WITH · ${badges.join(', ')}`);
-    if (emojis.length > 0) specParts.push(`MOOD · ${emojis.join('')}`);
-
-    specStrip.innerHTML = `
-      <div class="metadata-spec-strip">
-        ${specParts.join(' <span class="spec-divider">|</span> ')}
-      </div>
-    `;
-
-    // 3. Clickable Person Badges (관계 아카이브 프로필 보드 연결)
     metaRow.innerHTML = '';
+    if (emojis.length > 0) {
+      metaRow.innerHTML += `<span class="diary-read-mood-strip">${emojis.join('')}</span>`;
+    }
     if (badges.length > 0) {
       badges.forEach(b => {
         metaRow.innerHTML += `<span class="badge-pill clickable-person" onclick="openPersonProfileModal('${b}')">#${b} <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:0.62rem; opacity:0.6;"></i></span>`;
       });
-      metaRow.style.display = 'flex';
-    } else {
-      metaRow.style.display = 'none';
     }
+    metaRow.style.display = (emojis.length > 0 || badges.length > 0) ? 'flex' : 'none';
 
-    // 4. Essay Body
-    if (entry.text && entry.text.trim().length > 0) {
+    // 3. Essay Body & Colophon
+    const hasEssay = Boolean(entry.text && entry.text.trim().length > 0);
+    if (hasEssay) {
       essayBox.innerText = entry.text;
       essayBox.style.display = 'block';
     } else {
@@ -4211,7 +4248,7 @@
       essayBox.style.display = 'none';
     }
 
-    // 5. Linked Archive Backlinks (같은 날짜에 기록된 책·영화·운동 아카이브 자동 연결)
+    // 4. Linked Archive Backlinks (같은 날짜에 기록된 책·영화·운동 아카이브 자동 연결)
     const linkedItems = archiveStore.filter(a => a.date === selectedDateStr);
     if (linkedItems.length > 0) {
       backlinksBox.innerHTML = `
@@ -4220,7 +4257,7 @@
           ${linkedItems.map(item => `
             <div class="linked-ticket-mini" onclick="closeDiaryModal(); openTicketModal(${item.id});">
               <div class="linked-ticket-thumb">
-                ${item.cover ? `<img src="${item.cover}">` : `<span>${item.emoji || '✨'}</span>`}
+                ${item.cover ? `<img loading="lazy" decoding="async" src="${item.cover}">` : `<span>${item.emoji || '✨'}</span>`}
               </div>
               <div style="flex:1; min-width:0;">
                 <div style="font-size:0.68rem; font-weight:800; color:var(--accent-blue);">${item.category} ${item.rating ? `· ★ ${item.rating}` : ''}</div>
@@ -4236,6 +4273,10 @@
     } else {
       backlinksBox.innerHTML = '';
       backlinksBox.style.display = 'none';
+    }
+
+    if (colophonEl) {
+      colophonEl.style.display = (hasEssay || photos.length > 0 || linkedItems.length > 0) ? 'block' : 'none';
     }
   }
 
@@ -4304,7 +4345,7 @@
         <div class="person-photo-strip">
           ${allPhotos.slice(0, 8).map(p => `
             <div class="person-photo-tile" onclick="closePersonModal(); closeDiaryModal(); openDiaryModal('${p.dateStr}');">
-              <img src="${p.src}">
+              <img loading="lazy" decoding="async" src="${p.src}">
             </div>
           `).join('')}
         </div>
@@ -4375,56 +4416,56 @@
     const dots = dotsBox.querySelectorAll('.gallery-dot');
     dots.forEach((d, i) => d.classList.toggle('active', i === idx));
   }
-
-  /* Fullscreen Photo Lightbox */
+  /* Fullscreen Photo Lightbox (단일 이미지 경량 전환으로 iOS Safari 크래시 방지) */
   function openPhotoLightbox(startIndex = 0) {
     const entry = diaryStore[selectedDateStr];
     if (!entry || !entry.photos || entry.photos.length === 0) return;
     triggerHaptic(6);
+
     currentLightboxPhotos = entry.photos;
-    const stamp = formatFilmStamp(selectedDateStr);
+    currentLightboxIndex = Math.min(currentLightboxPhotos.length - 1, Math.max(0, startIndex));
 
     const lb = document.getElementById('photo-lightbox');
-    const scroller = document.getElementById('lightbox-scroller');
     const prevBtn = document.getElementById('lb-prev-btn');
     const nextBtn = document.getElementById('lb-next-btn');
+    const stampEl = document.getElementById('lightbox-date-stamp');
 
-    scroller.innerHTML = currentLightboxPhotos.map(src => `
-      <div class="lightbox-slide" style="position:relative;">
-        <img src="${src}">
-        <span class="film-date-stamp" style="bottom:28px; right:24px; font-size:0.9rem;">${stamp}</span>
-      </div>
-    `).join('');
+    if (stampEl) stampEl.innerText = formatFilmStamp(selectedDateStr);
 
     const showNav = currentLightboxPhotos.length > 1;
     prevBtn.style.display = showNav ? 'flex' : 'none';
     nextBtn.style.display = showNav ? 'flex' : 'none';
 
+    renderLightboxCurrentPhoto();
+    document.body.classList.add('lightbox-open');
     lb.classList.add('active');
-    requestAnimationFrame(() => {
-      scroller.scrollLeft = startIndex * scroller.clientWidth;
-      updateLightboxCounter();
-    });
+  }
+
+  function renderLightboxCurrentPhoto() {
+    const imgEl = document.getElementById('lightbox-active-img');
+    const counter = document.getElementById('lightbox-counter');
+    if (!imgEl || currentLightboxPhotos.length === 0) return;
+
+    imgEl.src = currentLightboxPhotos[currentLightboxIndex];
+    if (counter) {
+      counter.innerText = `${currentLightboxIndex + 1} / ${currentLightboxPhotos.length}`;
+    }
   }
 
   function closePhotoLightbox() {
     triggerHaptic(6);
-    document.getElementById('photo-lightbox').classList.remove('active');
+    const lb = document.getElementById('photo-lightbox');
+    const imgEl = document.getElementById('lightbox-active-img');
+    lb.classList.remove('active');
+    document.body.classList.remove('lightbox-open');
+    if (imgEl) imgEl.removeAttribute('src');
   }
 
   function scrollPhotoLightbox(dir) {
+    if (currentLightboxPhotos.length <= 1) return;
     triggerHaptic(6);
-    const scroller = document.getElementById('lightbox-scroller');
-    if (!scroller) return;
-    scroller.scrollBy({ left: dir * scroller.clientWidth, behavior: 'smooth' });
-  }
-
-  function updateLightboxCounter() {
-    const scroller = document.getElementById('lightbox-scroller');
-    const counter = document.getElementById('lightbox-counter');
-    if (!scroller || !counter || currentLightboxPhotos.length === 0) return;
-    const idx = Math.min(currentLightboxPhotos.length - 1, Math.max(0, Math.round(scroller.scrollLeft / scroller.clientWidth)));
-    counter.innerText = `${idx + 1} / ${currentLightboxPhotos.length}`;
+    currentLightboxIndex = (currentLightboxIndex + dir + currentLightboxPhotos.length) % currentLightboxPhotos.length;
+    renderLightboxCurrentPhoto();
   }
 
   /* Diary Modal Functions + Auto Draft */
@@ -4465,10 +4506,10 @@
     const dayIdx = dateObj.getDay();
     const dayName = DAY_LABELS[dayIdx];
 
-    document.getElementById('diary-sheet-title').innerHTML = `
-      <span class="editorial-date-kicker">${DAY_FULL_ENG[dayIdx]} · ${MONTH_SHORT[m - 1]} ${d}, ${y}</span>
-      <span class="editorial-date-main">${m}월 ${d}일 (${dayName})</span>
-    `;
+    const kickerEl = document.getElementById('diary-date-kicker');
+    const mainDateEl = document.getElementById('diary-date-main');
+    if (kickerEl) kickerEl.innerText = `${DAY_FULL_ENG[dayIdx]} · ${MONTH_SHORT[m - 1]} ${d}, ${y}`;
+    if (mainDateEl) mainDateEl.innerText = `${m}월 ${d}일 (${dayName})`;
 
     const existingEntry = diaryStore[dateStr];
     const draftEntry = diaryDraftStore[dateStr];
@@ -4809,8 +4850,7 @@
     clearDiaryDraft(selectedDateStr);
     safeSaveLocal();
     syncLocalToFirebase();
-    renderCalendar();
-    renderCurrentOverviewView();
+    renderActiveTabOnly();
 
     if (closeOnSave) {
       if (!isEmpty) {
@@ -4850,8 +4890,7 @@
     delete diaryStore[selectedDateStr];
     safeSaveLocal();
     syncLocalToFirebase();
-    renderCalendar();
-    renderCurrentOverviewView();
+    renderActiveTabOnly();
     closeDiaryModal();
   }
 
@@ -4947,7 +4986,7 @@
       };
 
       const thumbHtml = hasPhoto
-        ? `<img src="${entry.photos[0]}">`
+        ? `<img loading="lazy" decoding="async" src="${entry.photos[0]}">`
         : `<span>${emojis[0] || '📖'}</span>`;
 
       const summaryText = (entry.text || '').trim() || badges.map(b => '#' + b).join(' ') || emojis.join('') || `${mm}월 ${dd}일`;
@@ -5062,7 +5101,7 @@
         card.className = 'showcase-card';
 
         const bgImg = item.cover 
-          ? `<img class="showcase-bg-img" src="${item.cover}">` 
+          ? `<img loading="lazy" decoding="async" class="showcase-bg-img" src="${item.cover}">` 
           : `<div style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:4rem; background:var(--card-inner);">${item.emoji || '✨'}</div>`;
 
         const ratingText = item.rating ? `★ ${item.rating}` : item.category;
@@ -5139,7 +5178,7 @@
       card.className = 'archive-card';
 
       const visualHtml = item.cover 
-        ? `<div class="archive-visual"><img src="${item.cover}"></div>` 
+        ? `<div class="archive-visual"><img loading="lazy" decoding="async" src="${item.cover}"></div>` 
         : `<div class="archive-visual"><span class="card-emoji">${item.emoji || '✨'}</span></div>`;
 
       const isConfirming = (pendingDeleteArchiveId === item.id);
@@ -5381,7 +5420,7 @@
     viewingTicketId = id;
     const posterBox = document.getElementById('tk-poster-box');
     if (item.cover) {
-      posterBox.innerHTML = `<img src="${item.cover}">`;
+      posterBox.innerHTML = `<img loading="lazy" decoding="async" src="${item.cover}">`;
     } else {
       posterBox.innerHTML = `<span style="font-size: 5rem;">${item.emoji || '✨'}</span>`;
     }
@@ -5746,16 +5785,37 @@
         saveCurrentDiaryDraft();
       });
     }
+
+    // 라이트박스 좌우 스와이프로 이전/다음 사진 전환
+    const lbStage = document.getElementById('lightbox-stage');
+    if (lbStage) {
+      let lbStartX = 0;
+      let lbStartY = 0;
+      lbStage.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 1) {
+          lbStartX = e.touches[0].clientX;
+          lbStartY = e.touches[0].clientY;
+        }
+      }, { passive: true });
+
+      lbStage.addEventListener('touchend', (e) => {
+        if (e.changedTouches.length !== 1) return;
+        const dx = e.changedTouches[0].clientX - lbStartX;
+        const dy = e.changedTouches[0].clientY - lbStartY;
+        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+          scrollPhotoLightbox(dx < 0 ? 1 : -1);
+        } else if (dy > 90 && Math.abs(dy) > Math.abs(dx) * 1.5) {
+          closePhotoLightbox();
+        }
+      }, { passive: true });
+    }
   })();
 
   applyTheme(appTheme);
   applyFont(appFont);
   applyPhotoRatioMode(photoRatioMode);
   applyFeedLayoutMode(feedLayoutMode);
-  renderCalendar();
-  renderArchive();
-  renderTasks();
-  renderCurrentOverviewView();
+  renderActiveTabOnly();
 </script>
 </body>
 </html>

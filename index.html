@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>OOK</title>
-  
+
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="OOK">
@@ -35,6 +35,12 @@
       --text-sub: #8a8a93;
       --accent-blue: #007aff;
       --accent-warm: #ff6b4a;
+      --color-success: #34c759;
+      --color-warning: #f59e0b;
+      --color-danger: #ff3b30;
+      --color-danger-soft: rgba(255, 59, 48, 0.11);
+      --color-star: #f59e0b;
+      --color-heart: #ff3b30;
       --border-subtle: rgba(0, 0, 0, 0.06);
       --modal-bg: #ffffff;
       --pill-bg: #f5f5f7;
@@ -51,14 +57,6 @@
       --matrix-mid: rgba(0, 122, 255, 0.68);
       --matrix-high: #007aff;
       --matrix-glow: rgba(0, 122, 255, 0.45);
-      --color-success: #34c759;
-      --color-success-glow: rgba(52, 199, 89, 0.45);
-      --color-warning: #f59e0b;
-      --color-warning-glow: rgba(245, 158, 11, 0.45);
-      --color-danger: #ff3b30;
-      --color-danger-bg: rgba(255, 59, 48, 0.1);
-      --color-danger-border: rgba(255, 59, 48, 0.25);
-      --color-star: #f59e0b;
       --app-font: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "SF Pro Display", "Apple SD Gothic Neo", sans-serif;
       --display-font: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
     }
@@ -84,6 +82,12 @@
       --text-sub: #888890;
       --accent-blue: #0a84ff;
       --accent-warm: #ff7a59;
+      --color-success: #30d158;
+      --color-warning: #ff9f0a;
+      --color-danger: #ff453a;
+      --color-danger-soft: rgba(255, 69, 58, 0.16);
+      --color-star: #ffd60a;
+      --color-heart: #ff453a;
       --border-subtle: rgba(255, 255, 255, 0.14);
       --modal-bg: #1b1b1f;
       --pill-bg: #2c2c34;
@@ -97,14 +101,6 @@
       --matrix-mid: rgba(10, 132, 255, 0.72);
       --matrix-high: #0a84ff;
       --matrix-glow: rgba(10, 132, 255, 0.55);
-      --color-success: #30d158;
-      --color-success-glow: rgba(48, 209, 88, 0.42);
-      --color-warning: #ffd60a;
-      --color-warning-glow: rgba(255, 214, 10, 0.42);
-      --color-danger: #ff453a;
-      --color-danger-bg: rgba(255, 69, 58, 0.16);
-      --color-danger-border: rgba(255, 69, 58, 0.32);
-      --color-star: #f5b82e;
     }
 
     body.theme-sepia {
@@ -115,6 +111,12 @@
       --text-sub: #8c8173;
       --accent-blue: #a36f4c;
       --accent-warm: #c96a4b;
+      --color-success: #5d7a52;
+      --color-warning: #b5803b;
+      --color-danger: #b84a39;
+      --color-danger-soft: rgba(184, 74, 57, 0.12);
+      --color-star: #b88438;
+      --color-heart: #b84a39;
       --border-subtle: rgba(56, 48, 40, 0.15);
       --modal-bg: #fdfaf3;
       --pill-bg: #e7decb;
@@ -128,14 +130,6 @@
       --matrix-mid: rgba(201, 106, 75, 0.72);
       --matrix-high: #c96a4b;
       --matrix-glow: rgba(201, 106, 75, 0.45);
-      --color-success: #6f8b55;
-      --color-success-glow: rgba(111, 139, 85, 0.38);
-      --color-warning: #b58238;
-      --color-warning-glow: rgba(181, 130, 56, 0.38);
-      --color-danger: #b04b39;
-      --color-danger-bg: rgba(176, 75, 57, 0.12);
-      --color-danger-border: rgba(176, 75, 57, 0.28);
-      --color-star: #b58232;
     }
 
     * {
@@ -292,12 +286,12 @@
       height: 7px;
       border-radius: 50%;
       background: var(--color-success);
-      box-shadow: 0 0 6px var(--color-success-glow);
+      box-shadow: 0 0 6px var(--color-success);
       transition: background-color 0.2s;
     }
     .sync-status-indicator.syncing {
       background: var(--color-warning);
-      box-shadow: 0 0 6px var(--color-warning-glow);
+      box-shadow: 0 0 6px var(--color-warning);
     }
     .view-title {
       font-family: var(--display-font);
@@ -450,21 +444,21 @@
     .cal-cell-emoji-hint {
       font-size: 1.25rem;
       z-index: 2;
-      margin-bottom: 3px;
+      margin-bottom: 4px;
       filter: drop-shadow(0 2px 4px rgba(0,0,0,0.06));
     }
     .cal-photo-count-badge {
       position: absolute;
       bottom: 4px;
       right: 4px;
-      background: rgba(0, 0, 0, 0.64);
+      background: rgba(0, 0, 0, 0.72);
       color: #fff;
-      font-size: 0.58rem;
-      font-weight: 800;
-      padding: 1.5px 5px;
-      border-radius: 6px;
-      line-height: 1.15;
+      font-size: 0.6rem;
+      font-weight: 700;
+      padding: 2px 5px;
+      border-radius: 7px;
       z-index: 2;
+      line-height: 1.1;
     }
     .film-date-stamp {
       position: absolute;
@@ -482,18 +476,25 @@
     .streak-pill-badge {
       display: inline-flex;
       align-items: center;
-      gap: 3px;
+      gap: 4px;
       font-size: 0.7rem;
       font-weight: 800;
       color: var(--accent-warm);
       background: rgba(255, 107, 74, 0.12);
-      padding: 2px 7px;
+      padding: 2px 8px;
       border-radius: 8px;
       letter-spacing: -0.2px;
       text-transform: none;
     }
-    .cal-schedule-dots { position: absolute; bottom: 5px; left: 5px; display: flex; gap: 2.5px; z-index: 2; }
-    .cal-dot { width: 4.5px; height: 4.5px; border-radius: 50%; background-color: var(--accent-blue); }
+    .cal-schedule-dots {
+      position: absolute;
+      bottom: 5px;
+      left: 5px;
+      display: flex;
+      gap: 2.5px;
+      z-index: 2;
+    }
+    .cal-dot { width: 4px; height: 4px; border-radius: 50%; background-color: var(--accent-blue); }
     .cal-cell.has-thumb .cal-dot { background-color: #fff; box-shadow: 0 1px 2px rgba(0,0,0,0.5); }
 
     /* Upcoming Schedules */
@@ -541,13 +542,13 @@
     .dday-badge.highlight { background: var(--accent-blue); color: #fff; }
 
     /* DayPic Style Feed Cards with Locked Horizontal Photo Swipe */
-    .cal-timeline-section { margin-top: 28px; display: flex; flex-direction: column; gap: 14px; padding-bottom: 72px; }
+    .cal-timeline-section { margin-top: 28px; display: flex; flex-direction: column; gap: 14px; padding-bottom: 64px; }
     .cal-timeline-title { font-size: 1.05rem; font-weight: 800; letter-spacing: -0.3px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .feed-layout-switcher {
       display: inline-flex;
       background: var(--card-inner);
       padding: 3px;
-      border-radius: 11px;
+      border-radius: 12px;
       border: 1px solid var(--border-subtle);
       gap: 2px;
     }
@@ -685,12 +686,18 @@
     }
     .cal-card-placeholder-box {
       width: 100%;
-      height: 110px;
+      height: 92px;
       background: var(--card-inner);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 2.6rem;
+      font-size: 2.2rem;
+      color: var(--text-sub);
+    }
+    .placeholder-mono-icon {
+      color: var(--text-sub);
+      opacity: 0.45;
+      font-size: 1.35rem;
     }
     .cal-card-content {
       padding: 16px 18px 18px;
@@ -920,6 +927,55 @@
       justify-content: center;
     }
 
+    /* Smart Banners (EXIF Date Move / Schedule Auto-fill) */
+    .smart-info-banner {
+      background: var(--card-inner);
+      border: 1px solid var(--border-subtle);
+      border-left: 3px solid var(--accent-blue);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .smart-info-banner-text {
+      font-size: 0.8rem;
+      line-height: 1.4;
+      color: var(--text-main);
+      flex: 1;
+      min-width: 0;
+    }
+    .smart-info-banner-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .smart-banner-btn {
+      background: var(--accent-blue);
+      color: #fff;
+      border: none;
+      border-radius: 9px;
+      padding: 6px 10px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .smart-banner-dismiss {
+      background: transparent;
+      border: none;
+      color: var(--text-sub);
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
     /* Linked Archive Backlink Card inside Diary */
     .linked-archive-section {
       display: flex;
@@ -1053,13 +1109,12 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       cursor: pointer;
       z-index: 5;
     }
     .gallery-nav-arrow.prev { left: 10px; }
     .gallery-nav-arrow.next { right: 10px; }
-
     .diary-read-meta-row {
       display: flex;
       flex-wrap: wrap;
@@ -1225,6 +1280,9 @@
       font-weight: 800;
       padding: 2px 7px;
       border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
     }
     .showcase-date { color: rgba(255,255,255,0.8); font-size: 0.65rem; font-weight: 700; }
     .showcase-item-title { color: #fff; font-size: 0.9rem; font-weight: 800; line-height: 1.25; margin-bottom: 2px; }
@@ -1235,7 +1293,7 @@
     .stat-filter-row::-webkit-scrollbar { display: none; }
     .stat-filter-chip {
       flex-shrink: 0;
-      padding: 6px 12px;
+      padding: 7px 12px;
       border-radius: 12px;
       background: var(--card-bg);
       border: 1px solid var(--border-subtle);
@@ -1243,6 +1301,9 @@
       font-weight: 600;
       color: var(--text-sub);
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
     }
     .stat-filter-chip.active { background: var(--text-main); color: var(--bg); border-color: var(--text-main); }
 
@@ -1255,6 +1316,10 @@
       display: flex;
       gap: 14px;
       box-shadow: var(--shadow-sm);
+    }
+    .archive-card.is-showcase-card {
+      border-left: 3.5px solid var(--color-star);
+      box-shadow: var(--shadow-md);
     }
     .archive-visual {
       width: 78px;
@@ -1273,7 +1338,8 @@
     .archive-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px 8px; margin-bottom: 4px; }
     .archive-tag-group { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; min-width: 0; }
     .archive-tag { font-size: 0.68rem; font-weight: 800; padding: 2px 7px; border-radius: 7px; background: var(--pill-bg); color: var(--accent-blue); white-space: nowrap; }
-    .archive-rating-pill { font-size: 0.7rem; font-weight: 700; color: var(--color-star); white-space: nowrap; }
+    .archive-rating-pill { font-size: 0.7rem; font-weight: 700; color: var(--color-star); white-space: nowrap; display: inline-flex; align-items: center; gap: 3px; }
+    .archive-showcase-pill { font-size: 0.66rem; font-weight: 800; color: var(--color-star); background: var(--pill-bg); padding: 2px 6px; border-radius: 7px; display: inline-flex; align-items: center; gap: 3px; }
     .archive-actions { display: flex; gap: 6px; flex-shrink: 0; margin-left: auto; }
     .archive-actions button {
       width: 32px;
@@ -1282,8 +1348,21 @@
       border: 1px solid var(--border-subtle);
       background: var(--card-inner);
       color: var(--text-sub);
-      font-size: 0.76rem;
+      font-size: 0.78rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
+    }
+    .archive-actions button.confirm-del-btn {
+      background: var(--color-danger);
+      border-color: var(--color-danger);
+      color: #fff;
+      width: auto;
+      padding: 0 10px;
+      border-radius: 12px;
+      font-size: 0.74rem;
+      font-weight: 700;
     }
 
     /* Tasks Tab */
@@ -1339,7 +1418,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.68rem;
+      font-size: 0.7rem;
       color: transparent;
       cursor: pointer;
       flex-shrink: 0;
@@ -1355,7 +1434,6 @@
       font-weight: 600;
       color: var(--text-main);
       cursor: pointer;
-      word-break: break-word;
     }
     .task-item.completed .task-text {
       text-decoration: line-through;
@@ -1366,10 +1444,10 @@
       border: none;
       background: none;
       color: var(--text-sub);
-      font-size: 0.85rem;
+      font-size: 0.88rem;
       cursor: pointer;
-      width: 32px;
-      height: 32px;
+      width: 30px;
+      height: 30px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1517,14 +1595,17 @@
       border-radius: 10px;
       font-size: 0.78rem;
       font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
-    .recap-rank-count { color: var(--accent-blue); margin-left: 3px; }
+    .recap-rank-count { color: var(--accent-blue); margin-left: 2px; }
     .mood-palette-row { display: flex; gap: 10px; }
     .mood-swatch-item { display: flex; flex-direction: column; align-items: center; gap: 4px; }
     .mood-swatch-circle { width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--card-bg); box-shadow: 0 2px 8px rgba(0,0,0,0.12); }
     .mood-swatch-hex { font-size: 0.62rem; font-weight: 700; color: var(--text-sub); }
 
-    /* Yearly 365 Monthly Matrix */
+    /* Yearly 365 Matrix (잔디: 12개월 월별 블록 / 포토: 365 통합 포토월) */
     .matrix-board-box {
       background: var(--card-bg);
       border: 1px solid var(--border-subtle);
@@ -1553,45 +1634,59 @@
       cursor: pointer;
     }
     .matrix-mode-btn.active { background: var(--card-bg); color: var(--text-main); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+
+    /* 잔디 모드: 12개월 블록 */
     .matrix-months-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 9px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
     }
     .matrix-month-block {
-      background: var(--bg);
+      background: var(--card-inner);
       border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      padding: 8px;
-      min-width: 0;
+      border-radius: 13px;
+      padding: 9px 9px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
     }
     .matrix-month-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.64rem;
+      font-size: 0.68rem;
       font-weight: 800;
       color: var(--text-sub);
       letter-spacing: 0.3px;
-      margin-bottom: 6px;
     }
-    .matrix-month-cnt {
-      color: var(--accent-blue);
-      font-weight: 700;
-    }
-    .matrix-grid-scroll {
+    .matrix-month-cells {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
-      gap: 2.5px;
+      gap: 3px;
     }
+
+    /* 포토 모드: 월 구분 없는 365 통합 포토월 */
+    .matrix-grid-scroll.photo-wall-mode {
+      display: grid;
+      grid-template-columns: repeat(16, 1fr);
+      gap: 3px;
+    }
+
     .matrix-cell {
       aspect-ratio: 1;
-      border-radius: 3px;
-      background: var(--card-inner);
+      border-radius: 4px;
+      background: var(--card-bg);
       position: relative;
       overflow: hidden;
       cursor: pointer;
       transition: transform 0.12s ease;
+    }
+    .matrix-grid-scroll.photo-wall-mode .matrix-cell {
+      background: var(--card-inner);
+    }
+    .matrix-cell.is-pad {
+      background: transparent;
+      pointer-events: none;
     }
     .matrix-cell img {
       width: 100%;
@@ -1603,7 +1698,7 @@
     .matrix-cell.c-mid { background: var(--matrix-mid); }
     .matrix-cell.c-high { background: var(--matrix-high); box-shadow: 0 0 6px var(--matrix-glow); }
     .matrix-cell:active, .matrix-cell.active-cell {
-      transform: scale(1.3);
+      transform: scale(1.28);
       box-shadow: 0 0 0 2px var(--text-main);
       z-index: 5;
     }
@@ -1630,12 +1725,14 @@
       justify-content: center;
       font-size: 1.4rem;
       border: 1px solid var(--border-subtle);
+      overflow: hidden;
     }
     .inspector-meta { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 
     /* Chip Selectors in Modals */
     .pool-section { display: flex; flex-direction: column; gap: 8px; }
     .pool-header { display: flex; justify-content: space-between; align-items: center; }
+    .pool-header-actions { display: flex; align-items: center; gap: 5px; }
     .pool-label { font-size: 0.8rem; color: var(--text-sub); font-weight: 600; }
     .pool-edit-toggle {
       font-size: 0.72rem;
@@ -1643,16 +1740,19 @@
       color: var(--text-sub);
       background: var(--card-inner);
       border: 1px solid var(--border-subtle);
-      padding: 4px 10px;
+      padding: 4px 9px;
       border-radius: 8px;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
     }
     .pool-edit-toggle.active {
       background: var(--text-main);
       color: var(--bg);
       border-color: var(--text-main);
     }
-    
+
     .chip-selector-box {
       display: flex;
       flex-wrap: wrap;
@@ -1710,22 +1810,7 @@
       display: inline-block;
     }
 
-    .pool-add-toggle-chip {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 32px;
-      height: 32px;
-      border-radius: 10px;
-      border: 1.4px dashed var(--text-sub);
-      background: transparent;
-      color: var(--text-sub);
-      font-size: 0.85rem;
-      cursor: pointer;
-      transition: transform 0.12s ease, border-color 0.15s ease;
-    }
-    .pool-add-toggle-chip:active { transform: scale(0.92); }
-    .pool-add-row { display: none; gap: 6px; margin-top: 2px; }
+    .pool-add-row { display: none; gap: 6px; }
     .pool-add-row.open { display: flex; }
     .pool-add-input {
       flex: 1;
@@ -1741,42 +1826,11 @@
       padding: 8px 14px;
       font-size: 0.8rem;
       font-weight: 600;
-      border: none;
-      background: var(--card-inner);
       border: 1px solid var(--border-subtle);
+      background: var(--card-inner);
       border-radius: 9px;
       color: var(--text-main);
       cursor: pointer;
-    }
-
-    /* EXIF Smart Date Banner */
-    .exif-smart-banner {
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: var(--card-inner);
-      border: 1px solid var(--accent-blue);
-      font-size: 0.8rem;
-    }
-    .exif-smart-banner.active { display: flex; }
-    .exif-banner-btn {
-      padding: 5px 10px;
-      border-radius: 8px;
-      border: 1px solid var(--border-subtle);
-      background: var(--card-bg);
-      color: var(--text-main);
-      font-size: 0.74rem;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .exif-banner-btn.primary {
-      background: var(--text-main);
-      color: var(--bg);
-      border-color: transparent;
     }
 
     /* Modals & Bottom Sheets */
@@ -1859,10 +1913,10 @@
       line-height: 1.15;
     }
 
-    .sheet-header { 
-      display: flex; 
-      justify-content: space-between; 
-      align-items: center; 
+    .sheet-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       gap: 10px;
       min-height: 36px;
     }
@@ -1955,9 +2009,9 @@
       transition: transform 0.12s ease, color 0.15s ease;
     }
     .fav-heart-btn.active {
-      color: var(--color-danger);
-      background: var(--color-danger-bg);
-      border-color: var(--color-danger-border);
+      color: var(--color-heart);
+      background: var(--color-danger-soft);
+      border-color: var(--color-heart);
     }
     .fav-heart-btn:active { transform: scale(0.88); }
 
@@ -2004,6 +2058,7 @@
     }
     .btn-submit-sheet:active { transform: scale(0.98); }
     .btn-submit-sheet.ready { background: var(--text-main); color: var(--bg); }
+    .btn-submit-sheet.danger-soft { background: var(--color-danger-soft); color: var(--color-danger); }
     .btn-submit-sheet.confirm-danger { background: var(--color-danger) !important; color: #ffffff !important; }
 
     .input-row-top { display: flex; gap: 14px; }
@@ -2083,10 +2138,10 @@
       background: rgba(0,0,0,0.6);
       color: #fff;
       border: none;
-      width: 20px;
-      height: 20px;
+      width: 18px;
+      height: 18px;
       border-radius: 50%;
-      font-size: 11px;
+      font-size: 10px;
       cursor: pointer;
     }
 
@@ -2276,6 +2331,7 @@
       transition: transform 0.15s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.2s ease;
     }
     .fab-today-write:active { transform: scale(0.9); }
+    .fab-today-write.is-scrolling { opacity: 0.42; }
     .fab-today-write.hidden-fab,
     body.modal-open .fab-today-write {
       opacity: 0;
@@ -2343,7 +2399,7 @@
           <div class="view-caption" style="margin-bottom: 0;">
             <span id="cal-year-text">2026</span>
             <span class="sync-status-indicator" id="sync-indicator" title="클라우드 동기화 켜짐"></span>
-            <span class="streak-pill-badge" id="cal-streak-badge" style="display: none;">🔥 0일 연속</span>
+            <span class="streak-pill-badge" id="cal-streak-badge" style="display: none;"><i class="fa-solid fa-fire"></i> 0일 연속</span>
           </div>
           <div class="cal-utility-actions">
             <button class="today-jump-chip" id="btn-cal-today" onclick="jumpToToday()" style="display: none; height: 30px; font-size: 0.72rem; padding: 0 11px;">Today</button>
@@ -2392,7 +2448,7 @@
       </div>
     </div>
 
-    <!-- [탭 2] Archive (구 Timeline) -->
+    <!-- [탭 2] Archive -->
     <div id="tab-timeline" class="tab-view">
       <div class="sticky-top-header">
         <div class="view-large-header">
@@ -2446,7 +2502,7 @@
           <div>
             <div class="view-caption">
               <span>Archive</span>
-              <span class="streak-pill-badge" id="ov-streak-badge" style="display: none;">🔥 0일 연속</span>
+              <span class="streak-pill-badge" id="ov-streak-badge" style="display: none;"><i class="fa-solid fa-fire"></i> 0일 연속</span>
             </div>
             <div class="view-title">Overview</div>
           </div>
@@ -2464,7 +2520,7 @@
       <div id="ov-panel-week">
         <div class="week-nav-bar">
           <button class="week-nav-btn" onclick="shiftWeek(-1)"><i class="fa-solid fa-chevron-left"></i></button>
-          <div class="week-nav-title" id="week-nav-title">2026년 12월</div>
+          <div class="week-nav-title" id="week-nav-title">2026년 11월</div>
           <button class="week-nav-btn" onclick="shiftWeek(1)"><i class="fa-solid fa-chevron-right"></i></button>
         </div>
         <div class="weekly-log-list" id="weekly-log-list"></div>
@@ -2474,7 +2530,7 @@
       <div id="ov-panel-collage" style="display: none;">
         <div class="week-nav-bar">
           <button class="week-nav-btn" onclick="shiftMonthInOverview(-1)"><i class="fa-solid fa-chevron-left"></i></button>
-          <div class="week-nav-title" id="collage-nav-title">2026년 12월</div>
+          <div class="week-nav-title" id="collage-nav-title">2026년 11월</div>
           <button class="week-nav-btn" onclick="shiftMonthInOverview(1)"><i class="fa-solid fa-chevron-right"></i></button>
         </div>
 
@@ -2527,14 +2583,14 @@
           <div class="collage-poster-header">
             <div>
               <div class="collage-poster-sub" id="collage-poster-sub">2026 PHOTO ARCHIVE</div>
-              <div class="collage-poster-month" id="collage-poster-month">December</div>
+              <div class="collage-poster-month" id="collage-poster-month">November</div>
             </div>
           </div>
           <div id="collage-grid-container"></div>
         </div>
       </div>
 
-      <!-- 3) 연간 365 월별 매트릭스 & 연간 결산 -->
+      <!-- 3) 연간 365 잔디 매트릭스 & 연간 결산 -->
       <div id="ov-panel-year" style="display: none;">
         <div class="week-nav-bar">
           <button class="week-nav-btn" onclick="shiftYearInOverview(-1)"><i class="fa-solid fa-chevron-left"></i></button>
@@ -2596,7 +2652,7 @@
           <div class="matrix-months-grid" id="matrix-cell-board"></div>
 
           <div class="inspector-card" id="matrix-inspector">
-            <div class="inspector-thumb" id="insp-thumb">📖</div>
+            <div class="inspector-thumb" id="insp-thumb"><i class="fa-regular fa-note-sticky placeholder-mono-icon"></i></div>
             <div class="inspector-meta">
               <div style="font-size:0.75rem; color:var(--accent-blue); font-weight:700;" id="insp-date">날짜 선택</div>
               <div style="font-size:0.9rem; font-weight:600;" id="insp-title">-</div>
@@ -2630,7 +2686,7 @@
     </div>
   </nav>
 
-  <!-- 원탭 오늘 일기 쓰기 플로팅 버튼 -->
+  <!-- 원탭 오늘 일기 쓰기 플로팅 버튼 (연필 아이콘) -->
   <button type="button" class="fab-today-write" id="fab-today-diary" onclick="openTodayDiaryQuick()" title="오늘 일기 쓰기">
     <i class="fa-solid fa-pen"></i>
   </button>
@@ -2667,8 +2723,8 @@
       <div class="diary-header-date-nav">
         <button class="day-shift-btn" onclick="navigateDay(-1)"><i class="fa-solid fa-chevron-left"></i></button>
         <div class="diary-editorial-headline">
-          <span class="editorial-date-kicker" id="diary-date-kicker">TUESDAY · DEC 1, 2026</span>
-          <span class="editorial-date-main" id="diary-date-main">12월 1일 (화)</span>
+          <span class="editorial-date-kicker" id="diary-date-kicker">TUESDAY · NOV 10, 2026</span>
+          <span class="editorial-date-main" id="diary-date-main">11월 10일 (화)</span>
         </div>
         <button class="day-shift-btn" onclick="navigateDay(1)"><i class="fa-solid fa-chevron-right"></i></button>
       </div>
@@ -2688,15 +2744,7 @@
 
     <!-- [VIEW 2] 일기 작성 및 수정(Edit) 화면 -->
     <div id="diary-edit-view" style="display: flex; flex-direction: column; gap: 14px;">
-      <!-- EXIF 촬영 날짜 스마트 이동 배너 -->
-      <div class="exif-smart-banner" id="diary-exif-banner">
-        <span id="diary-exif-text" style="font-weight: 600; color: var(--text-main);"></span>
-        <div style="display:flex; gap:5px; flex-shrink:0;">
-          <button type="button" class="exif-banner-btn primary" onclick="moveDiaryToExifDate()">그날로 이동</button>
-          <button type="button" class="exif-banner-btn" onclick="dismissExifBanner()">유지</button>
-        </div>
-      </div>
-
+      <div id="diary-exif-banner" style="display: none;"></div>
       <div id="diary-schedule-recommend" style="display: none;"></div>
 
       <div>
@@ -2715,7 +2763,10 @@
       <div class="pool-section" id="badge-pool-section">
         <div class="pool-header">
           <label class="pool-label">With</label>
-          <button type="button" class="pool-edit-toggle" id="btn-toggle-badge-edit" onclick="togglePoolEditMode('badge')">편집</button>
+          <div class="pool-header-actions">
+            <button type="button" class="pool-edit-toggle" id="btn-toggle-badge-add" onclick="togglePoolAddRow('badge')" title="새 With 추가"><i class="fa-solid fa-plus"></i></button>
+            <button type="button" class="pool-edit-toggle" id="btn-toggle-badge-edit" onclick="togglePoolEditMode('badge')">편집</button>
+          </div>
         </div>
         <div class="chip-selector-box" id="diary-badge-pool-chips"></div>
         <div class="pool-add-row" id="badge-add-row">
@@ -2727,7 +2778,10 @@
       <div class="pool-section" id="emoji-pool-section">
         <div class="pool-header">
           <label class="pool-label">Emoji</label>
-          <button type="button" class="pool-edit-toggle" id="btn-toggle-emoji-edit" onclick="togglePoolEditMode('emoji')">편집</button>
+          <div class="pool-header-actions">
+            <button type="button" class="pool-edit-toggle" id="btn-toggle-emoji-add" onclick="togglePoolAddRow('emoji')" title="새 이모지 추가"><i class="fa-solid fa-plus"></i></button>
+            <button type="button" class="pool-edit-toggle" id="btn-toggle-emoji-edit" onclick="togglePoolEditMode('emoji')">편집</button>
+          </div>
         </div>
         <div class="emoji-grid-selector-box" id="diary-emoji-pool-chips"></div>
         <div class="pool-add-row" id="emoji-add-row">
@@ -2743,10 +2797,10 @@
         <button type="button" class="fmt-tool-btn" onclick="insertDiaryFormat('quote')">「인용」</button>
       </div>
 
-      <textarea class="clean-textarea" id="diary-input-text" placeholder="오늘 가장 기억에 남는 장면은 무엇인가요?" style="min-height: 120px; line-height: 1.6;"></textarea>
+      <textarea class="clean-textarea" id="diary-input-text" placeholder="오늘 가장 기억에 남는 장면은 무엇인가요?" style="min-height: 115px; line-height: 1.6;"></textarea>
 
       <div style="display: flex; gap: 8px;">
-        <button class="btn-submit-sheet" id="btn-delete-diary" style="flex:1; background: var(--color-danger-bg); color: var(--color-danger); border: 1px solid var(--color-danger-border);" onclick="handleDeleteDiaryClick()">삭제</button>
+        <button class="btn-submit-sheet danger-soft" id="btn-delete-diary" style="flex:1;" onclick="handleDeleteDiaryClick()">삭제</button>
         <button class="btn-submit-sheet ready" style="flex:2;" onclick="saveDiaryEntry()">저장하기</button>
       </div>
       <div id="diary-draft-notice" style="display: none; text-align: center; font-size: 0.72rem; color: var(--accent-blue); font-weight: 600;">
@@ -2756,7 +2810,7 @@
   </div>
 </div>
 
-<!-- [모달 2] 일정 등록 모달 (하단 중복 닫기 버튼 제거) -->
+<!-- [모달 2] 일정 등록 모달 -->
 <div class="modal-overlay" id="schedule-modal" onclick="closeScheduleModal()">
   <div class="bottom-sheet" onclick="event.stopPropagation()">
     <div class="sheet-grabber-wrap"><div class="sheet-grabber-bar"></div></div>
@@ -2772,7 +2826,7 @@
       </div>
       <input type="text" id="sch-place" class="clean-input" placeholder="장소 / 메모">
     </div>
-    <div id="sch-day-list" style="display: flex; flex-direction: column; gap: 6px; margin-top: 4px;"></div>
+    <div id="sch-day-list" style="display: flex; flex-direction: column; gap: 6px; margin-top: 6px;"></div>
     <button class="btn-submit-sheet ready" style="width: 100%;" onclick="saveScheduleItem()">일정 추가</button>
   </div>
 </div>
@@ -2800,11 +2854,11 @@
       </div>
       <div style="flex:1; display:flex; flex-direction:column; gap:8px; min-width:0;">
         <select id="ar-cat" class="clean-input" onchange="onCategorySelect(this.value)">
-          <option value="책">📚 책</option>
-          <option value="영화">🎬 영화</option>
-          <option value="운동">🏃 러닝/운동</option>
-          <option value="공연/연극">🎭 공연/전시</option>
-          <option value="기타">✨ 기타</option>
+          <option value="책">책</option>
+          <option value="영화">영화</option>
+          <option value="운동">러닝/운동</option>
+          <option value="공연/연극">공연/전시</option>
+          <option value="기타">기타</option>
         </select>
         <input type="text" id="ar-title" class="clean-input" placeholder="제목 / 활동명" oninput="checkArchiveReady()">
         <input type="text" id="ar-sub" class="clean-input" placeholder="저자 / 감독 / 기록">
@@ -2823,7 +2877,7 @@
       </select>
       <div style="flex: 1; display: flex; align-items: center; justify-content: center; background: var(--card-inner); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 0 10px; gap: 8px;">
         <input type="checkbox" id="ar-is-showcase" style="width: 18px; height: 18px; accent-color: var(--accent-blue); cursor: pointer;">
-        <label for="ar-is-showcase" style="font-size: 0.85rem; font-weight: 600; cursor: pointer;">🌟 전시관 등록</label>
+        <label for="ar-is-showcase" style="font-size: 0.85rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;"><i class="fa-solid fa-star" style="color: var(--color-star);"></i> 전시관 등록</label>
       </div>
     </div>
 
@@ -2960,7 +3014,7 @@
   </div>
 </div>
 
-<!-- [모달 6] 기록 검색 & 태그 필터 모달 -->
+<!-- [모달 6] 기억 꺼내보기 (검색 & 태그 필터 모달) -->
 <div class="modal-overlay" id="search-modal" onclick="closeSearchModal()">
   <div class="bottom-sheet" onclick="event.stopPropagation()">
     <div class="sheet-grabber-wrap"><div class="sheet-grabber-bar"></div></div>
@@ -2973,9 +3027,8 @@
     <div class="search-result-list" id="search-result-list"></div>
   </div>
 </div>
-
 <script>
-  // 1. iOS Safari / PWA 뷰포트 높이 밀착
+  // 1. iOS Safari / PWA 뷰포트 높이 강제 밀착 스크립트
   function resetHeight() {
     const vh = window.innerHeight;
     document.documentElement.style.height = `${vh}px`;
@@ -2993,10 +3046,9 @@
     }
   }
 
-  // [Phase 1-2] 특수문자(<, >, &, ", ') HTML 안전 이스케이프
-  function escapeHtml(val) {
-    if (val === null || val === undefined) return '';
-    return String(val)
+  function escapeHtml(str) {
+    if (str === null || str === undefined) return '';
+    return String(str)
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
@@ -3004,99 +3056,109 @@
       .replace(/'/g, '&#39;');
   }
 
-  // Firebase 배열 데이터 방어적 정규화
-  function normalizeArray(val, fallback = []) {
-    if (Array.isArray(val)) return val.filter(v => v !== undefined && v !== null);
-    if (val && typeof val === 'object') return Object.values(val).filter(v => v !== undefined && v !== null);
-    return fallback;
-  }
-
-  // [Phase 1-3] 외부 라이브러리 없는 JPEG EXIF 촬영 날짜 추출기 (YYYY-MM-DD 반환)
-  async function extractExifDate(file) {
-    try {
-      if (!file || !file.type || !file.type.includes('jpeg') && !file.name.toLowerCase().endsWith('.jpg') && !file.name.toLowerCase().endsWith('.jpeg')) {
-        return null;
-      }
-      const slice = file.slice(0, 131072);
-      const buffer = await slice.arrayBuffer();
-      const view = new DataView(buffer);
-      if (view.byteLength < 12 || view.getUint16(0, false) !== 0xFFD8) return null;
-
-      let offset = 2;
-      while (offset + 4 < view.byteLength) {
-        const marker = view.getUint16(offset, false);
-        offset += 2;
-        if (marker === 0xFFE1) {
-          // APP1 EXIF 블록 검사
-          if (view.getUint32(offset + 2, false) !== 0x45786966) return null;
-          const tiffStart = offset + 8;
-          const little = view.getUint16(tiffStart, false) === 0x4949;
-          const firstIfdOffset = view.getUint32(tiffStart + 4, little);
-          const readAscii = (start, len) => {
-            let s = '';
-            for (let i = 0; i < len && start + i < view.byteLength; i++) {
-              const ch = view.getUint8(start + i);
-              if (ch === 0) break;
-              s += String.fromCharCode(ch);
-            }
-            return s;
-          };
-          const parseDateStr = (raw) => {
-            const m = String(raw || '').match(/(\d{4}):(\d{2}):(\d{2})/);
-            if (!m) return null;
-            const y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
-            if (y < 2000 || y > 2100 || mo < 1 || mo > 12 || d < 1 || d > 31) return null;
-            return `${m[1]}-${m[2]}-${m[3]}`;
-          };
-          const scanIfd = (ifdPos) => {
-            if (ifdPos + 2 > view.byteLength) return { date: null, exifOffset: null };
-            const count = view.getUint16(ifdPos, little);
-            let foundDate = null;
-            let exifIfdPtr = null;
-            for (let i = 0; i < count; i++) {
-              const entry = ifdPos + 2 + i * 12;
-              if (entry + 12 > view.byteLength) break;
-              const tag = view.getUint16(entry, little);
-              if (tag === 0x8769) {
-                exifIfdPtr = view.getUint32(entry + 8, little);
-              } else if (tag === 0x9003 || tag === 0x9004 || tag === 0x0132) {
-                const len = view.getUint32(entry + 4, little);
-                const valOffset = tiffStart + view.getUint32(entry + 8, little);
-                const parsed = parseDateStr(readAscii(valOffset, len));
-                if (parsed) {
-                  if (tag === 0x9003) return { date: parsed, exifOffset: exifIfdPtr };
-                  foundDate = foundDate || parsed;
-                }
-              }
-            }
-            return { date: foundDate, exifOffset: exifIfdPtr };
-          };
-          const ifd0 = scanIfd(tiffStart + firstIfdOffset);
-          if (ifd0.exifOffset) {
-            const exifSub = scanIfd(tiffStart + ifd0.exifOffset);
-            if (exifSub.date) return exifSub.date;
-          }
-          return ifd0.date;
-        } else if ((marker & 0xFF00) !== 0xFF00) {
-          break;
-        } else {
-          const size = view.getUint16(offset, false);
-          if (size < 2) break;
-          offset += size;
-        }
-      }
-    } catch (e) {
-      return null;
+  function normalizeFirebaseArray(val, fallback = []) {
+    if (!val) return [...fallback];
+    if (Array.isArray(val)) return val.filter(item => item !== null && item !== undefined);
+    if (typeof val === 'object') {
+      return Object.keys(val)
+        .sort((a, b) => Number(a) - Number(b))
+        .map(k => val[k])
+        .filter(item => item !== null && item !== undefined);
     }
-    return null;
+    return [...fallback];
   }
 
-  // 2. ImgBB 이미지 서버 설정
+  function mergeArrayById(existingArr, importedArr) {
+    const map = new Map();
+    (existingArr || []).forEach(item => {
+      if (item && item.id !== undefined) map.set(String(item.id), item);
+    });
+    (importedArr || []).forEach(item => {
+      if (item && item.id !== undefined && !map.has(String(item.id))) {
+        map.set(String(item.id), item);
+      }
+    });
+    return Array.from(map.values());
+  }
+
+  // 사진 EXIF 촬영 날짜 추출 (YYYY-MM-DD)
+  function extractExifDateFromFile(file) {
+    return new Promise((resolve) => {
+      if (!file || !file.type || !file.type.includes('jpeg')) {
+        return resolve(null);
+      }
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const view = new DataView(e.target.result);
+          if (view.getUint16(0, false) !== 0xFFD8) return resolve(null);
+          const length = view.byteLength;
+          let offset = 2;
+          while (offset < length) {
+            if (view.getUint16(offset + 2, false) <= 8) return resolve(null);
+            const marker = view.getUint16(offset, false);
+            offset += 2;
+            if (marker === 0xFFE1) {
+              if (view.getUint32(offset + 2, false) !== 0x45786966) return resolve(null);
+              const little = view.getUint16(offset + 8, false) === 0x4949;
+              const tiffStart = offset + 8;
+              const firstIFD = view.getUint32(tiffStart + 4, little);
+              const readTags = (dirStart) => {
+                if (!dirStart || tiffStart + dirStart + 2 > length) return null;
+                const entries = view.getUint16(tiffStart + dirStart, little);
+                let subIfdOffset = null;
+                for (let i = 0; i < entries; i++) {
+                  const entryOffset = tiffStart + dirStart + 2 + i * 12;
+                  if (entryOffset + 12 > length) break;
+                  const tag = view.getUint16(entryOffset, little);
+                  if (tag === 0x8769) {
+                    subIfdOffset = view.getUint32(entryOffset + 8, little);
+                  } else if (tag === 0x9003 || tag === 0x9004 || tag === 0x0132) {
+                    const count = view.getUint32(entryOffset + 4, little);
+                    const valOffset = count > 4
+                      ? tiffStart + view.getUint32(entryOffset + 8, little)
+                      : entryOffset + 8;
+                    if (valOffset + 10 <= length) {
+                      let str = '';
+                      for (let c = 0; c < Math.min(count, 19); c++) {
+                        const ch = view.getUint8(valOffset + c);
+                        if (ch === 0) break;
+                        str += String.fromCharCode(ch);
+                      }
+                      const m = str.match(/^(\d{4}):(\d{2}):(\d{2})/);
+                      if (m && m[1] !== '0000') {
+                        return `${m[1]}-${m[2]}-${m[3]}`;
+                      }
+                    }
+                  }
+                }
+                if (subIfdOffset) return readTags(subIfdOffset);
+                return null;
+              };
+              return resolve(readTags(firstIFD));
+            } else if ((marker & 0xFF00) !== 0xFF00) {
+              break;
+            } else {
+              offset += view.getUint16(offset, false);
+            }
+          }
+          resolve(null);
+        } catch (err) {
+          resolve(null);
+        }
+      };
+      reader.onerror = () => resolve(null);
+      reader.readAsArrayBuffer(file.slice(0, 131072));
+    });
+  }
+
+  // 2. ImgBB 무제한 이미지 서버 설정
   const IMGBB_API_KEY = "80dc0bfe7ed3d5819d0a341ebe3f7004";
 
   async function uploadToImgBB(file) {
     const base64DataUrl = await compressImage(file, 1280, 0.85);
     const pureBase64 = base64DataUrl.split(',')[1];
+
     const formData = new FormData();
     formData.append('key', IMGBB_API_KEY);
     formData.append('image', pureBase64);
@@ -3105,11 +3167,13 @@
       method: 'POST',
       body: formData
     });
+
     const result = await response.json();
     if (result && result.success && result.data && result.data.url) {
       return result.data.url;
+    } else {
+      throw new Error((result && result.error && result.error.message) || '이미지 서버 업로드 실패');
     }
-    throw new Error((result && result.error && result.error.message) || '이미지 업로드 실패');
   }
 
   // 3. Firebase Realtime Database 초기화
@@ -3125,11 +3189,13 @@
 
   let dbRef = null;
   let isRemoteUpdating = false;
+  let hasPendingRemoteRender = false;
 
   try {
     if (typeof firebase !== 'undefined') {
       firebase.initializeApp(firebaseConfig);
-      dbRef = firebase.database().ref('ook_archive_data');
+      const db = firebase.database();
+      dbRef = db.ref('ook_archive_data');
     }
   } catch (err) {
     console.error("Firebase Init Error:", err);
@@ -3155,21 +3221,29 @@
   let taskStore = safeGetLocal('min_tasks', []);
   let scheduleStore = safeGetLocal('min_schedules', {});
   let diaryDraftStore = safeGetLocal('min_diary_drafts', {});
-  let appTheme = (() => { try { return localStorage.getItem('min_theme') || 'light'; } catch (e) { return 'light'; } })();
-  let appFont = (() => { try { return localStorage.getItem('min_font') || 'sans'; } catch (e) { return 'sans'; } })();
-  let photoRatioMode = (() => { try { return localStorage.getItem('min_photo_ratio') || 'crop'; } catch (e) { return 'crop'; } })();
-  let feedLayoutMode = (() => { try { return localStorage.getItem('min_feed_layout') || 'card'; } catch (e) { return 'card'; } })();
+  let appTheme = (() => {
+    try { return localStorage.getItem('min_theme') || 'light'; } catch (e) { return 'light'; }
+  })();
+  let appFont = (() => {
+    try { return localStorage.getItem('min_font') || 'sans'; } catch (e) { return 'sans'; }
+  })();
+  let photoRatioMode = (() => {
+    try { return localStorage.getItem('min_photo_ratio') || 'crop'; } catch (e) { return 'crop'; }
+  })();
+  let feedLayoutMode = (() => {
+    try { return localStorage.getItem('min_feed_layout') || 'card'; } catch (e) { return 'card'; }
+  })();
   let currentActiveTab = 'calendar';
   const tabScrollPositions = { calendar: 0, timeline: 0, tasks: 0, overview: 0 };
 
   let userBadgePool = safeGetLocal('min_user_badges', ["친구", "가족", "연인", "혼자", "동료", "반려동물"]);
   let selectedBadgesInModal = [];
+
   let userEmojiPool = safeGetLocal('min_user_emojis', ["☕", "🎬", "🏃", "🍽️", "📚", "✈️", "🍻", "✨", "🎵", "🎮"]);
   let selectedEmojisInModal = [];
 
   let tempDiaryPhotos = [];
   let tempDiaryFavorite = false;
-  let pendingExifDate = null;
   let uploadingCount = 0;
   let tempCoverPhoto = '';
   let activeEmoji = '📚';
@@ -3183,6 +3257,7 @@
   let pendingDeleteArchiveId = null;
   let archiveDeleteTimer = null;
   let activeSearchFilterChip = 'ALL';
+  let detectedExifDate = null;
 
   const DIARY_PROMPTS = [
     "오늘 가장 기억에 남는 장면은 무엇인가요?",
@@ -3191,6 +3266,7 @@
     "오늘 나눈 대화 중 마음에 남은 한마디가 있나요?",
     "이 사진을 찍을 때 어떤 기분이었나요?"
   ];
+
   const EMOJI_LIST = ['📚', '🎭', '🎬', '🏃', '🎟️', '🍿', '🧗', '🧘', '🏊', '🚴', '🏋️', '🥊', '⚽', '⚾', '🎾', '🎮', '☕', '✈️', '🎵', '🎨', '✍️', '🍺', '🏕️', '✨'];
   const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   const MONTH_SHORT = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
@@ -3223,6 +3299,7 @@
     const today = new Date();
     today.setHours(0, 0, 0, 0);
     const todayStr = formatYMD(today);
+
     const yesterday = new Date(today);
     yesterday.setDate(today.getDate() - 1);
     const yesterdayStr = formatYMD(yesterday);
@@ -3234,7 +3311,8 @@
 
     let streak = 0;
     while (cursor) {
-      if (diaryStore[formatYMD(cursor)]) {
+      const key = formatYMD(cursor);
+      if (diaryStore[key]) {
         streak++;
         cursor.setDate(cursor.getDate() - 1);
       } else {
@@ -3251,7 +3329,7 @@
       if (!el) return;
       if (streak >= 2) {
         el.style.display = 'inline-flex';
-        el.innerText = `🔥 ${streak}일 연속`;
+        el.innerHTML = `<i class="fa-solid fa-fire"></i> ${streak}일 연속`;
       } else {
         el.style.display = 'none';
       }
@@ -3262,6 +3340,13 @@
     return document.body.classList.contains('modal-open');
   }
 
+  function flushPendingRemoteRender() {
+    if (hasPendingRemoteRender && !isAnyModalOpen()) {
+      hasPendingRemoteRender = false;
+      renderActiveTabOnly();
+    }
+  }
+
   function renderActiveTabOnly() {
     if (currentActiveTab === 'calendar') renderCalendar();
     else if (currentActiveTab === 'timeline') renderArchive();
@@ -3269,7 +3354,15 @@
     else if (currentActiveTab === 'overview') renderCurrentOverviewView();
   }
 
-  // Firebase 실시간 동기화 리스너
+  function pulseSyncIndicator() {
+    const ind = document.getElementById('sync-indicator');
+    if (ind) {
+      ind.classList.add('syncing');
+      setTimeout(() => ind.classList.remove('syncing'), 400);
+    }
+  }
+
+  // Firebase 실시간 동기화 리스너 (배열/객체 방어 + 모달 편집 중 충돌 방지)
   if (dbRef) {
     dbRef.on('value', (snapshot) => {
       const data = snapshot.val();
@@ -3277,46 +3370,65 @@
         syncLocalToFirebase(false);
         return;
       }
+
       isRemoteUpdating = true;
-      diaryStore = data.diaries || {};
-      archiveStore = normalizeArray(data.archives, []);
-      taskStore = normalizeArray(data.tasks, []);
-      scheduleStore = data.schedules || {};
-      userBadgePool = normalizeArray(data.userBadges, userBadgePool);
-      userEmojiPool = normalizeArray(data.userEmojis, userEmojiPool);
+      const rawDiaries = data.diaries || {};
+      const normalizedDiaries = {};
+      Object.keys(rawDiaries).forEach(dKey => {
+        const item = rawDiaries[dKey];
+        if (!item) return;
+        normalizedDiaries[dKey] = {
+          ...item,
+          photos: normalizeFirebaseArray(item.photos, []),
+          badges: normalizeFirebaseArray(item.badges, item.withWho ? [item.withWho] : []),
+          emojis: normalizeFirebaseArray(item.emojis, item.emoji ? [item.emoji] : [])
+        };
+      });
+
+      const rawSchedules = data.schedules || {};
+      const normalizedSchedules = {};
+      Object.keys(rawSchedules).forEach(sKey => {
+        const list = normalizeFirebaseArray(rawSchedules[sKey], []);
+        if (list.length > 0) normalizedSchedules[sKey] = list;
+      });
+
+      diaryStore = normalizedDiaries;
+      archiveStore = normalizeFirebaseArray(data.archives, []);
+      taskStore = normalizeFirebaseArray(data.tasks, []);
+      scheduleStore = normalizedSchedules;
+      userBadgePool = normalizeFirebaseArray(data.userBadges, userBadgePool);
+      userEmojiPool = normalizeFirebaseArray(data.userEmojis, userEmojiPool);
 
       safeSaveLocal();
+
       if (!isAnyModalOpen()) {
         renderActiveTabOnly();
+      } else {
+        hasPendingRemoteRender = true;
       }
-      const ind = document.getElementById('sync-indicator');
-      if (ind) {
-        ind.classList.add('syncing');
-        setTimeout(() => ind.classList.remove('syncing'), 400);
-      }
+
+      pulseSyncIndicator();
       isRemoteUpdating = false;
     });
   }
 
-  // [Phase 1-1] 경로별 부분 원자적 동기화 (다중 기기 덮어쓰기 충돌 방지)
-  function syncPathsToFirebase(pathUpdates) {
+  // 경로별 부분 동기화 (수정된 경로만 원자적 업데이트)
+  function syncPathsToFirebase(updatesObj) {
     if (!dbRef || isRemoteUpdating) return;
     const ind = document.getElementById('sync-indicator');
-    const statusTxt = document.getElementById('cloud-status-text');
     if (ind) ind.classList.add('syncing');
 
-    const payload = Object.assign({}, pathUpdates, { updatedAt: Date.now() });
-    dbRef.update(payload).then(() => {
-      if (ind) ind.classList.remove('syncing');
-      if (statusTxt) statusTxt.innerText = '연결됨';
-    }).catch(err => {
-      console.error('Firebase Partial Sync Error:', err);
-      if (ind) ind.classList.remove('syncing');
-      if (statusTxt) statusTxt.innerText = '오프라인 저장됨';
-    });
+    const payload = Object.assign({}, updatesObj, { updatedAt: Date.now() });
+    dbRef.update(payload)
+      .then(() => {
+        if (ind) ind.classList.remove('syncing');
+      })
+      .catch(err => {
+        console.error('Firebase Partial Sync Error:', err);
+        if (ind) ind.classList.remove('syncing');
+      });
   }
 
-  // 전체 동기화 (수동 동기화 버튼 / 백업 복원 / 초기 세팅용)
   function syncLocalToFirebase(showFeedback = false) {
     if (!dbRef || isRemoteUpdating) return;
     const ind = document.getElementById('sync-indicator');
@@ -3352,15 +3464,22 @@
       reader.onload = (e) => {
         const img = new Image();
         img.onload = () => {
-          let w = img.width, h = img.height;
+          let w = img.width;
+          let h = img.height;
           if (w > maxSize || h > maxSize) {
-            if (w > h) { h = Math.round((h * maxSize) / w); w = maxSize; }
-            else { w = Math.round((w * maxSize) / h); h = maxSize; }
+            if (w > h) {
+              h = Math.round((h * maxSize) / w);
+              w = maxSize;
+            } else {
+              w = Math.round((w * maxSize) / h);
+              h = maxSize;
+            }
           }
           const canvas = document.createElement('canvas');
           canvas.width = w;
           canvas.height = h;
-          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
           resolve(canvas.toDataURL('image/jpeg', quality));
         };
         img.onerror = reject;
@@ -3466,7 +3585,8 @@
 
   function openTodayDiaryQuick() {
     triggerHaptic(8);
-    openDiaryModal(formatYMD(new Date()));
+    const todayStr = formatYMD(new Date());
+    openDiaryModal(todayStr);
   }
 
   function onCalendarDateClick(dateStr) {
@@ -3479,7 +3599,6 @@
     }
   }
 
-  /* Calendar Rendering */
   function renderCalendar() {
     const grid = document.getElementById('cal-grid');
     if (!grid) return;
@@ -3577,7 +3696,7 @@
     const upcoming = [];
     Object.keys(scheduleStore).forEach(dStr => {
       if (dStr >= todayStr) {
-        normalizeArray(scheduleStore[dStr]).forEach(item => {
+        (scheduleStore[dStr] || []).forEach(item => {
           upcoming.push({ dateStr: dStr, ...item });
         });
       }
@@ -3658,40 +3777,46 @@
       return;
     }
 
+    const defaultPlaceholderIcon = `<i class="fa-regular fa-note-sticky placeholder-mono-icon"></i>`;
+
     sortedDates.forEach((dateStr, cardIndex) => {
       const entry = diaryStore[dateStr];
       const [yy, mm, dd] = dateStr.split('-').map(Number);
       const dayName = DAY_LABELS[new Date(yy, mm - 1, dd).getDay()];
-      const photos = normalizeArray(entry.photos);
-      const badges = entry.badges ? normalizeArray(entry.badges) : (entry.withWho ? [entry.withWho] : []);
-      const emojis = entry.emojis ? normalizeArray(entry.emojis) : (entry.emoji ? [entry.emoji] : []);
-      const favHeartHtml = entry.favorite ? `<span style="color:var(--color-danger);">♥</span>` : '';
+      const photos = entry.photos || [];
+      const badges = entry.badges || (entry.withWho ? [entry.withWho] : []);
+      const emojis = entry.emojis || (entry.emoji ? [entry.emoji] : []);
+      const favHeartHtml = entry.favorite ? `<i class="fa-solid fa-heart" style="color:var(--color-heart); font-size:0.78rem;"></i>` : '';
 
+      // 1) 2열 갤러리형
       if (feedLayoutMode === 'grid2') {
         const gCard = document.createElement('div');
         gCard.className = 'feed-grid2-card';
         gCard.onclick = () => { triggerHaptic(6); openDiaryModal(dateStr); };
         const mediaHtml = photos.length > 0
           ? `<img loading="lazy" decoding="async" src="${escapeHtml(photos[0])}">${photos.length > 1 ? `<span class="cal-photo-count-badge">+${photos.length - 1}</span>` : ''}`
-          : `<span>${escapeHtml(emojis[0] || '📖')}</span>`;
-        const summary = (entry.text || '').trim() || badges.map(b => '#' + b).join(' ') || emojis.join('') || `${mm}월 ${dd}일`;
+          : (emojis[0] ? `<span>${escapeHtml(emojis[0])}</span>` : defaultPlaceholderIcon);
+        const rawSummary = (entry.text || '').trim() || badges.map(b => '#' + b).join(' ') || emojis.join('') || `${mm}월 ${dd}일`;
         gCard.innerHTML = `
           <div class="feed-grid2-photo">${mediaHtml}</div>
           <div class="feed-grid2-body">
             <div class="feed-grid2-date">${mm}.${dd} (${dayName}) ${favHeartHtml}</div>
-            <div class="feed-grid2-text">${escapeHtml(summary)}</div>
+            <div class="feed-grid2-text">${escapeHtml(rawSummary)}</div>
           </div>
         `;
         container.appendChild(gCard);
         return;
       }
 
+      // 2) 깔끔한 리스트형
       if (feedLayoutMode === 'list') {
         const lRow = document.createElement('div');
         lRow.className = 'feed-list-row';
         lRow.onclick = () => { triggerHaptic(6); openDiaryModal(dateStr); };
-        const thumbHtml = photos.length > 0 ? `<img loading="lazy" decoding="async" src="${escapeHtml(photos[0])}">` : `<span>${escapeHtml(emojis[0] || '📖')}</span>`;
-        const summary = (entry.text || '').trim() || badges.map(b => '#' + b).join(' ') || `${mm}월 ${dd}일 기록`;
+        const thumbHtml = photos.length > 0
+          ? `<img loading="lazy" decoding="async" src="${escapeHtml(photos[0])}">`
+          : (emojis[0] ? `<span>${escapeHtml(emojis[0])}</span>` : defaultPlaceholderIcon);
+        const rawSummary = (entry.text || '').trim() || badges.map(b => '#' + b).join(' ') || `${mm}월 ${dd}일 기록`;
         lRow.innerHTML = `
           <div class="feed-list-thumb">${thumbHtml}</div>
           <div style="flex:1; min-width:0; display:flex; flex-direction:column; gap:3px;">
@@ -3699,14 +3824,15 @@
               <span style="font-size:0.76rem; font-weight:800; color:var(--accent-blue);">${mm}월 ${dd}일 (${dayName}) ${favHeartHtml}</span>
               <span style="font-size:0.85rem;">${escapeHtml(emojis.join(''))}</span>
             </div>
-            <div style="font-size:0.88rem; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(summary)}</div>
-            ${badges.length > 0 ? `<div style="font-size:0.72rem; color:var(--text-sub);">${escapeHtml(badges.map(b => '#' + b).join(' '))}</div>` : ''}
+            <div style="font-size:0.88rem; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(rawSummary)}</div>
+            ${badges.length > 0 ? `<div style="font-size:0.72rem; color:var(--text-sub);">${badges.map(b => '#' + escapeHtml(b)).join(' ')}</div>` : ''}
           </div>
         `;
         container.appendChild(lRow);
         return;
       }
 
+      // 3) 포토북 1장 집중 뷰
       if (feedLayoutMode === 'photobook') {
         const pbCard = document.createElement('div');
         pbCard.className = 'feed-photobook-card';
@@ -3714,7 +3840,8 @@
         const stamp = formatFilmStamp(dateStr);
         const frameInner = photos.length > 0
           ? `<img loading="lazy" decoding="async" src="${escapeHtml(photos[0])}"><span class="film-date-stamp">${stamp}</span>${photos.length > 1 ? `<span class="cal-photo-count-badge" style="top:10px; right:10px; bottom:auto;">1/${photos.length}</span>` : ''}`
-          : `<span>${escapeHtml(emojis[0] || '📖')}</span>`;
+          : (emojis[0] ? `<span>${escapeHtml(emojis[0])}</span>` : defaultPlaceholderIcon);
+        const pbText = entry.text ? escapeHtml(entry.text) : (emojis.length > 0 ? escapeHtml(emojis.join(' ')) : '기록 보기');
         pbCard.innerHTML = `
           <div style="display:flex; justify-content:space-between; align-items:center;">
             <span style="font-family:var(--display-font); font-size:0.8rem; font-weight:800; letter-spacing:0.6px; color:var(--text-sub);">PAGE ${String(cardIndex + 1).padStart(2, '0')} / ${String(sortedDates.length).padStart(2, '0')}</span>
@@ -3723,16 +3850,20 @@
           <div class="feed-photobook-frame">${frameInner}</div>
           <div style="display:flex; flex-direction:column; gap:5px;">
             ${badges.length > 0 ? `<div class="badge-wrap">${badges.map(b => `<span class="badge-pill">#${escapeHtml(b)}</span>`).join('')}</div>` : ''}
-            <div style="font-size:0.9rem; line-height:1.5; color:var(--text-main); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;">${escapeHtml(entry.text || emojis.join(' ') || '기록 보기')}</div>
+            <div style="font-size:0.9rem; line-height:1.5; color:var(--text-main); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;">${pbText}</div>
           </div>
         `;
         container.appendChild(pbCard);
         return;
       }
 
+      // 4) 기본 큰 카드형
       const card = document.createElement('div');
       card.className = 'cal-timeline-card';
-      card.onclick = () => { triggerHaptic(6); openDiaryModal(dateStr); };
+      card.onclick = () => {
+        triggerHaptic(6);
+        openDiaryModal(dateStr);
+      };
 
       const ratioCls = photoRatioMode === 'original' ? ' ratio-original' : '';
       let photoHtml = '';
@@ -3755,7 +3886,7 @@
         `).join('');
         photoHtml = `<div class="cal-card-photo-scroller">${slides}</div>`;
       } else {
-        photoHtml = `<div class="cal-card-placeholder-box">${escapeHtml(emojis[0] || '📖')}</div>`;
+        photoHtml = `<div class="cal-card-placeholder-box">${emojis[0] ? escapeHtml(emojis[0]) : defaultPlaceholderIcon}</div>`;
       }
 
       const emojiPillsHtml = emojis.length > 0 ? `<span class="badge-pill" style="font-size:0.92rem; letter-spacing:1px; max-width:100%; flex-wrap:wrap;">${escapeHtml(emojis.join(''))}</span>` : '';
@@ -3769,24 +3900,25 @@
               ${emojiPillsHtml}
             </div>
           </div>
-          <div class="badge-wrap" data-badge-slot="1" style="${badges.length ? '' : 'display:none;'}"></div>
+          ${badges.length > 0 ? `<div class="badge-wrap" data-role="card-badges"></div>` : ''}
           ${entry.text ? `<div style="font-size:0.9rem; line-height:1.5; color:var(--text-main); margin-top:2px; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden;">${escapeHtml(entry.text)}</div>` : ''}
         </div>
       `;
 
-      const badgeSlot = card.querySelector('[data-badge-slot]');
-      if (badgeSlot && badges.length > 0) {
+      const badgeContainer = card.querySelector('[data-role="card-badges"]');
+      if (badgeContainer) {
         badges.forEach(b => {
           const pill = document.createElement('span');
           pill.className = 'badge-pill clickable-person';
-          pill.innerText = `#${b}`;
-          pill.onclick = (e) => {
-            e.stopPropagation();
+          pill.textContent = `#${b}`;
+          pill.onclick = (ev) => {
+            ev.stopPropagation();
             openPersonProfileModal(b);
           };
-          badgeSlot.appendChild(pill);
+          badgeContainer.appendChild(pill);
         });
       }
+
       container.appendChild(card);
     });
   }
@@ -3807,6 +3939,7 @@
     document.getElementById('ov-panel-week').style.display = (mode === 'week') ? 'block' : 'none';
     document.getElementById('ov-panel-collage').style.display = (mode === 'collage') ? 'block' : 'none';
     document.getElementById('ov-panel-year').style.display = (mode === 'year') ? 'block' : 'none';
+
     renderCurrentOverviewView();
   }
 
@@ -3832,10 +3965,11 @@
     updateTodayJumpButtons();
   }
 
-  /* 1) Weekly 7-Day Daily Log */
+  /* 1) Weekly 7-Day Equal Daily Log */
   function getStartOfWeek(date) {
     const d = new Date(date);
-    const diff = (d.getDay() + 6) % 7;
+    const day = d.getDay();
+    const diff = (day + 6) % 7;
     d.setDate(d.getDate() - diff);
     d.setHours(0, 0, 0, 0);
     return d;
@@ -3848,6 +3982,7 @@
     const monday = getStartOfWeek(viewDate);
     const sunday = new Date(monday);
     sunday.setDate(monday.getDate() + 6);
+
     document.getElementById('week-nav-title').innerText =
       `${monday.getMonth() + 1}.${monday.getDate()} - ${sunday.getMonth() + 1}.${sunday.getDate()} (${monday.getFullYear()})`;
 
@@ -3862,28 +3997,40 @@
 
       const row = document.createElement('div');
       row.className = 'weekly-log-row' + (dStr === todayStr ? ' is-today-row' : '') + (!entry ? ' is-empty-row' : '');
-      row.onclick = () => { triggerHaptic(6); onCalendarDateClick(dStr); };
+      row.onclick = () => {
+        triggerHaptic(6);
+        onCalendarDateClick(dStr);
+      };
 
       const dateColClass = 'wlog-date-col' + (dayIdx === 0 ? ' is-sun' : (dayIdx === 6 ? ' is-sat' : ''));
-      const emojis = entry ? (entry.emojis ? normalizeArray(entry.emojis) : (entry.emoji ? [entry.emoji] : [])) : [];
-      const badges = entry ? (entry.badges ? normalizeArray(entry.badges) : (entry.withWho ? [entry.withWho] : [])) : [];
-      const photos = entry ? normalizeArray(entry.photos) : [];
+      const emojis = entry ? (entry.emojis || (entry.emoji ? [entry.emoji] : [])) : [];
+      const badges = entry ? (entry.badges || (entry.withWho ? [entry.withWho] : [])) : [];
+      const hasPhoto = entry && entry.photos && entry.photos.length > 0;
 
       let thumbHtml = `<span style="font-size:0.95rem; color:var(--text-sub);">+</span>`;
-      if (photos.length > 0) thumbHtml = `<img loading="lazy" decoding="async" src="${escapeHtml(photos[0])}">`;
-      else if (emojis.length > 0) thumbHtml = `<span>${escapeHtml(emojis[0])}</span>`;
-      else if (entry) thumbHtml = `<span>📖</span>`;
+      if (hasPhoto) {
+        thumbHtml = `<img loading="lazy" decoding="async" src="${escapeHtml(entry.photos[0])}">`;
+      } else if (emojis.length > 0) {
+        thumbHtml = `<span>${escapeHtml(emojis[0])}</span>`;
+      } else if (entry) {
+        thumbHtml = `<i class="fa-regular fa-note-sticky placeholder-mono-icon"></i>`;
+      }
 
-      let titleHtml = '', subHtml = '';
+      let titleHtml = '';
+      let subHtml = '';
+
       if (!entry) {
         titleHtml = `<div class="wlog-title" style="color:var(--text-sub); font-weight:500;">${dObj.getMonth() + 1}월 ${dObj.getDate()}일</div>`;
       } else {
         const cleanText = (entry.text || '').trim();
         const badgeLine = badges.map(b => `#${b}`).join(' ');
         const emojiLine = emojis.join('');
+
         if (cleanText) {
           titleHtml = `<div class="wlog-title">${escapeHtml(cleanText)}</div>`;
-          if (emojiLine || badgeLine) subHtml = `<div class="wlog-sub">${escapeHtml(emojiLine)} ${escapeHtml(badgeLine)}</div>`;
+          if (emojiLine || badgeLine) {
+            subHtml = `<div class="wlog-sub">${escapeHtml(emojiLine)} ${escapeHtml(badgeLine)}</div>`;
+          }
         } else if (badgeLine) {
           titleHtml = `<div class="wlog-title">${escapeHtml(badgeLine)}</div>`;
           if (emojiLine) subHtml = `<div class="wlog-sub">${escapeHtml(emojiLine)}</div>`;
@@ -3900,7 +4047,10 @@
           <span class="wlog-date-num">${dObj.getDate()}</span>
         </div>
         <div class="wlog-thumb-box">${thumbHtml}</div>
-        <div class="wlog-content-col">${titleHtml}${subHtml}</div>
+        <div class="wlog-content-col">
+          ${titleHtml}
+          ${subHtml}
+        </div>
       `;
       list.appendChild(row);
     }
@@ -3913,7 +4063,7 @@
     updateTodayJumpButtons();
   }
 
-  /* 2) Monthly Collage & Recap Report */
+  /* 2) DayPic Style Monthly Collage & Recap Report */
   function renderMonthlyCollageAndRecap() {
     const y = viewDate.getFullYear();
     const m = viewDate.getMonth();
@@ -3932,15 +4082,24 @@
 
     monthDates.forEach(dStr => {
       const entry = diaryStore[dStr];
-      const photos = normalizeArray(entry.photos);
-      if (photos.length > 0) {
-        totalPhotos += photos.length;
-        photoItems.push({ dateStr: dStr, dayNum: dStr.slice(8, 10), url: photos[0] });
+      if (entry.photos && entry.photos.length > 0) {
+        totalPhotos += entry.photos.length;
+        photoItems.push({
+          dateStr: dStr,
+          dayNum: dStr.slice(8, 10),
+          url: entry.photos[0]
+        });
       }
-      const badges = entry.badges ? normalizeArray(entry.badges) : (entry.withWho ? [entry.withWho] : []);
-      badges.forEach(b => { withCounts[b] = (withCounts[b] || 0) + 1; });
-      const emojis = entry.emojis ? normalizeArray(entry.emojis) : (entry.emoji ? [entry.emoji] : []);
-      emojis.forEach(em => { emojiCounts[em] = (emojiCounts[em] || 0) + 1; });
+
+      const badges = entry.badges || (entry.withWho ? [entry.withWho] : []);
+      badges.forEach(b => {
+        withCounts[b] = (withCounts[b] || 0) + 1;
+      });
+
+      const emojis = entry.emojis || (entry.emoji ? [entry.emoji] : []);
+      emojis.forEach(em => {
+        emojiCounts[em] = (emojiCounts[em] || 0) + 1;
+      });
     });
 
     const gridContainer = document.getElementById('collage-grid-container');
@@ -3957,8 +4116,14 @@
       photoItems.forEach(item => {
         const tile = document.createElement('div');
         tile.className = 'collage-tile';
-        tile.innerHTML = `<img loading="lazy" decoding="async" src="${escapeHtml(item.url)}"><span class="collage-tile-date">${Number(item.dayNum)}</span>`;
-        tile.onclick = () => { triggerHaptic(6); openDiaryModal(item.dateStr); };
+        tile.innerHTML = `
+          <img loading="lazy" decoding="async" src="${escapeHtml(item.url)}">
+          <span class="collage-tile-date">${Number(item.dayNum)}</span>
+        `;
+        tile.onclick = () => {
+          triggerHaptic(6);
+          openDiaryModal(item.dateStr);
+        };
         grid.appendChild(tile);
       });
       gridContainer.appendChild(grid);
@@ -3975,16 +4140,27 @@
     document.getElementById('recap-archive-count').innerText = `${monthArchives.length}건`;
 
     const topWithBox = document.getElementById('recap-top-with');
+    topWithBox.innerHTML = '';
     const sortedWith = Object.entries(withCounts).sort((a, b) => b[1] - a[1]).slice(0, 4);
-    topWithBox.innerHTML = sortedWith.length === 0
-      ? `<span style="font-size:0.8rem; color:var(--text-sub);">-</span>`
-      : sortedWith.map(([name, cnt], idx) => `<div class="recap-rank-pill">${idx === 0 ? '👑 ' : ''}#${escapeHtml(name)} <span class="recap-rank-count">${cnt}회</span></div>`).join('');
+    if (sortedWith.length === 0) {
+      topWithBox.innerHTML = `<span style="font-size:0.8rem; color:var(--text-sub);">-</span>`;
+    } else {
+      sortedWith.forEach(([name, cnt], idx) => {
+        const crown = idx === 0 ? `<i class="fa-solid fa-crown" style="color:var(--color-star); font-size:0.72rem;"></i>` : '';
+        topWithBox.innerHTML += `<div class="recap-rank-pill">${crown}#${escapeHtml(name)} <span class="recap-rank-count">${cnt}회</span></div>`;
+      });
+    }
 
     const topEmojiBox = document.getElementById('recap-top-emojis');
+    topEmojiBox.innerHTML = '';
     const sortedEmojis = Object.entries(emojiCounts).sort((a, b) => b[1] - a[1]).slice(0, 5);
-    topEmojiBox.innerHTML = sortedEmojis.length === 0
-      ? `<span style="font-size:0.8rem; color:var(--text-sub);">-</span>`
-      : sortedEmojis.map(([em, cnt]) => `<div class="recap-rank-pill">${escapeHtml(em)} <span class="recap-rank-count">${cnt}회</span></div>`).join('');
+    if (sortedEmojis.length === 0) {
+      topEmojiBox.innerHTML = `<span style="font-size:0.8rem; color:var(--text-sub);">-</span>`;
+    } else {
+      sortedEmojis.forEach(([em, cnt]) => {
+        topEmojiBox.innerHTML += `<div class="recap-rank-pill">${escapeHtml(em)} <span class="recap-rank-count">${cnt}회</span></div>`;
+      });
+    }
 
     renderMonthlyMoodPalette(photoItems.map(p => p.url));
   }
@@ -3993,6 +4169,7 @@
     const group = document.getElementById('recap-palette-group');
     const box = document.getElementById('recap-mood-palette');
     if (!group || !box) return;
+
     if (!urls || urls.length === 0) {
       group.style.display = 'none';
       box.innerHTML = '';
@@ -4000,16 +4177,20 @@
     }
 
     group.style.display = 'flex';
+    const sampleUrls = urls.slice(0, 6);
     const extracted = [];
-    for (const url of urls.slice(0, 6)) {
+
+    for (const url of sampleUrls) {
       const hex = await sampleDominantColorFromUrl(url);
       if (hex && !extracted.includes(hex)) extracted.push(hex);
       if (extracted.length >= 4) break;
     }
+
     if (extracted.length === 0) {
       group.style.display = 'none';
       return;
     }
+
     box.innerHTML = extracted.map(hex => `
       <div class="mood-swatch-item">
         <div class="mood-swatch-circle" style="background:${hex};"></div>
@@ -4018,8 +4199,10 @@
     `).join('');
   }
 
+  // Safari 캐시된 비-CORS 이미지 충돌을 피하기 위해 쿼리 파라미터로 분리
   function sampleDominantColorFromUrl(url) {
     return new Promise((resolve) => {
+      if (!url) return resolve(null);
       const img = new Image();
       img.crossOrigin = 'anonymous';
       img.onload = () => {
@@ -4033,19 +4216,29 @@
           let r = 0, g = 0, b = 0, cnt = 0;
           for (let i = 0; i < data.length; i += 4) {
             if (data[i + 3] < 128) continue;
-            r += data[i]; g += data[i + 1]; b += data[i + 2]; cnt++;
+            r += data[i];
+            g += data[i + 1];
+            b += data[i + 2];
+            cnt++;
           }
           if (!cnt) return resolve(null);
           const toHex = n => Math.round(n / cnt).toString(16).padStart(2, '0').toUpperCase();
           resolve(`#${toHex(r)}${toHex(g)}${toHex(b)}`);
-        } catch (e) { resolve(null); }
+        } catch (e) {
+          resolve(null);
+        }
       };
       img.onerror = () => resolve(null);
-      img.src = url;
+      if (url.startsWith('data:')) {
+        img.src = url;
+      } else {
+        const sep = url.includes('?') ? '&' : '?';
+        img.src = `${url}${sep}cors=1`;
+      }
     });
   }
 
-  /* 3) [디자인 3순위] 연간 365 월별 매트릭스 (JAN ~ DEC 12개월 블록) & 연간 결산 */
+  /* 3) Yearly 365 Matrix (잔디: 12개월 월별 블록 / 포토: 365 통합 포토월) & Annual Recap */
   function setYearlyMatrixMode(mode) {
     triggerHaptic(6);
     yearlyMatrixMode = mode;
@@ -4066,7 +4259,7 @@
     document.getElementById('matrix-year-title').innerText = `${y} LIFE MATRIX`;
 
     const yearPrefix = `${y}-`;
-    const yearEntries = Object.keys(diaryStore).filter(d => d.startsWith(yearPrefix));
+    const yearEntries = Object.keys(diaryStore).filter(d => d.startsWith(yearPrefix)).sort();
     document.getElementById('matrix-recorded-count').innerText = `${yearEntries.length}일 기록됨`;
 
     const isLeap = (y % 4 === 0 && y % 100 !== 0) || (y % 400 === 0);
@@ -4079,11 +4272,10 @@
     yearEntries.forEach(dStr => {
       const entry = diaryStore[dStr];
       if (!entry) return;
-      const photos = normalizeArray(entry.photos);
-      totalYearPhotos += photos.length;
-      const badges = entry.badges ? normalizeArray(entry.badges) : (entry.withWho ? [entry.withWho] : []);
+      if (entry.photos && entry.photos.length > 0) totalYearPhotos += entry.photos.length;
+      const badges = entry.badges || (entry.withWho ? [entry.withWho] : []);
       badges.forEach(b => { yearWithCounts[b] = (yearWithCounts[b] || 0) + 1; });
-      const emojis = entry.emojis ? normalizeArray(entry.emojis) : (entry.emoji ? [entry.emoji] : []);
+      const emojis = entry.emojis || (entry.emoji ? [entry.emoji] : []);
       emojis.forEach(em => { yearEmojiCounts[em] = (yearEmojiCounts[em] || 0) + 1; });
     });
 
@@ -4097,93 +4289,150 @@
     document.getElementById('year-recap-archive-count').innerText = `${yearArchives.length}건`;
 
     const yearTopWithBox = document.getElementById('year-recap-top-with');
+    yearTopWithBox.innerHTML = '';
     const sortedYearWith = Object.entries(yearWithCounts).sort((a, b) => b[1] - a[1]).slice(0, 3);
-    yearTopWithBox.innerHTML = sortedYearWith.length === 0
-      ? `<span style="font-size:0.8rem; color:var(--text-sub);">-</span>`
-      : sortedYearWith.map(([name, cnt], idx) => `<div class="recap-rank-pill">${idx === 0 ? '👑 ' : ''}#${escapeHtml(name)} <span class="recap-rank-count">${cnt}회</span></div>`).join('');
+    if (sortedYearWith.length === 0) {
+      yearTopWithBox.innerHTML = `<span style="font-size:0.8rem; color:var(--text-sub);">-</span>`;
+    } else {
+      sortedYearWith.forEach(([name, cnt], idx) => {
+        const crown = idx === 0 ? `<i class="fa-solid fa-crown" style="color:var(--color-star); font-size:0.72rem;"></i>` : '';
+        yearTopWithBox.innerHTML += `<div class="recap-rank-pill">${crown}#${escapeHtml(name)} <span class="recap-rank-count">${cnt}회</span></div>`;
+      });
+    }
 
     const yearTopEmojiBox = document.getElementById('year-recap-top-emojis');
+    yearTopEmojiBox.innerHTML = '';
     const sortedYearEmojis = Object.entries(yearEmojiCounts).sort((a, b) => b[1] - a[1]).slice(0, 5);
-    yearTopEmojiBox.innerHTML = sortedYearEmojis.length === 0
-      ? `<span style="font-size:0.8rem; color:var(--text-sub);">-</span>`
-      : sortedYearEmojis.map(([em, cnt]) => `<div class="recap-rank-pill">${escapeHtml(em)} <span class="recap-rank-count">${cnt}회</span></div>`).join('');
+    if (sortedYearEmojis.length === 0) {
+      yearTopEmojiBox.innerHTML = `<span style="font-size:0.8rem; color:var(--text-sub);">-</span>`;
+    } else {
+      sortedYearEmojis.forEach(([em, cnt]) => {
+        yearTopEmojiBox.innerHTML += `<div class="recap-rank-pill">${escapeHtml(em)} <span class="recap-rank-count">${cnt}회</span></div>`;
+      });
+    }
 
-    let firstActiveDate = '';
+    let firstActiveDate = yearEntries.length > 0 ? yearEntries[0] : '';
 
-    for (let m = 0; m < 12; m++) {
-      const daysInM = new Date(y, m + 1, 0).getDate();
-      const monthBlock = document.createElement('div');
-      monthBlock.className = 'matrix-month-block';
+    // 포토 모드: 월 구분 없이 1년 365(366)칸 전체를 하나의 포토월로 통합
+    if (yearlyMatrixMode === 'photo') {
+      board.className = 'matrix-grid-scroll photo-wall-mode';
+      const startYear = new Date(y, 0, 1);
 
-      let monthCount = 0;
-      const monthGrid = document.createElement('div');
-      monthGrid.className = 'matrix-grid-scroll';
-
-      for (let d = 1; d <= daysInM; d++) {
-        const dStr = `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+      for (let i = 0; i < totalDays; i++) {
+        const cur = new Date(startYear);
+        cur.setDate(startYear.getDate() + i);
+        const dStr = formatYMD(cur);
         const entry = diaryStore[dStr];
+
         const cell = document.createElement('div');
         cell.className = 'matrix-cell';
 
         if (entry) {
-          monthCount++;
-          if (!firstActiveDate) firstActiveDate = dStr;
-          const photos = normalizeArray(entry.photos);
-          const count = photos.length + (entry.text ? 1 : 0);
-          if (yearlyMatrixMode === 'photo' && photos.length > 0) {
-            cell.innerHTML = `<img loading="lazy" decoding="async" src="${escapeHtml(photos[0])}">`;
+          if (entry.photos && entry.photos.length > 0) {
+            cell.innerHTML = `<img loading="lazy" decoding="async" src="${escapeHtml(entry.photos[0])}">`;
           } else {
-            if (count >= 3) cell.classList.add('c-high');
-            else if (count >= 1) cell.classList.add('c-mid');
-            else cell.classList.add('c-low');
+            cell.classList.add('c-low');
           }
         }
 
         cell.onclick = () => {
           triggerHaptic(6);
-          document.querySelectorAll('.matrix-cell').forEach(c => c.classList.remove('active-cell'));
+          board.querySelectorAll('.matrix-cell').forEach(c => c.classList.remove('active-cell'));
           cell.classList.add('active-cell');
           updateInspectorWithDate(dStr);
         };
-        monthGrid.appendChild(cell);
+
+        board.appendChild(cell);
       }
+    } else {
+      // 잔디 모드: JAN ~ DEC 12개월 월별 포스터 블록
+      board.className = 'matrix-months-grid';
 
-      const header = document.createElement('div');
-      header.className = 'matrix-month-header';
-      header.innerHTML = `<span>${MONTH_SHORT[m]} · ${m + 1}월</span><span class="matrix-month-cnt">${monthCount}</span>`;
+      for (let mIdx = 0; mIdx < 12; mIdx++) {
+        const firstDay = new Date(y, mIdx, 1).getDay();
+        const daysInM = new Date(y, mIdx + 1, 0).getDate();
+        const mPrefix = `${y}-${String(mIdx + 1).padStart(2, '0')}`;
+        const mCount = yearEntries.filter(d => d.startsWith(mPrefix)).length;
 
-      monthBlock.appendChild(header);
-      monthBlock.appendChild(monthGrid);
-      board.appendChild(monthBlock);
+        const block = document.createElement('div');
+        block.className = 'matrix-month-block';
+        block.innerHTML = `
+          <div class="matrix-month-header">
+            <span>${MONTH_SHORT[mIdx]} · ${mIdx + 1}월</span>
+            <span style="color:${mCount > 0 ? 'var(--accent-blue)' : 'var(--text-sub)'};">${mCount}일</span>
+          </div>
+          <div class="matrix-month-cells"></div>
+        `;
+
+        const cellsWrap = block.querySelector('.matrix-month-cells');
+
+        for (let p = 0; p < firstDay; p++) {
+          const pad = document.createElement('div');
+          pad.className = 'matrix-cell is-pad';
+          cellsWrap.appendChild(pad);
+        }
+
+        for (let dNum = 1; dNum <= daysInM; dNum++) {
+          const dStr = `${mPrefix}-${String(dNum).padStart(2, '0')}`;
+          const entry = diaryStore[dStr];
+          const cell = document.createElement('div');
+          cell.className = 'matrix-cell';
+
+          if (entry) {
+            const count = (entry.photos ? entry.photos.length : 0) + (entry.text ? 1 : 0);
+            if (count >= 3) cell.classList.add('c-high');
+            else if (count >= 1) cell.classList.add('c-mid');
+            else cell.classList.add('c-low');
+          }
+
+          cell.onclick = () => {
+            triggerHaptic(6);
+            board.querySelectorAll('.matrix-cell').forEach(c => c.classList.remove('active-cell'));
+            cell.classList.add('active-cell');
+            updateInspectorWithDate(dStr);
+          };
+
+          cellsWrap.appendChild(cell);
+        }
+
+        board.appendChild(block);
+      }
     }
 
-    updateInspectorWithDate(firstActiveDate || formatYMD(new Date()));
+    if (firstActiveDate) {
+      updateInspectorWithDate(firstActiveDate);
+    } else {
+      updateInspectorWithDate(formatYMD(new Date()));
+    }
   }
 
   function updateInspectorWithDate(dStr) {
     inspectorSelectedDate = dStr;
     const entry = diaryStore[dStr];
     const [y, m, d] = dStr.split('-');
+
     document.getElementById('insp-date').innerText = `${Number(m)}월 ${Number(d)}일 (${y})`;
 
-    const thumbBox = document.getElementById('insp-thumb');
     if (entry) {
-      const badges = entry.badges ? normalizeArray(entry.badges) : (entry.withWho ? [entry.withWho] : []);
-      const emojis = entry.emojis ? normalizeArray(entry.emojis) : (entry.emoji ? [entry.emoji] : []);
-      const photos = normalizeArray(entry.photos);
+      const badges = entry.badges || (entry.withWho ? [entry.withWho] : []);
+      const emojis = entry.emojis || (entry.emoji ? [entry.emoji] : []);
       const badgeLine = badges.map(b => '#' + b).join(' ');
 
       document.getElementById('insp-title').innerText = entry.text ? entry.text.slice(0, 22) : (badgeLine || emojis.join('') || `${Number(m)}월 ${Number(d)}일`);
       document.getElementById('insp-desc').innerText = entry.text ? badgeLine : '';
-      if (photos.length > 0) {
-        thumbBox.innerHTML = `<img loading="lazy" decoding="async" src="${escapeHtml(photos[0])}" style="width:100%; height:100%; object-fit:cover; border-radius:8px;">`;
+
+      const thumbBox = document.getElementById('insp-thumb');
+      if (entry.photos && entry.photos.length > 0) {
+        thumbBox.innerHTML = `<img loading="lazy" decoding="async" src="${escapeHtml(entry.photos[0])}" style="width:100%; height:100%; object-fit:cover; border-radius:8px;">`;
+      } else if (emojis[0]) {
+        thumbBox.innerText = emojis[0];
       } else {
-        thumbBox.innerText = emojis[0] || '📖';
+        thumbBox.innerHTML = `<i class="fa-regular fa-note-sticky placeholder-mono-icon"></i>`;
       }
     } else {
       document.getElementById('insp-title').innerText = '기록 없음';
       document.getElementById('insp-desc').innerText = '';
-      thumbBox.innerText = '▫️';
+      document.getElementById('insp-thumb').innerHTML = `<i class="fa-regular fa-calendar placeholder-mono-icon"></i>`;
     }
   }
 
@@ -4193,8 +4442,9 @@
   }
 
   function refreshDiaryPrompt() {
+    const randomPrompt = DIARY_PROMPTS[Math.floor(Math.random() * DIARY_PROMPTS.length)];
     const textarea = document.getElementById('diary-input-text');
-    if (textarea) textarea.placeholder = DIARY_PROMPTS[Math.floor(Math.random() * DIARY_PROMPTS.length)];
+    if (textarea) textarea.placeholder = randomPrompt;
   }
 
   function switchDiaryModalMode(mode) {
@@ -4219,8 +4469,13 @@
   function updateFavButtonUI() {
     const btn = document.getElementById('btn-diary-fav');
     if (!btn) return;
-    btn.classList.toggle('active', tempDiaryFavorite);
-    btn.innerHTML = tempDiaryFavorite ? `<i class="fa-solid fa-heart"></i>` : `<i class="fa-regular fa-heart"></i>`;
+    if (tempDiaryFavorite) {
+      btn.classList.add('active');
+      btn.innerHTML = `<i class="fa-solid fa-heart"></i>`;
+    } else {
+      btn.classList.remove('active');
+      btn.innerHTML = `<i class="fa-regular fa-heart"></i>`;
+    }
   }
 
   function toggleDiaryFavorite() {
@@ -4231,7 +4486,7 @@
     if (selectedDateStr && diaryStore[selectedDateStr]) {
       diaryStore[selectedDateStr].favorite = tempDiaryFavorite;
       safeSaveLocal();
-      syncPathsToFirebase({ [`diaries/${selectedDateStr}/favorite`]: tempDiaryFavorite });
+      syncPathsToFirebase({ [`diaries/${selectedDateStr}`]: diaryStore[selectedDateStr] });
       renderActiveTabOnly();
     } else {
       saveCurrentDiaryDraft();
@@ -4246,49 +4501,61 @@
     const backlinksBox = document.getElementById('diary-read-backlinks');
     const colophonEl = document.getElementById('diary-read-colophon');
 
-    const photos = normalizeArray(entry.photos);
+    const photos = entry.photos || [];
     if (photos.length > 0) {
       const stamp = formatFilmStamp(selectedDateStr);
       const count = photos.length;
       const gridClass = count === 1 ? 'cols-1' : (count === 2 ? 'cols-2' : (count === 3 ? 'cols-3' : 'cols-4'));
       const ratioCls = (count === 1 && photoRatioMode === 'original') ? ' ratio-original' : '';
+      const visiblePhotos = photos.slice(0, 4);
 
-      const tilesHtml = photos.slice(0, 4).map((src, idx) => `
-        <div class="ec-tile" onclick="openPhotoLightbox(${idx})">
-          <img loading="lazy" decoding="async" src="${escapeHtml(src)}">
-          ${idx === 0 ? `<span class="film-date-stamp" style="left:10px; right:auto; bottom:10px;">${stamp}</span>` : ''}
-          ${(idx === 3 && count > 4) ? `<div class="ec-more-overlay">+${count - 4}</div>` : ''}
+      const tilesHtml = visiblePhotos.map((src, idx) => {
+        const isLastWithMore = (idx === 3 && count > 4);
+        return `
+          <div class="ec-tile" onclick="openPhotoLightbox(${idx})">
+            <img loading="lazy" decoding="async" src="${escapeHtml(src)}">
+            ${idx === 0 ? `<span class="film-date-stamp" style="left:10px; right:auto; bottom:10px;">${stamp}</span>` : ''}
+            ${isLastWithMore ? `<div class="ec-more-overlay">+${count - 4}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+
+      galleryWrap.innerHTML = `
+        <div class="editorial-collage-grid ${gridClass}${ratioCls}">
+          ${tilesHtml}
         </div>
-      `).join('');
-
-      galleryWrap.innerHTML = `<div class="editorial-collage-grid ${gridClass}${ratioCls}">${tilesHtml}</div>`;
+      `;
       galleryWrap.style.display = 'block';
     } else {
       galleryWrap.innerHTML = '';
       galleryWrap.style.display = 'none';
     }
 
-    const badges = entry.badges ? normalizeArray(entry.badges) : (entry.withWho ? [entry.withWho] : []);
-    const emojis = entry.emojis ? normalizeArray(entry.emojis) : (entry.emoji ? [entry.emoji] : []);
+    const badges = entry.badges || (entry.withWho ? [entry.withWho] : []);
+    const emojis = entry.emojis || (entry.emoji ? [entry.emoji] : []);
     metaRow.innerHTML = '';
     if (emojis.length > 0) {
-      const moodSpan = document.createElement('span');
-      moodSpan.className = 'diary-read-mood-strip';
-      moodSpan.innerText = emojis.join('');
-      metaRow.appendChild(moodSpan);
+      metaRow.innerHTML += `<span class="diary-read-mood-strip">${escapeHtml(emojis.join(''))}</span>`;
     }
-    badges.forEach(b => {
-      const pill = document.createElement('span');
-      pill.className = 'badge-pill clickable-person';
-      pill.innerHTML = `#${escapeHtml(b)} <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:0.62rem; opacity:0.6;"></i>`;
-      pill.onclick = () => openPersonProfileModal(b);
-      metaRow.appendChild(pill);
-    });
+    if (badges.length > 0) {
+      badges.forEach(b => {
+        const pill = document.createElement('span');
+        pill.className = 'badge-pill clickable-person';
+        pill.innerHTML = `#${escapeHtml(b)} <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:0.62rem; opacity:0.6;"></i>`;
+        pill.onclick = () => openPersonProfileModal(b);
+        metaRow.appendChild(pill);
+      });
+    }
     metaRow.style.display = (emojis.length > 0 || badges.length > 0) ? 'flex' : 'none';
 
     const hasEssay = Boolean(entry.text && entry.text.trim().length > 0);
-    essayBox.innerText = hasEssay ? entry.text : '';
-    essayBox.style.display = hasEssay ? 'block' : 'none';
+    if (hasEssay) {
+      essayBox.innerText = entry.text;
+      essayBox.style.display = 'block';
+    } else {
+      essayBox.innerText = '';
+      essayBox.style.display = 'none';
+    }
 
     const linkedItems = archiveStore.filter(a => a.date === selectedDateStr);
     if (linkedItems.length > 0) {
@@ -4331,7 +4598,8 @@
     const val = textarea.value;
     const before = val.slice(0, start);
     const after = val.slice(end);
-    const prefix = (before.length > 0 && !before.endsWith('\n')) ? '\n' : '';
+    const needNewline = before.length > 0 && !before.endsWith('\n');
+    const prefix = needNewline ? '\n' : '';
 
     let insertText = '';
     if (type === 'bullet') insertText = `${prefix}• `;
@@ -4340,7 +4608,9 @@
     else if (type === 'quote') insertText = `${prefix}「  」`;
 
     textarea.value = before + insertText + after;
-    const cursorPos = type === 'quote' ? (before + insertText).length - 1 : (before + insertText).length;
+    const cursorPos = type === 'quote'
+      ? (before + insertText).length - 1
+      : (before + insertText).length;
     textarea.focus();
     textarea.setSelectionRange(cursorPos, cursorPos);
     saveCurrentDiaryDraft();
@@ -4352,7 +4622,7 @@
     const matchedDates = Object.keys(diaryStore)
       .filter(dStr => {
         const entry = diaryStore[dStr];
-        const badges = entry.badges ? normalizeArray(entry.badges) : (entry.withWho ? [entry.withWho] : []);
+        const badges = entry.badges || (entry.withWho ? [entry.withWho] : []);
         return badges.includes(personName);
       })
       .sort((a, b) => new Date(b) - new Date(a));
@@ -4369,12 +4639,14 @@
 
       matchedDates.forEach(dStr => {
         const entry = diaryStore[dStr];
-        normalizeArray(entry.photos).forEach(src => allPhotos.push({ dateStr: dStr, src }));
-        const emojis = entry.emojis ? normalizeArray(entry.emojis) : (entry.emoji ? [entry.emoji] : []);
+        if (entry.photos && entry.photos.length > 0) {
+          entry.photos.forEach(src => allPhotos.push({ dateStr: dStr, src }));
+        }
+        const emojis = entry.emojis || (entry.emoji ? [entry.emoji] : []);
         emojis.forEach(em => { emojiMap[em] = (emojiMap[em] || 0) + 1; });
       });
 
-      const topEmojis = Object.entries(emojiMap).sort((a, b) => b[1] - a[1]).slice(0, 3).map(x => x[0]).join(' ') || '✨';
+      const topEmojis = Object.entries(emojiMap).sort((a, b) => b[1] - a[1]).slice(0, 3).map(x => x[0]).join(' ') || '—';
 
       const photosHtml = allPhotos.length > 0 ? `
         <div style="font-size:0.78rem; font-weight:800; color:var(--text-sub); margin-top:4px;">함께 남긴 사진 (${allPhotos.length}장)</div>
@@ -4433,26 +4705,29 @@
     document.getElementById('person-modal').classList.remove('active');
     if (!document.getElementById('diary-modal').classList.contains('active')) {
       document.body.classList.remove('modal-open');
+      flushPendingRemoteRender();
     }
   }
 
-  /* Fullscreen Lightbox */
+  /* Fullscreen Photo Lightbox */
   function openPhotoLightbox(startIndex = 0) {
     const entry = diaryStore[selectedDateStr];
-    const photos = entry ? normalizeArray(entry.photos) : [];
-    if (photos.length === 0) return;
+    if (!entry || !entry.photos || entry.photos.length === 0) return;
     triggerHaptic(6);
 
-    currentLightboxPhotos = photos;
-    currentLightboxIndex = Math.min(photos.length - 1, Math.max(0, startIndex));
+    currentLightboxPhotos = entry.photos;
+    currentLightboxIndex = Math.min(currentLightboxPhotos.length - 1, Math.max(0, startIndex));
 
     const lb = document.getElementById('photo-lightbox');
+    const prevBtn = document.getElementById('lb-prev-btn');
+    const nextBtn = document.getElementById('lb-next-btn');
     const stampEl = document.getElementById('lightbox-date-stamp');
+
     if (stampEl) stampEl.innerText = formatFilmStamp(selectedDateStr);
 
-    const showNav = photos.length > 1;
-    document.getElementById('lb-prev-btn').style.display = showNav ? 'flex' : 'none';
-    document.getElementById('lb-next-btn').style.display = showNav ? 'flex' : 'none';
+    const showNav = currentLightboxPhotos.length > 1;
+    prevBtn.style.display = showNav ? 'flex' : 'none';
+    nextBtn.style.display = showNav ? 'flex' : 'none';
 
     renderLightboxCurrentPhoto();
     document.body.classList.add('lightbox-open');
@@ -4463,15 +4738,19 @@
     const imgEl = document.getElementById('lightbox-active-img');
     const counter = document.getElementById('lightbox-counter');
     if (!imgEl || currentLightboxPhotos.length === 0) return;
+
     imgEl.src = currentLightboxPhotos[currentLightboxIndex];
-    if (counter) counter.innerText = `${currentLightboxIndex + 1} / ${currentLightboxPhotos.length}`;
+    if (counter) {
+      counter.innerText = `${currentLightboxIndex + 1} / ${currentLightboxPhotos.length}`;
+    }
   }
 
   function closePhotoLightbox() {
     triggerHaptic(6);
-    document.getElementById('photo-lightbox').classList.remove('active');
-    document.body.classList.remove('lightbox-open');
+    const lb = document.getElementById('photo-lightbox');
     const imgEl = document.getElementById('lightbox-active-img');
+    lb.classList.remove('active');
+    document.body.classList.remove('lightbox-open');
     if (imgEl) imgEl.removeAttribute('src');
   }
 
@@ -4482,15 +4761,16 @@
     renderLightboxCurrentPhoto();
   }
 
-  /* Diary Modal + Draft + EXIF Smart Move */
+  /* Diary Modal Functions + Auto Draft + EXIF Date Banner */
   function saveCurrentDiaryDraft() {
     if (!selectedDateStr || currentDiaryModalMode !== 'edit') return;
     const textInput = document.getElementById('diary-input-text');
     const textVal = textInput ? textInput.value.trim() : '';
     const hasDraftData = textVal.length > 0 || tempDiaryPhotos.length > 0 || selectedBadgesInModal.length > 0 || selectedEmojisInModal.length > 0;
 
-    if (!hasDraftData) delete diaryDraftStore[selectedDateStr];
-    else {
+    if (!hasDraftData) {
+      delete diaryDraftStore[selectedDateStr];
+    } else {
       diaryDraftStore[selectedDateStr] = {
         text: textInput ? textInput.value : '',
         photos: [...tempDiaryPhotos],
@@ -4512,100 +4792,119 @@
     if (notice) notice.style.display = 'none';
   }
 
-  function showExifBanner(exifDateStr) {
-    pendingExifDate = exifDateStr;
-    const [yy, mm, dd] = exifDateStr.split('-').map(Number);
-    const txt = document.getElementById('diary-exif-text');
+  function renderExifDateBanner() {
     const banner = document.getElementById('diary-exif-banner');
-    if (txt) txt.innerText = `📷 ${yy}.${mm}.${dd} 촬영 사진이에요`;
-    if (banner) banner.classList.add('active');
+    if (!banner) return;
+    if (!detectedExifDate || detectedExifDate === selectedDateStr) {
+      banner.style.display = 'none';
+      banner.innerHTML = '';
+      return;
+    }
+
+    const [ey, em, ed] = detectedExifDate.split('-').map(Number);
+    banner.style.display = 'block';
+    banner.innerHTML = `
+      <div class="smart-info-banner">
+        <div class="smart-info-banner-text">
+          <i class="fa-solid fa-camera" style="color:var(--accent-blue); margin-right:4px;"></i>
+          촬영일이 <strong>${ey}년 ${em}월 ${ed}일</strong>인 사진이에요
+        </div>
+        <div class="smart-info-banner-actions">
+          <button type="button" class="smart-banner-btn" onclick="moveDiaryDraftToDate('${detectedExifDate}')">그날로 이동</button>
+          <button type="button" class="smart-banner-dismiss" onclick="dismissExifBanner()" title="닫기"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+      </div>
+    `;
   }
 
   function dismissExifBanner() {
-    pendingExifDate = null;
-    const banner = document.getElementById('diary-exif-banner');
-    if (banner) banner.classList.remove('active');
+    triggerHaptic(6);
+    detectedExifDate = null;
+    renderExifDateBanner();
   }
 
-  function moveDiaryToExifDate() {
-    if (!pendingExifDate) return;
+  function moveDiaryDraftToDate(targetDateStr) {
+    if (!targetDateStr || targetDateStr === selectedDateStr) return;
     triggerHaptic(8);
-    const targetDate = pendingExifDate;
-    const oldDate = selectedDateStr;
-    const movingPhotos = [...tempDiaryPhotos];
-    const movingText = document.getElementById('diary-input-text').value;
-    const movingBadges = [...selectedBadgesInModal];
-    const movingEmojis = [...selectedEmojisInModal];
 
-    clearDiaryDraft(oldDate);
-    dismissExifBanner();
+    const currentText = document.getElementById('diary-input-text').value;
+    const currentPhotos = [...tempDiaryPhotos];
+    const currentBadges = [...selectedBadgesInModal];
+    const currentEmojis = [...selectedEmojisInModal];
+    const currentFav = tempDiaryFavorite;
 
-    const existing = diaryStore[targetDate] || {};
-    const mergedPhotos = Array.from(new Set([...normalizeArray(existing.photos), ...movingPhotos])).slice(0, 10);
-    const mergedBadges = Array.from(new Set([...normalizeArray(existing.badges), ...movingBadges]));
-    const mergedEmojis = Array.from(new Set([...normalizeArray(existing.emojis), ...movingEmojis]));
-    const mergedText = existing.text && movingText && existing.text !== movingText
-      ? `${existing.text}\n${movingText}`
-      : (movingText || existing.text || '');
+    clearDiaryDraft(selectedDateStr);
 
-    diaryDraftStore[targetDate] = {
-      text: mergedText,
-      photos: mergedPhotos,
-      badges: mergedBadges,
-      emojis: mergedEmojis,
-      favorite: Boolean(existing.favorite || tempDiaryFavorite),
+    const existingTarget = diaryDraftStore[targetDateStr] || diaryStore[targetDateStr] || { text: '', photos: [], badges: [], emojis: [], favorite: false };
+    diaryDraftStore[targetDateStr] = {
+      text: [existingTarget.text, currentText].filter(Boolean).join('\n').trim(),
+      photos: Array.from(new Set([...(existingTarget.photos || []), ...currentPhotos])),
+      badges: Array.from(new Set([...(existingTarget.badges || []), ...currentBadges])),
+      emojis: Array.from(new Set([...(existingTarget.emojis || []), ...currentEmojis])),
+      favorite: Boolean(existingTarget.favorite || currentFav),
       savedAt: Date.now()
     };
     safeSaveLocal();
 
-    const [yy, mm] = targetDate.split('-').map(Number);
-    viewDate = new Date(yy, mm - 1, 1);
-    openDiaryModal(targetDate, 'edit');
+    detectedExifDate = null;
+    const [ty, tm] = targetDateStr.split('-').map(Number);
+    viewDate = new Date(ty, tm - 1, 1);
+    renderCalendar();
+    openDiaryModal(targetDateStr, 'edit');
   }
 
   function openDiaryModal(dateStr, forceMode = null) {
     selectedDateStr = dateStr;
-    dismissExifBanner();
+    detectedExifDate = null;
+    renderExifDateBanner();
 
     const [y, m, d] = dateStr.split('-').map(Number);
-    const dayIdx = new Date(y, m - 1, d).getDay();
-    document.getElementById('diary-date-kicker').innerText = `${DAY_FULL_ENG[dayIdx]} · ${MONTH_SHORT[m - 1]} ${d}, ${y}`;
-    document.getElementById('diary-date-main').innerText = `${m}월 ${d}일 (${DAY_LABELS[dayIdx]})`;
+    const dateObj = new Date(y, m - 1, d);
+    const dayIdx = dateObj.getDay();
+    const dayName = DAY_LABELS[dayIdx];
+
+    const kickerEl = document.getElementById('diary-date-kicker');
+    const mainDateEl = document.getElementById('diary-date-main');
+    if (kickerEl) kickerEl.innerText = `${DAY_FULL_ENG[dayIdx]} · ${MONTH_SHORT[m - 1]} ${d}, ${y}`;
+    if (mainDateEl) mainDateEl.innerText = `${m}월 ${d}일 (${dayName})`;
 
     const existingEntry = diaryStore[dateStr];
     const draftEntry = diaryDraftStore[dateStr];
     const hasContent = existingEntry && (
       (existingEntry.text && existingEntry.text.trim().length > 0) ||
-      normalizeArray(existingEntry.photos).length > 0 ||
-      normalizeArray(existingEntry.badges).length > 0 ||
-      normalizeArray(existingEntry.emojis).length > 0 ||
+      (existingEntry.photos && existingEntry.photos.length > 0) ||
+      (existingEntry.badges && existingEntry.badges.length > 0) ||
+      (existingEntry.emojis && existingEntry.emojis.length > 0) ||
       existingEntry.emoji || existingEntry.withWho
     );
 
     const sourceEntry = draftEntry || existingEntry || { text: '', photos: [], badges: [], emojis: [], favorite: false };
     document.getElementById('diary-input-text').value = sourceEntry.text || '';
-    tempDiaryPhotos = normalizeArray(sourceEntry.photos);
+    tempDiaryPhotos = sourceEntry.photos ? [...sourceEntry.photos] : [];
     tempDiaryFavorite = Boolean(sourceEntry.favorite);
     updateFavButtonUI();
 
-    document.getElementById('diary-draft-notice').style.display = draftEntry ? 'block' : 'none';
+    const draftNotice = document.getElementById('diary-draft-notice');
+    if (draftNotice) draftNotice.style.display = draftEntry ? 'block' : 'none';
+
     uploadingCount = 0;
     renderDiaryPhotos();
 
-    // [디자인 1순위] 작성 화면 진입 시 추가 입력칸(+ 토글) 기본 접힘
     ['badge', 'emoji'].forEach(t => {
       const sec = document.getElementById(`${t}-pool-section`);
       const b = document.getElementById(`btn-toggle-${t}-edit`);
       const addRow = document.getElementById(`${t}-add-row`);
+      const addBtn = document.getElementById(`btn-toggle-${t}-add`);
       if (sec) sec.classList.remove('pool-edit-mode');
       if (b) { b.classList.remove('active'); b.innerText = '편집'; }
       if (addRow) addRow.classList.remove('open');
+      if (addBtn) addBtn.classList.remove('active');
     });
 
-    selectedBadgesInModal = sourceEntry.badges ? normalizeArray(sourceEntry.badges) : (sourceEntry.withWho ? [sourceEntry.withWho] : []);
+    selectedBadgesInModal = sourceEntry.badges ? [...sourceEntry.badges] : (sourceEntry.withWho ? [sourceEntry.withWho] : []);
     renderBadgeChipsInModal();
 
-    selectedEmojisInModal = sourceEntry.emojis ? normalizeArray(sourceEntry.emojis) : (sourceEntry.emoji ? [sourceEntry.emoji] : []);
+    selectedEmojisInModal = sourceEntry.emojis ? [...sourceEntry.emojis] : (sourceEntry.emoji ? [sourceEntry.emoji] : []);
     renderEmojiChipsInModal();
 
     document.getElementById('btn-delete-diary').style.display = hasContent ? 'block' : 'none';
@@ -4613,24 +4912,27 @@
     refreshDiaryPrompt();
 
     const recommendBox = document.getElementById('diary-schedule-recommend');
-    const daySchedules = normalizeArray(scheduleStore[dateStr]);
+    const daySchedules = scheduleStore[dateStr] || [];
     if (daySchedules.length > 0 && !sourceEntry.text && selectedBadgesInModal.length === 0) {
       const sch = daySchedules[0];
-      recommendBox.innerHTML = '';
-      const banner = document.createElement('div');
-      banner.style.cssText = 'background:var(--card-inner); padding:10px 12px; border-radius:10px; display:flex; justify-content:space-between; align-items:center; cursor:pointer; border:1px solid var(--border-subtle);';
-      banner.innerHTML = `
-        <div style="font-size:0.85rem; font-weight:600;">
-          📌 오늘 일정: <strong>${escapeHtml(sch.title)}</strong><br>
-          <span style="font-weight:400; font-size:0.75rem; color:var(--text-sub);">탭하면 일기에 자동으로 추가돼요</span>
+      recommendBox.innerHTML = `
+        <div class="smart-info-banner" id="sch-recommend-card" style="cursor:pointer;">
+          <div class="smart-info-banner-text">
+            <i class="fa-solid fa-thumbtack" style="color:var(--accent-blue); margin-right:4px;"></i>
+            오늘 일정: <strong>${escapeHtml(sch.title)}</strong><br>
+            <span style="font-size:0.74rem; color:var(--text-sub);">탭하면 일기에 자동으로 추가돼요</span>
+          </div>
+          <i class="fa-solid fa-arrow-down" style="color: var(--accent-blue);"></i>
         </div>
-        <i class="fa-solid fa-arrow-down" style="color: var(--accent-blue);"></i>
       `;
-      banner.onclick = () => applyScheduleToDiary(sch.title || '', sch.withWho || '');
-      recommendBox.appendChild(banner);
       recommendBox.style.display = 'block';
+      const recCard = document.getElementById('sch-recommend-card');
+      if (recCard) {
+        recCard.onclick = () => applyScheduleToDiary(sch.title || '', sch.withWho || '');
+      }
     } else {
       recommendBox.style.display = 'none';
+      recommendBox.innerHTML = '';
     }
 
     const initialMode = forceMode || (draftEntry ? 'edit' : (hasContent ? 'read' : 'edit'));
@@ -4638,6 +4940,19 @@
 
     document.body.classList.add('modal-open');
     document.getElementById('diary-modal').classList.add('active');
+  }
+
+  function togglePoolAddRow(type) {
+    triggerHaptic(6);
+    const row = document.getElementById(`${type}-add-row`);
+    const btn = document.getElementById(`btn-toggle-${type}-add`);
+    if (!row || !btn) return;
+    const isOpen = row.classList.toggle('open');
+    btn.classList.toggle('active', isOpen);
+    if (isOpen) {
+      const input = document.getElementById(type === 'badge' ? 'new-badge-input' : 'new-emoji-input');
+      if (input) setTimeout(() => input.focus(), 50);
+    }
   }
 
   function togglePoolEditMode(type) {
@@ -4650,43 +4965,28 @@
     btn.innerText = active ? '완료' : '편집';
   }
 
-  function togglePoolAddRow(type) {
-    triggerHaptic(6);
-    const row = document.getElementById(`${type}-add-row`);
-    const input = document.getElementById(`new-${type}-input`);
-    if (!row) return;
-    const isOpen = row.classList.toggle('open');
-    if (isOpen && input) setTimeout(() => input.focus(), 50);
-  }
-
   function renderBadgeChipsInModal() {
     const container = document.getElementById('diary-badge-pool-chips');
     container.innerHTML = '';
 
     userBadgePool.forEach(badgeName => {
+      const isSelected = selectedBadgesInModal.includes(badgeName);
       const chip = document.createElement('div');
-      chip.className = 'select-chip-item' + (selectedBadgesInModal.includes(badgeName) ? ' selected' : '');
+      chip.className = 'select-chip-item' + (isSelected ? ' selected' : '');
       chip.onclick = () => toggleBadgeSelection(badgeName);
 
       const labelSpan = document.createElement('span');
-      labelSpan.innerText = `#${badgeName}`;
+      labelSpan.textContent = `#${badgeName}`;
+      chip.appendChild(labelSpan);
+
       const delIcon = document.createElement('i');
       delIcon.className = 'fa-solid fa-xmark btn-remove-chip';
       delIcon.title = '삭제';
       delIcon.onclick = (e) => deleteUserBadgeFromPool(e, badgeName);
-
-      chip.appendChild(labelSpan);
       chip.appendChild(delIcon);
+
       container.appendChild(chip);
     });
-
-    const addBtn = document.createElement('button');
-    addBtn.type = 'button';
-    addBtn.className = 'pool-add-toggle-chip';
-    addBtn.title = '새 With 추가';
-    addBtn.innerHTML = `<i class="fa-solid fa-plus"></i>`;
-    addBtn.onclick = () => togglePoolAddRow('badge');
-    container.appendChild(addBtn);
   }
 
   function toggleBadgeSelection(badgeName) {
@@ -4709,17 +5009,21 @@
     if (!userBadgePool.includes(name)) {
       userBadgePool.push(name);
       safeSaveLocal();
-      syncPathsToFirebase({ userBadges: userBadgePool });
     }
-    if (!selectedBadgesInModal.includes(name)) selectedBadgesInModal.push(name);
+    if (!selectedBadgesInModal.includes(name)) {
+      selectedBadgesInModal.push(name);
+    }
     input.value = '';
-    document.getElementById('badge-add-row').classList.remove('open');
     renderBadgeChipsInModal();
     saveCurrentDiaryDraft();
+    syncPathsToFirebase({ userBadges: userBadgePool });
   }
 
   function handleNewBadgeKey(e) {
-    if (e.key === 'Enter') { e.preventDefault(); addNewCustomBadge(); }
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      addNewCustomBadge();
+    }
   }
 
   function deleteUserBadgeFromPool(e, badgeName) {
@@ -4738,31 +5042,24 @@
     container.innerHTML = '';
 
     userEmojiPool.forEach(em => {
+      const isSelected = selectedEmojisInModal.includes(em);
       const chip = document.createElement('div');
-      chip.className = 'select-chip-item' + (selectedEmojisInModal.includes(em) ? ' selected' : '');
+      chip.className = 'select-chip-item' + (isSelected ? ' selected' : '');
       chip.style.fontSize = '1.05rem';
       chip.onclick = () => toggleEmojiSelection(em);
 
       const labelSpan = document.createElement('span');
-      labelSpan.innerText = em;
+      labelSpan.textContent = em;
+      chip.appendChild(labelSpan);
+
       const delIcon = document.createElement('i');
       delIcon.className = 'fa-solid fa-xmark btn-remove-chip';
       delIcon.title = '삭제';
       delIcon.onclick = (e) => deleteUserEmojiFromPool(e, em);
-
-      chip.appendChild(labelSpan);
       chip.appendChild(delIcon);
+
       container.appendChild(chip);
     });
-
-    const addBtn = document.createElement('button');
-    addBtn.type = 'button';
-    addBtn.className = 'pool-add-toggle-chip';
-    addBtn.style.width = '100%';
-    addBtn.title = '새 이모지 추가';
-    addBtn.innerHTML = `<i class="fa-solid fa-plus"></i>`;
-    addBtn.onclick = () => togglePoolAddRow('emoji');
-    container.appendChild(addBtn);
   }
 
   function toggleEmojiSelection(em) {
@@ -4785,17 +5082,21 @@
     if (!userEmojiPool.includes(em)) {
       userEmojiPool.push(em);
       safeSaveLocal();
-      syncPathsToFirebase({ userEmojis: userEmojiPool });
     }
-    if (!selectedEmojisInModal.includes(em)) selectedEmojisInModal.push(em);
+    if (!selectedEmojisInModal.includes(em)) {
+      selectedEmojisInModal.push(em);
+    }
     input.value = '';
-    document.getElementById('emoji-add-row').classList.remove('open');
     renderEmojiChipsInModal();
     saveCurrentDiaryDraft();
+    syncPathsToFirebase({ userEmojis: userEmojiPool });
   }
 
   function handleNewEmojiKey(e) {
-    if (e.key === 'Enter') { e.preventDefault(); addNewCustomEmoji(); }
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      addNewCustomEmoji();
+    }
   }
 
   function deleteUserEmojiFromPool(e, em) {
@@ -4832,16 +5133,20 @@
 
   function closeDiaryModal() {
     triggerHaptic(6);
-    if (currentDiaryModalMode === 'edit') saveCurrentDiaryDraft();
+    if (currentDiaryModalMode === 'edit') {
+      saveCurrentDiaryDraft();
+    }
     resetDiaryDeleteButtonState();
-    dismissExifBanner();
     document.body.classList.remove('modal-open');
     document.getElementById('diary-modal').classList.remove('active');
+    flushPendingRemoteRender();
   }
 
   function navigateDay(offset) {
     triggerHaptic(6);
-    if (currentDiaryModalMode === 'edit') saveCurrentDiaryDraft();
+    if (currentDiaryModalMode === 'edit') {
+      saveCurrentDiaryDraft();
+    }
     const [y, m, d] = selectedDateStr.split('-').map(Number);
     const target = new Date(y, m - 1, d + offset);
     if (target.getMonth() !== viewDate.getMonth() || target.getFullYear() !== viewDate.getFullYear()) {
@@ -4852,17 +5157,24 @@
 
   async function handleDiaryPhotos(e) {
     const files = Array.from(e.target.files);
-    if (tempDiaryPhotos.length + uploadingCount + files.length > 10) return;
+    if (tempDiaryPhotos.length + uploadingCount + files.length > 10) {
+      return;
+    }
     triggerHaptic(8);
 
-    let detectedExif = null;
     for (let file of files) {
-      if (!detectedExif) {
-        const d = await extractExifDate(file);
-        if (d && d !== selectedDateStr) detectedExif = d;
-      }
       uploadingCount++;
       renderDiaryPhotos();
+
+      if (!detectedExifDate) {
+        extractExifDateFromFile(file).then(exifDate => {
+          if (exifDate && exifDate !== selectedDateStr && !detectedExifDate) {
+            detectedExifDate = exifDate;
+            renderExifDateBanner();
+          }
+        });
+      }
+
       try {
         const imageUrl = await uploadToImgBB(file);
         tempDiaryPhotos.push(imageUrl);
@@ -4873,9 +5185,6 @@
         uploadingCount--;
         renderDiaryPhotos();
       }
-    }
-    if (detectedExif && currentDiaryModalMode === 'edit') {
-      showExifBanner(detectedExif);
     }
     e.target.value = '';
   }
@@ -4902,7 +5211,7 @@
       box.onclick = () => setAsCoverPhoto(idx);
       box.innerHTML = `
         <img src="${escapeHtml(src)}">
-        ${idx === 0 ? `<span class="photo-cover-tag">★ 대표</span>` : ''}
+        ${idx === 0 ? `<span class="photo-cover-tag"><i class="fa-solid fa-star" style="font-size:0.5rem;"></i> 대표</span>` : ''}
         <button class="btn-del-p" onclick="removeDiaryPhoto(event, ${idx})">×</button>
       `;
       scroller.appendChild(box);
@@ -4926,16 +5235,17 @@
 
   function saveDiaryEntry(closeOnSave = true) {
     if (uploadingCount > 0) return;
-    triggerHaptic(10);
 
+    triggerHaptic(10);
     const text = document.getElementById('diary-input-text').value.trim();
     const isEmpty = !text && tempDiaryPhotos.length === 0 && selectedBadgesInModal.length === 0 && selectedEmojisInModal.length === 0;
 
     if (isEmpty) {
       delete diaryStore[selectedDateStr];
+      safeSaveLocal();
       syncPathsToFirebase({ [`diaries/${selectedDateStr}`]: null });
     } else {
-      const entryObj = {
+      diaryStore[selectedDateStr] = {
         text,
         photos: tempDiaryPhotos,
         badges: selectedBadgesInModal,
@@ -4943,18 +5253,19 @@
         emoji: selectedEmojisInModal[0] || '',
         favorite: tempDiaryFavorite
       };
-      diaryStore[selectedDateStr] = entryObj;
-      syncPathsToFirebase({ [`diaries/${selectedDateStr}`]: entryObj });
+      safeSaveLocal();
+      syncPathsToFirebase({ [`diaries/${selectedDateStr}`]: diaryStore[selectedDateStr] });
     }
 
     clearDiaryDraft(selectedDateStr);
-    dismissExifBanner();
-    safeSaveLocal();
     renderActiveTabOnly();
 
     if (closeOnSave) {
-      if (!isEmpty) switchDiaryModalMode('read');
-      else closeDiaryModal();
+      if (!isEmpty) {
+        switchDiaryModalMode('read');
+      } else {
+        closeDiaryModal();
+      }
     }
   }
 
@@ -5006,6 +5317,7 @@
     triggerHaptic(6);
     document.body.classList.remove('modal-open');
     document.getElementById('search-modal').classList.remove('active');
+    flushPendingRemoteRender();
   }
 
   function renderSearchQuickChips() {
@@ -5013,16 +5325,16 @@
     box.innerHTML = '';
 
     const chips = [
-      { key: 'ALL', label: '전체' },
-      { key: 'FAV', label: '♥ 즐겨찾기' },
-      ...userBadgePool.slice(0, 6).map(b => ({ key: `TAG:${b}`, label: `#${b}` })),
-      ...userEmojiPool.slice(0, 5).map(em => ({ key: `EMO:${em}`, label: em }))
+      { key: 'ALL', html: '전체' },
+      { key: 'FAV', html: `<i class="fa-solid fa-heart" style="color:var(--color-heart); font-size:0.72rem;"></i> 즐겨찾기` },
+      ...userBadgePool.slice(0, 6).map(b => ({ key: `TAG:${b}`, html: `#${escapeHtml(b)}` })),
+      ...userEmojiPool.slice(0, 5).map(em => ({ key: `EMO:${em}`, html: escapeHtml(em) }))
     ];
 
     chips.forEach(c => {
       const el = document.createElement('div');
       el.className = 'select-chip-item' + (activeSearchFilterChip === c.key ? ' selected' : '');
-      el.innerText = c.label;
+      el.innerHTML = c.html;
       el.onclick = () => {
         triggerHaptic(6);
         activeSearchFilterChip = c.key;
@@ -5042,14 +5354,20 @@
     const matched = allDates.filter(dStr => {
       const entry = diaryStore[dStr];
       if (!entry) return false;
-      const badges = entry.badges ? normalizeArray(entry.badges) : (entry.withWho ? [entry.withWho] : []);
-      const emojis = entry.emojis ? normalizeArray(entry.emojis) : (entry.emoji ? [entry.emoji] : []);
+      const badges = entry.badges || (entry.withWho ? [entry.withWho] : []);
+      const emojis = entry.emojis || (entry.emoji ? [entry.emoji] : []);
 
       if (activeSearchFilterChip === 'FAV' && !entry.favorite) return false;
-      if (activeSearchFilterChip.startsWith('TAG:') && !badges.includes(activeSearchFilterChip.slice(4))) return false;
-      if (activeSearchFilterChip.startsWith('EMO:') && !emojis.includes(activeSearchFilterChip.slice(4))) return false;
-      if (!q) return true;
+      if (activeSearchFilterChip.startsWith('TAG:')) {
+        const tag = activeSearchFilterChip.slice(4);
+        if (!badges.includes(tag)) return false;
+      }
+      if (activeSearchFilterChip.startsWith('EMO:')) {
+        const emo = activeSearchFilterChip.slice(4);
+        if (!emojis.includes(emo)) return false;
+      }
 
+      if (!q) return true;
       const haystack = `${dStr} ${entry.text || ''} ${badges.map(b => '#' + b).join(' ')} ${emojis.join(' ')}`.toLowerCase();
       return haystack.includes(q);
     });
@@ -5062,9 +5380,9 @@
     matched.forEach(dStr => {
       const entry = diaryStore[dStr];
       const [yy, mm, dd] = dStr.split('-').map(Number);
-      const badges = entry.badges ? normalizeArray(entry.badges) : (entry.withWho ? [entry.withWho] : []);
-      const emojis = entry.emojis ? normalizeArray(entry.emojis) : (entry.emoji ? [entry.emoji] : []);
-      const photos = normalizeArray(entry.photos);
+      const badges = entry.badges || (entry.withWho ? [entry.withWho] : []);
+      const emojis = entry.emojis || (entry.emoji ? [entry.emoji] : []);
+      const hasPhoto = entry.photos && entry.photos.length > 0;
 
       const card = document.createElement('div');
       card.className = 'search-result-card';
@@ -5076,24 +5394,27 @@
         openDiaryModal(dStr);
       };
 
-      const thumbHtml = photos.length > 0 ? `<img loading="lazy" decoding="async" src="${escapeHtml(photos[0])}">` : `<span>${escapeHtml(emojis[0] || '📖')}</span>`;
+      const thumbHtml = hasPhoto
+        ? `<img loading="lazy" decoding="async" src="${escapeHtml(entry.photos[0])}">`
+        : (emojis[0] ? `<span>${escapeHtml(emojis[0])}</span>` : `<i class="fa-regular fa-note-sticky placeholder-mono-icon"></i>`);
+
       const summaryText = (entry.text || '').trim() || badges.map(b => '#' + b).join(' ') || emojis.join('') || `${mm}월 ${dd}일`;
 
       card.innerHTML = `
         <div class="search-result-thumb">${thumbHtml}</div>
         <div style="flex:1; min-width:0;">
           <div style="font-size:0.74rem; font-weight:700; color:var(--accent-blue); margin-bottom:2px;">
-            ${yy}. ${mm}. ${dd}. ${entry.favorite ? '<span style="color:var(--color-danger);">♥</span>' : ''}
+            ${yy}. ${mm}. ${dd}. ${entry.favorite ? `<i class="fa-solid fa-heart" style="color:var(--color-heart); font-size:0.68rem;"></i>` : ''}
           </div>
           <div style="font-size:0.88rem; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(summaryText)}</div>
-          ${entry.text && badges.length > 0 ? `<div style="font-size:0.72rem; color:var(--text-sub); margin-top:2px;">${escapeHtml(badges.map(b => '#' + b).join(' '))}</div>` : ''}
+          ${entry.text && badges.length > 0 ? `<div style="font-size:0.72rem; color:var(--text-sub); margin-top:2px;">${badges.map(b => '#' + escapeHtml(b)).join(' ')}</div>` : ''}
         </div>
       `;
       list.appendChild(card);
     });
   }
 
-  /* Schedule Modal */
+  /* Schedule Modal Functions */
   function openScheduleModal(dateStr) {
     selectedDateStr = dateStr;
     const [y, m, d] = dateStr.split('-').map(Number);
@@ -5111,23 +5432,29 @@
     triggerHaptic(6);
     document.body.classList.remove('modal-open');
     document.getElementById('schedule-modal').classList.remove('active');
+    flushPendingRemoteRender();
   }
 
   function renderScheduleDayList() {
     const list = document.getElementById('sch-day-list');
     list.innerHTML = '';
-    const daySchedules = normalizeArray(scheduleStore[selectedDateStr]);
+    const daySchedules = scheduleStore[selectedDateStr] || [];
+
+    if (daySchedules.length === 0) {
+      list.innerHTML = '';
+      return;
+    }
 
     daySchedules.forEach((item, index) => {
       const row = document.createElement('div');
       row.style.cssText = 'display:flex; justify-content:space-between; align-items:center; background:var(--card-inner); padding:8px 12px; border-radius:8px; font-size:0.85rem; border:1px solid var(--border-subtle);';
       row.innerHTML = `
-        <div style="min-width:0; overflow:hidden; text-overflow:ellipsis;">
+        <div>
           <strong style="color:var(--text-main);">${escapeHtml(item.title)}</strong>
           ${item.time ? `<span style="color:var(--text-sub); margin-left:4px;">${escapeHtml(item.time)}</span>` : ''}
           ${item.withWho ? `<span style="color:var(--text-sub); margin-left:4px;">w/ ${escapeHtml(item.withWho)}</span>` : ''}
         </div>
-        <button style="border:none; background:none; color:var(--color-danger); cursor:pointer; width:30px; height:30px; flex-shrink:0;" onclick="deleteScheduleItem(${index})"><i class="fa-solid fa-trash-can"></i></button>
+        <button style="border:none; background:none; color:var(--color-danger); cursor:pointer; width:30px; height:30px;" onclick="deleteScheduleItem(${index})"><i class="fa-solid fa-trash-can"></i></button>
       `;
       list.appendChild(row);
     });
@@ -5137,12 +5464,11 @@
     const title = document.getElementById('sch-title').value.trim();
     if (!title) return;
     triggerHaptic(10);
-
     const time = document.getElementById('sch-time').value;
     const withWho = document.getElementById('sch-with').value.trim();
     const place = document.getElementById('sch-place').value.trim();
 
-    if (!Array.isArray(scheduleStore[selectedDateStr])) scheduleStore[selectedDateStr] = [];
+    if (!scheduleStore[selectedDateStr]) scheduleStore[selectedDateStr] = [];
     scheduleStore[selectedDateStr].push({ id: Date.now(), title, time, withWho, place });
 
     safeSaveLocal();
@@ -5156,17 +5482,21 @@
 
   function deleteScheduleItem(idx) {
     triggerHaptic(6);
-    if (!Array.isArray(scheduleStore[selectedDateStr])) return;
+    if (!scheduleStore[selectedDateStr]) return;
     scheduleStore[selectedDateStr].splice(idx, 1);
-    const updated = scheduleStore[selectedDateStr].length > 0 ? scheduleStore[selectedDateStr] : null;
-    if (!updated) delete scheduleStore[selectedDateStr];
-    safeSaveLocal();
-    syncPathsToFirebase({ [`schedules/${selectedDateStr}`]: updated });
+    if (scheduleStore[selectedDateStr].length === 0) {
+      delete scheduleStore[selectedDateStr];
+      safeSaveLocal();
+      syncPathsToFirebase({ [`schedules/${selectedDateStr}`]: null });
+    } else {
+      safeSaveLocal();
+      syncPathsToFirebase({ [`schedules/${selectedDateStr}`]: scheduleStore[selectedDateStr] });
+    }
     renderScheduleDayList();
     renderCalendar();
   }
 
-  /* Archive Tab */
+  /* Archive / Timeline Tab Functions */
   function renderArchive() {
     const area = document.getElementById('archive-content-area');
     area.innerHTML = '';
@@ -5184,24 +5514,31 @@
       showcaseItems.forEach(item => {
         const card = document.createElement('div');
         card.className = 'showcase-card';
+
         const bgImg = item.cover
           ? `<img loading="lazy" decoding="async" class="showcase-bg-img" src="${escapeHtml(item.cover)}">`
           : `<div style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:4rem; background:var(--card-inner);">${escapeHtml(item.emoji || '✨')}</div>`;
-        const ratingText = item.rating ? `★ ${escapeHtml(item.rating)}` : escapeHtml(item.category);
+
+        const ratingHtml = item.rating
+          ? `<i class="fa-solid fa-star" style="color:var(--color-star); font-size:0.6rem;"></i> ${escapeHtml(item.rating)}`
+          : escapeHtml(item.category);
 
         card.innerHTML = `
           ${bgImg}
           <div class="showcase-overlay-gradient"></div>
           <div class="showcase-top-row">
-            <span class="showcase-badge">${ratingText}</span>
-            <span class="showcase-date">${escapeHtml(item.date ? item.date.slice(2, 7) : '')}</span>
+            <span class="showcase-badge">${ratingHtml}</span>
+            <span class="showcase-date">${item.date ? escapeHtml(item.date.slice(2, 7)) : ''}</span>
           </div>
           <div class="showcase-bottom">
             <div class="showcase-item-title">${escapeHtml(item.title)}</div>
             <div class="showcase-item-sub">${escapeHtml(item.sub || (item.quote ? `“${item.quote}”` : item.category))}</div>
           </div>
         `;
-        card.onclick = () => { triggerHaptic(6); openTicketModal(item.id); };
+        card.onclick = () => {
+          triggerHaptic(6);
+          openTicketModal(item.id);
+        };
         showcaseCarousel.appendChild(card);
       });
     } else {
@@ -5218,18 +5555,25 @@
 
     const chipRow = document.getElementById('archive-stat-chips');
     chipRow.innerHTML = '';
-    [
-      { key: '전체', label: '전체' },
-      { key: '책', label: '📚 책' },
-      { key: '영화', label: '🎬 영화' },
-      { key: '운동', label: '🏃 운동' },
-      { key: '공연/연극', label: '🎭 공연' },
-      { key: '기타', label: '✨ 기타' }
-    ].forEach(cat => {
+    const categories = [
+      { key: '전체', label: '전체', icon: 'fa-layer-group' },
+      { key: '책', label: '책', icon: 'fa-book-open' },
+      { key: '영화', label: '영화', icon: 'fa-film' },
+      { key: '운동', label: '운동', icon: 'fa-person-running' },
+      { key: '공연/연극', label: '공연', icon: 'fa-masks-theater' },
+      { key: '기타', label: '기타', icon: 'fa-star' }
+    ];
+
+    categories.forEach(cat => {
+      const count = stats[cat.key] || 0;
       const chip = document.createElement('div');
       chip.className = 'stat-filter-chip' + (activeArchiveFilter === cat.key ? ' active' : '');
-      chip.innerHTML = `${cat.label} <strong>${stats[cat.key] || 0}</strong>`;
-      chip.onclick = () => { triggerHaptic(6); activeArchiveFilter = cat.key; renderArchive(); };
+      chip.innerHTML = `<i class="fa-solid ${cat.icon}" style="font-size:0.74rem;"></i> ${cat.label} <strong>${count}</strong>`;
+      chip.onclick = () => {
+        triggerHaptic(6);
+        activeArchiveFilter = cat.key;
+        renderArchive();
+      };
       chipRow.appendChild(chip);
     });
 
@@ -5248,10 +5592,12 @@
 
     filteredList.forEach(item => {
       const card = document.createElement('div');
-      card.className = 'archive-card';
+      card.className = 'archive-card' + (item.isShowcase ? ' is-showcase-card' : '');
+
       const visualHtml = item.cover
         ? `<div class="archive-visual"><img loading="lazy" decoding="async" src="${escapeHtml(item.cover)}"></div>`
         : `<div class="archive-visual"><span class="card-emoji">${escapeHtml(item.emoji || '✨')}</span></div>`;
+
       const isConfirming = (pendingDeleteArchiveId === item.id);
 
       card.innerHTML = `
@@ -5260,12 +5606,12 @@
           <div class="archive-top">
             <div class="archive-tag-group">
               <span class="archive-tag">${escapeHtml(item.category)}</span>
-              ${item.rating ? `<span class="archive-rating-pill">★ ${escapeHtml(item.rating)}</span>` : ''}
-              ${item.isShowcase ? `<span style="font-size:0.72rem; color:var(--color-star);">🌟</span>` : ''}
+              ${item.rating ? `<span class="archive-rating-pill"><i class="fa-solid fa-star" style="font-size:0.62rem;"></i> ${escapeHtml(item.rating)}</span>` : ''}
+              ${item.isShowcase ? `<span class="archive-showcase-pill"><i class="fa-solid fa-award"></i> 전시관</span>` : ''}
             </div>
             <div class="archive-actions">
-              <button onclick="editArchiveItem(${Number(item.id)})"><i class="fa-solid fa-pen"></i></button>
-              <button onclick="deleteArchiveItem(${Number(item.id)})" style="${isConfirming ? 'background:var(--color-danger); color:#fff; width:auto; padding:0 10px; border-radius:12px; font-weight:700;' : ''}">${isConfirming ? '확인' : '<i class="fa-regular fa-trash-can"></i>'}</button>
+              <button onclick="editArchiveItem(${Number(item.id)})" title="수정"><i class="fa-solid fa-pen"></i></button>
+              <button onclick="deleteArchiveItem(${Number(item.id)})" class="${isConfirming ? 'confirm-del-btn' : ''}" title="삭제">${isConfirming ? '확인' : '<i class="fa-regular fa-trash-can"></i>'}</button>
             </div>
           </div>
           <div style="font-size: 1.05rem; font-weight: 700; margin-bottom: 2px;">${escapeHtml(item.title)}</div>
@@ -5353,23 +5699,25 @@
     triggerHaptic(6);
     document.body.classList.remove('modal-open');
     document.getElementById('archive-modal').classList.remove('active');
+    flushPendingRemoteRender();
   }
 
   async function handleCoverPhoto(e) {
     const file = e.target.files[0];
-    if (!file) return;
-    const box = document.getElementById('unified-cover-box');
-    box.innerHTML = `<i class="fa-solid fa-spinner fa-spin" style="font-size:1.5rem; color:var(--accent-blue);"></i>`;
-    try {
-      triggerHaptic(8);
-      tempCoverPhoto = await uploadToImgBB(file);
-      updateVisualBox();
-      toggleEmojiPopover(false);
-    } catch (err) {
-      console.error('이미지 업로드 오류:', err);
-      updateVisualBox();
+    if (file) {
+      const box = document.getElementById('unified-cover-box');
+      box.innerHTML = `<i class="fa-solid fa-spinner fa-spin" style="font-size:1.5rem; color:var(--accent-blue);"></i>`;
+      try {
+        triggerHaptic(8);
+        tempCoverPhoto = await uploadToImgBB(file);
+        updateVisualBox();
+        toggleEmojiPopover(false);
+      } catch (err) {
+        console.error('이미지 업로드 오류:', err);
+        updateVisualBox();
+      }
+      e.target.value = '';
     }
-    e.target.value = '';
   }
 
   function checkArchiveReady() {
@@ -5382,7 +5730,8 @@
     if (!title) return;
     triggerHaptic(10);
 
-    const catName = document.getElementById('ar-cat').value.replace(/[^\uAC00-\uD7AFa-zA-Z\/]/g, '').trim();
+    const rawCat = document.getElementById('ar-cat').value;
+    const catName = rawCat.replace(/[^\uAC00-\uD7AFa-zA-Z\/]/g, '').trim();
     const sub = document.getElementById('ar-sub').value.trim();
     const rating = document.getElementById('ar-rating').value;
     const isShowcase = document.getElementById('ar-is-showcase').checked;
@@ -5393,10 +5742,31 @@
     if (editingArchiveId) {
       const item = archiveStore.find(i => i.id === editingArchiveId);
       if (item) {
-        Object.assign(item, { title, category: catName, sub, rating, isShowcase, date, memo, quote, cover: tempCoverPhoto, emoji: activeEmoji });
+        item.title = title;
+        item.category = catName;
+        item.sub = sub;
+        item.rating = rating;
+        item.isShowcase = isShowcase;
+        item.date = date;
+        item.memo = memo;
+        item.quote = quote;
+        item.cover = tempCoverPhoto;
+        item.emoji = activeEmoji;
       }
     } else {
-      archiveStore.unshift({ id: Date.now(), title, category: catName, sub, rating, isShowcase, date, memo, quote, cover: tempCoverPhoto, emoji: activeEmoji });
+      archiveStore.unshift({
+        id: Date.now(),
+        title,
+        category: catName,
+        sub,
+        rating,
+        isShowcase,
+        date,
+        memo,
+        quote,
+        cover: tempCoverPhoto,
+        emoji: activeEmoji
+      });
     }
 
     safeSaveLocal();
@@ -5413,10 +5783,15 @@
     editingArchiveId = id;
     document.getElementById('archive-modal-title').innerText = '활동 수정';
     document.getElementById('ar-title').value = item.title;
+
     const catSelect = document.getElementById('ar-cat');
     for (let opt of catSelect.options) {
-      if (opt.value.includes(item.category)) { catSelect.value = opt.value; break; }
+      if (opt.value.includes(item.category)) {
+        catSelect.value = opt.value;
+        break;
+      }
     }
+
     document.getElementById('ar-sub').value = item.sub || '';
     document.getElementById('ar-rating').value = item.rating || '';
     document.getElementById('ar-is-showcase').checked = !!item.isShowcase;
@@ -5428,6 +5803,7 @@
     tempCoverPhoto = item.cover || '';
     updateVisualBox();
     toggleEmojiPopover(false);
+
     checkArchiveReady();
     document.body.classList.add('modal-open');
     document.getElementById('archive-modal').classList.add('active');
@@ -5439,7 +5815,10 @@
       pendingDeleteArchiveId = id;
       renderArchive();
       if (archiveDeleteTimer) clearTimeout(archiveDeleteTimer);
-      archiveDeleteTimer = setTimeout(() => { pendingDeleteArchiveId = null; renderArchive(); }, 3000);
+      archiveDeleteTimer = setTimeout(() => {
+        pendingDeleteArchiveId = null;
+        renderArchive();
+      }, 3000);
       return;
     }
 
@@ -5458,19 +5837,23 @@
 
     viewingTicketId = id;
     const posterBox = document.getElementById('tk-poster-box');
-    posterBox.innerHTML = item.cover
-      ? `<img loading="lazy" decoding="async" src="${escapeHtml(item.cover)}">`
-      : `<span style="font-size: 5rem;">${escapeHtml(item.emoji || '✨')}</span>`;
+    if (item.cover) {
+      posterBox.innerHTML = `<img loading="lazy" decoding="async" src="${escapeHtml(item.cover)}">`;
+    } else {
+      posterBox.innerHTML = `<span style="font-size: 5rem;">${escapeHtml(item.emoji || '✨')}</span>`;
+    }
 
-    document.getElementById('tk-category').innerText = (item.category || '').toUpperCase();
-    document.getElementById('tk-rating').innerText = item.rating ? `★ ${item.rating}` : '';
-    document.getElementById('tk-title').innerText = item.title || '';
+    document.getElementById('tk-category').innerText = item.category.toUpperCase();
+    document.getElementById('tk-rating').innerHTML = item.rating ? `<i class="fa-solid fa-star" style="font-size:0.72rem;"></i> ${escapeHtml(item.rating)}` : '';
+    document.getElementById('tk-title').innerText = item.title;
     document.getElementById('tk-sub').innerText = item.sub || '';
     document.getElementById('tk-memo').innerText = item.memo || '';
     document.getElementById('tk-quote').innerText = item.quote ? `“${item.quote}”` : '';
 
     const diaryBtn = document.getElementById('btn-ticket-open-diary');
-    if (diaryBtn) diaryBtn.style.display = item.date ? 'block' : 'none';
+    if (diaryBtn) {
+      diaryBtn.style.display = item.date ? 'block' : 'none';
+    }
 
     document.body.classList.add('modal-open');
     document.getElementById('ticket-modal').classList.add('active');
@@ -5493,6 +5876,7 @@
     triggerHaptic(6);
     document.body.classList.remove('modal-open');
     document.getElementById('ticket-modal').classList.remove('active');
+    flushPendingRemoteRender();
   }
 
   function editArchiveFromTicket() {
@@ -5502,7 +5886,7 @@
     editArchiveItem(id);
   }
 
-  /* Tasks Tab */
+  /* Tasks Tab Functions */
   function renderTasks() {
     const pendingCount = taskStore.filter(t => !t.done).length;
     document.getElementById('task-count-text').innerText = `남은 할 일 ${pendingCount}개`;
@@ -5528,7 +5912,10 @@
   }
 
   function handleTaskKey(e) {
-    if (e.key === 'Enter') { e.preventDefault(); addNewTask(); }
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      addNewTask();
+    }
   }
 
   function addNewTask() {
@@ -5584,6 +5971,7 @@
     triggerHaptic(6);
     document.body.classList.remove('modal-open');
     document.getElementById('settings-modal').classList.remove('active');
+    flushPendingRemoteRender();
   }
 
   function exportBackupData() {
@@ -5611,17 +5999,18 @@
   function importBackupData(e) {
     const file = e.target.files[0];
     if (!file) return;
+
     triggerHaptic(8);
     const reader = new FileReader();
     reader.onload = ev => {
       try {
         const imported = JSON.parse(ev.target.result);
         diaryStore = Object.assign(diaryStore, imported.diaries || {});
-        archiveStore = [...normalizeArray(imported.archives), ...archiveStore];
-        taskStore = [...normalizeArray(imported.tasks), ...taskStore];
+        archiveStore = mergeArrayById(archiveStore, normalizeFirebaseArray(imported.archives, []));
+        taskStore = mergeArrayById(taskStore, normalizeFirebaseArray(imported.tasks, []));
         scheduleStore = Object.assign(scheduleStore, imported.schedules || {});
-        userBadgePool = Array.from(new Set([...normalizeArray(imported.userBadges), ...userBadgePool]));
-        userEmojiPool = Array.from(new Set([...normalizeArray(imported.userEmojis), ...userEmojiPool]));
+        userBadgePool = Array.from(new Set([...normalizeFirebaseArray(imported.userBadges, []), ...userBadgePool]));
+        userEmojiPool = Array.from(new Set([...normalizeFirebaseArray(imported.userEmojis, []), ...userEmojiPool]));
         if (imported.theme) setAppTheme(imported.theme);
 
         safeSaveLocal();
@@ -5631,6 +6020,7 @@
       } catch (err) {
         console.error('복원 오류:', err);
       }
+      e.target.value = '';
     };
     reader.readAsText(file);
   }
@@ -5638,137 +6028,249 @@
   function switchTab(tab) {
     triggerHaptic(6);
     const mainEl = document.querySelector('main');
+
     if (currentActiveTab === tab) {
       if (mainEl) mainEl.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
-    if (mainEl && currentActiveTab) tabScrollPositions[currentActiveTab] = mainEl.scrollTop;
+
+    if (mainEl && currentActiveTab) {
+      tabScrollPositions[currentActiveTab] = mainEl.scrollTop;
+    }
     currentActiveTab = tab;
 
     document.querySelectorAll('.tab-view').forEach(v => v.classList.remove('active'));
     document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
 
-    const tabOrder = ['calendar', 'timeline', 'tasks', 'overview'];
-    const idx = tabOrder.indexOf(tab);
-    if (idx !== -1) {
-      document.getElementById(`tab-${tab}`).classList.add('active');
-      document.querySelectorAll('.nav-item')[idx].classList.add('active');
+    if (tab === 'calendar') {
+      document.getElementById('tab-calendar').classList.add('active');
+      document.querySelectorAll('.nav-item')[0].classList.add('active');
+      renderCalendar();
+    } else if (tab === 'timeline') {
+      document.getElementById('tab-timeline').classList.add('active');
+      document.querySelectorAll('.nav-item')[1].classList.add('active');
+      renderArchive();
+    } else if (tab === 'tasks') {
+      document.getElementById('tab-tasks').classList.add('active');
+      document.querySelectorAll('.nav-item')[2].classList.add('active');
+      renderTasks();
+    } else if (tab === 'overview') {
+      document.getElementById('tab-overview').classList.add('active');
+      document.querySelectorAll('.nav-item')[3].classList.add('active');
+      renderCurrentOverviewView();
     }
-    renderActiveTabOnly();
 
     const fabBtn = document.getElementById('fab-today-diary');
-    if (fabBtn) fabBtn.classList.toggle('hidden-fab', tab !== 'calendar');
+    if (fabBtn) {
+      fabBtn.classList.toggle('hidden-fab', tab !== 'calendar');
+    }
 
     if (mainEl) {
-      requestAnimationFrame(() => { mainEl.scrollTop = tabScrollPositions[tab] || 0; });
+      requestAnimationFrame(() => {
+        mainEl.scrollTop = tabScrollPositions[tab] || 0;
+      });
     }
   }
 
-  // 제스처 및 임시 저장 이벤트 바인딩
+  // 제스처, 자동 임시 저장(Draft), 스크롤 FAB 반투명 및 키보드 단축키 바인딩
   (function initGesturesAndDraftListeners() {
+    const mainEl = document.querySelector('main');
+    const fabBtn = document.getElementById('fab-today-diary');
+    let fabScrollTimer = null;
+    if (mainEl && fabBtn) {
+      mainEl.addEventListener('scroll', () => {
+        fabBtn.classList.add('is-scrolling');
+        if (fabScrollTimer) clearTimeout(fabScrollTimer);
+        fabScrollTimer = setTimeout(() => {
+          fabBtn.classList.remove('is-scrolling');
+        }, 280);
+      }, { passive: true });
+    }
+
     const swipeZone = document.getElementById('cal-swipe-zone');
     if (swipeZone) {
-      let tx = 0, ty = 0;
-      swipeZone.addEventListener('touchstart', e => {
-        if (e.touches.length === 1) { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }
+      let touchStartX = 0;
+      let touchStartY = 0;
+      swipeZone.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 1) {
+          touchStartX = e.touches[0].clientX;
+          touchStartY = e.touches[0].clientY;
+        }
       }, { passive: true });
-      swipeZone.addEventListener('touchend', e => {
+
+      swipeZone.addEventListener('touchend', (e) => {
         if (e.changedTouches.length === 1) {
-          const dx = e.changedTouches[0].clientX - tx;
-          const dy = e.changedTouches[0].clientY - ty;
-          if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) shiftMonth(dx < 0 ? 1 : -1);
+          const dx = e.changedTouches[0].clientX - touchStartX;
+          const dy = e.changedTouches[0].clientY - touchStartY;
+          if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+            shiftMonth(dx < 0 ? 1 : -1);
+          }
         }
       }, { passive: true });
     }
 
     let sheetAxisLock = null;
+
     const diaryReadView = document.getElementById('diary-read-view');
     if (diaryReadView) {
-      let rx = 0, ry = 0;
-      diaryReadView.addEventListener('touchstart', e => {
+      let readStartX = 0;
+      let readStartY = 0;
+
+      diaryReadView.addEventListener('touchstart', (e) => {
         if (e.touches.length !== 1) return;
-        rx = e.touches[0].clientX;
-        ry = e.touches[0].clientY;
+        readStartX = e.touches[0].clientX;
+        readStartY = e.touches[0].clientY;
         sheetAxisLock = null;
       }, { passive: true });
-      diaryReadView.addEventListener('touchmove', e => {
+
+      diaryReadView.addEventListener('touchmove', (e) => {
         if (e.touches.length !== 1 || sheetAxisLock) return;
-        const dx = Math.abs(e.touches[0].clientX - rx);
-        const dy = Math.abs(e.touches[0].clientY - ry);
-        if (dx > 10 || dy > 10) sheetAxisLock = dx > dy ? 'horizontal' : 'vertical';
+        const dx = Math.abs(e.touches[0].clientX - readStartX);
+        const dy = Math.abs(e.touches[0].clientY - readStartY);
+        if (dx > 10 || dy > 10) {
+          sheetAxisLock = dx > dy ? 'horizontal' : 'vertical';
+        }
       }, { passive: true });
-      diaryReadView.addEventListener('touchend', e => {
-        const wasH = (sheetAxisLock === 'horizontal');
+
+      diaryReadView.addEventListener('touchend', (e) => {
+        const wasHorizontal = (sheetAxisLock === 'horizontal');
         sheetAxisLock = null;
-        if (!wasH || currentDiaryModalMode !== 'read' || e.changedTouches.length !== 1) return;
-        const dx = e.changedTouches[0].clientX - rx;
-        const dy = e.changedTouches[0].clientY - ry;
-        if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.4) navigateDay(dx < 0 ? 1 : -1);
+        if (!wasHorizontal || currentDiaryModalMode !== 'read' || e.changedTouches.length !== 1) return;
+        const dx = e.changedTouches[0].clientX - readStartX;
+        const dy = e.changedTouches[0].clientY - readStartY;
+        if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          navigateDay(dx < 0 ? 1 : -1);
+        }
       }, { passive: true });
     }
 
     document.querySelectorAll('.modal-overlay').forEach(overlay => {
       const sheet = overlay.querySelector('.bottom-sheet');
       if (!sheet) return;
-      let sx = 0, sy = 0, cdy = 0, dragging = false;
-      sheet.addEventListener('touchstart', e => {
+      let startX = 0;
+      let startY = 0;
+      let currentDy = 0;
+      let dragging = false;
+
+      sheet.addEventListener('touchstart', (e) => {
         if (e.touches.length !== 1) return;
         if (sheet.scrollTop <= 2) {
-          sx = e.touches[0].clientX; sy = e.touches[0].clientY; cdy = 0; dragging = true;
+          startX = e.touches[0].clientX;
+          startY = e.touches[0].clientY;
+          currentDy = 0;
+          dragging = true;
           sheet.style.transition = 'none';
-        } else dragging = false;
+        } else {
+          dragging = false;
+        }
       }, { passive: true });
-      sheet.addEventListener('touchmove', e => {
+
+      sheet.addEventListener('touchmove', (e) => {
         if (!dragging || e.touches.length !== 1) return;
-        if (sheetAxisLock === 'horizontal') { dragging = false; sheet.style.transform = ''; return; }
-        const dx = Math.abs(e.touches[0].clientX - sx);
-        const dy = e.touches[0].clientY - sy;
+        if (sheetAxisLock === 'horizontal') {
+          dragging = false;
+          sheet.style.transform = '';
+          return;
+        }
+        const dx = Math.abs(e.touches[0].clientX - startX);
+        const dy = e.touches[0].clientY - startY;
         if (!sheetAxisLock && (dx > 10 || Math.abs(dy) > 10)) {
           sheetAxisLock = dx > Math.abs(dy) ? 'horizontal' : 'vertical';
-          if (sheetAxisLock === 'horizontal') { dragging = false; sheet.style.transform = ''; return; }
+          if (sheetAxisLock === 'horizontal') {
+            dragging = false;
+            sheet.style.transform = '';
+            return;
+          }
         }
         if (dy > 0 && sheet.scrollTop <= 2) {
-          cdy = dy;
+          currentDy = dy;
           sheet.style.transform = `translateY(${Math.min(dy * 0.75, 220)}px)`;
         }
       }, { passive: true });
+
       sheet.addEventListener('touchend', () => {
         sheetAxisLock = null;
         if (!dragging) return;
         dragging = false;
         sheet.style.transition = 'transform 0.2s cubic-bezier(0.16, 1, 0.3, 1)';
         sheet.style.transform = '';
-        if (cdy > 95) overlay.click();
-        cdy = 0;
+        if (currentDy > 95) {
+          overlay.click();
+        }
+        currentDy = 0;
       }, { passive: true });
     });
 
     const diaryTextInput = document.getElementById('diary-input-text');
-    if (diaryTextInput) diaryTextInput.addEventListener('input', () => saveCurrentDiaryDraft());
+    if (diaryTextInput) {
+      diaryTextInput.addEventListener('input', () => {
+        saveCurrentDiaryDraft();
+      });
+    }
 
     const lbStage = document.getElementById('lightbox-stage');
     if (lbStage) {
-      let lx = 0, ly = 0;
-      lbStage.addEventListener('touchstart', e => {
-        if (e.touches.length === 1) { lx = e.touches[0].clientX; ly = e.touches[0].clientY; }
+      let lbStartX = 0;
+      let lbStartY = 0;
+      lbStage.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 1) {
+          lbStartX = e.touches[0].clientX;
+          lbStartY = e.touches[0].clientY;
+        }
       }, { passive: true });
-      lbStage.addEventListener('touchend', e => {
+
+      lbStage.addEventListener('touchend', (e) => {
         if (e.changedTouches.length !== 1) return;
-        const dx = e.changedTouches[0].clientX - lx;
-        const dy = e.changedTouches[0].clientY - ly;
-        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) scrollPhotoLightbox(dx < 0 ? 1 : -1);
-        else if (dy > 90 && Math.abs(dy) > Math.abs(dx) * 1.5) closePhotoLightbox();
+        const dx = e.changedTouches[0].clientX - lbStartX;
+        const dy = e.changedTouches[0].clientY - lbStartY;
+        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+          scrollPhotoLightbox(dx < 0 ? 1 : -1);
+        } else if (dy > 90 && Math.abs(dy) > Math.abs(dx) * 1.5) {
+          closePhotoLightbox();
+        }
       }, { passive: true });
     }
+
+    // 데스크톱/아이패드 외장 키보드 단축키 (ESC 닫기, 좌우 화살표 이동)
+    document.addEventListener('keydown', (e) => {
+      const lb = document.getElementById('photo-lightbox');
+      if (lb && lb.classList.contains('active')) {
+        if (e.key === 'Escape') closePhotoLightbox();
+        else if (e.key === 'ArrowLeft') scrollPhotoLightbox(-1);
+        else if (e.key === 'ArrowRight') scrollPhotoLightbox(1);
+        return;
+      }
+
+      if (e.key === 'Escape') {
+        const personModal = document.getElementById('person-modal');
+        if (personModal && personModal.classList.contains('active')) { closePersonModal(); return; }
+        const ticketModal = document.getElementById('ticket-modal');
+        if (ticketModal && ticketModal.classList.contains('active')) { closeTicketModal(); return; }
+        const searchModal = document.getElementById('search-modal');
+        if (searchModal && searchModal.classList.contains('active')) { closeSearchModal(); return; }
+        const settingsModal = document.getElementById('settings-modal');
+        if (settingsModal && settingsModal.classList.contains('active')) { closeSettingsModal(); return; }
+        const archiveModal = document.getElementById('archive-modal');
+        if (archiveModal && archiveModal.classList.contains('active')) { closeArchiveModal(); return; }
+        const scheduleModal = document.getElementById('schedule-modal');
+        if (scheduleModal && scheduleModal.classList.contains('active')) { closeScheduleModal(); return; }
+        const diaryModal = document.getElementById('diary-modal');
+        if (diaryModal && diaryModal.classList.contains('active')) { closeDiaryModal(); return; }
+      }
+
+      const diaryModal = document.getElementById('diary-modal');
+      if (diaryModal && diaryModal.classList.contains('active') && currentDiaryModalMode === 'read') {
+        if (e.key === 'ArrowLeft') navigateDay(-1);
+        else if (e.key === 'ArrowRight') navigateDay(1);
+      }
+    });
   })();
 
-  window.onload = function () {
-    applyTheme(appTheme);
-    applyFont(appFont);
-    applyPhotoRatioMode(photoRatioMode);
-    applyFeedLayoutMode(feedLayoutMode);
-    renderActiveTabOnly();
-  };
+  applyTheme(appTheme);
+  applyFont(appFont);
+  applyPhotoRatioMode(photoRatioMode);
+  applyFeedLayoutMode(feedLayoutMode);
+  renderActiveTabOnly();
 </script>
 </body>
 </html>

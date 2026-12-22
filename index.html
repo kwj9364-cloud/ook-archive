@@ -1471,13 +1471,20 @@
       <button class="theme-btn" id="ratio-btn-crop" onclick="setPhotoRatioMode('crop')"><i class="fa-solid fa-crop-simple" style="font-size:1.05rem;"></i><span>균일한 와이드 프레임</span></button>
       <button class="theme-btn" id="ratio-btn-original" onclick="setPhotoRatioMode('original')"><i class="fa-regular fa-image" style="font-size:1.05rem;"></i><span>원본 비율 유지</span></button>
     </div>
-    <div style="font-size:0.85rem; font-weight:700; color:var(--text-sub);">클라우드 동기화</div>
+ <div style="font-size:0.85rem; font-weight:700; color:var(--text-sub);">클라우드 동기화</div>
     <div class="settings-item">
       <div style="display:flex; justify-content:space-between; align-items:center;">
-        <span style="font-size:0.85rem; font-weight:600;">Firebase + ImgBB</span>
-        <span style="font-size:0.75rem; color:var(--color-success); font-weight:700;" id="cloud-status-text">연결됨</span>
+        <span style="font-size:0.85rem; font-weight:600;">개인 동기화 코드</span>
+        <span style="font-size:0.75rem; color:var(--text-sub); font-weight:700;" id="cloud-status-text">로컬 전용</span>
       </div>
-      <button class="settings-btn" style="margin-top:6px;" onclick="syncLocalToFirebase(true)"><i class="fa-solid fa-arrows-rotate"></i> 지금 동기화</button>
+      <div style="display:flex; gap:6px; margin-top:4px;">
+        <input type="password" id="sync-code-input" class="clean-input" placeholder="비밀 코드 입력" style="flex:1; padding:9px 11px; font-size:0.85rem;">
+        <button type="button" class="settings-btn" id="btn-sync-connect" onclick="connectSyncCode()" style="padding:0 14px; font-size:0.82rem; white-space:nowrap;">연결</button>
+      </div>
+      <div style="display:flex; gap:6px; margin-top:4px;">
+        <button type="button" class="settings-btn" id="btn-sync-now" style="flex:1; display:none;" onclick="syncLocalToFirebase(true)"><i class="fa-solid fa-arrows-rotate"></i> 지금 동기화</button>
+        <button type="button" class="settings-btn" id="btn-sync-disconnect" style="flex:1; display:none; color:var(--color-danger);" onclick="disconnectSyncCode()">연결 해제</button>
+      </div>
     </div>
     <div style="font-size:0.85rem; font-weight:700; color:var(--text-sub);">백업 & 복원 (기존 기록 보호 병합)</div>
     <div class="settings-item">
@@ -1674,12 +1681,13 @@
   }
 
   let dbRef = null;
+  let firebaseReady = false;
   let isRemoteUpdating = false;
   let hasPendingRemoteRender = false;
   try {
     if (typeof firebase !== 'undefined') {
       firebase.initializeApp(firebaseConfig);
-      dbRef = firebase.database().ref('ook_archive_data');
+      firebaseReady = true;
     }
   } catch (err) { console.error("Firebase Init Error:", err); }
 
@@ -1842,10 +1850,51 @@
   }
 
   // Firebase 실시간 동기화
-  if (dbRef) {
-    dbRef.on('value', (snapshot) => {
+ // 비밀 코드 기반 Firebase 연결 및 실시간 동기화
+  let syncCode = safeGetStr('min_sync_code', '');
+
+  function updateCloudUI() {
+    const connected = Boolean(dbRef && syncCode);
+    const statusTxt = $('cloud-status-text');
+    const ind = $('sync-indicator');
+    const input = $('sync-code-input');
+    const btnConn = $('btn-sync-connect');
+    const btnNow = $('btn-sync-now');
+    const btnDisc = $('btn-sync-disconnect');
+
+    if (statusTxt) {
+      statusTxt.innerText = connected ? '연결됨' : '로컬 전용';
+      statusTxt.style.color = connected ? 'var(--color-success)' : 'var(--text-sub)';
+    }
+    if (ind) {
+      ind.style.background = connected ? 'var(--color-success)' : 'var(--text-sub)';
+      ind.style.boxShadow = connected ? '0 0 6px var(--color-success)' : 'none';
+      ind.title = connected ? '클라우드 동기화 켜짐' : '로컬 전용 모드';
+    }
+    if (input) input.value = syncCode ? '••••••••' : '';
+    if (btnConn) btnConn.innerText = connected ? '변경' : '연결';
+    if (btnNow) btnNow.style.display = connected ? 'flex' : 'none';
+    if (btnDisc) btnDisc.style.display = connected ? 'flex' : 'none';
+  }
+
+  function attachFirebaseByCode(code, showMsg = false) {
+    if (dbRef) { dbRef.off(); dbRef = null; }
+    syncCode = (code || '').trim();
+    if (!syncCode || !firebaseReady) {
+      updateCloudUI();
+      return;
+    }
+
+    const ref = firebase.database().ref(`users/${syncCode}`);
+    dbRef = ref;
+    updateCloudUI();
+
+    ref.on('value', (snapshot) => {
       const data = snapshot.val();
-      if (!data) { syncLocalToFirebase(false); return; }
+      if (!data) {
+        if (Object.keys(diaryStore).length || archiveStore.length || taskStore.length) syncLocalToFirebase(false);
+        return;
+      }
 
       isRemoteUpdating = true;
       const normalizedDiaries = {};
@@ -1878,8 +1927,37 @@
 
       pulseSyncIndicator();
       isRemoteUpdating = false;
+    }, (err) => {
+      console.error('Firebase Auth/Rule Error:', err);
+      if (dbRef) { dbRef.off(); dbRef = null; }
+      syncCode = '';
+      try { localStorage.removeItem('min_sync_code'); } catch (e) {}
+      updateCloudUI();
+      if (showMsg) showToast('올바르지 않은 동기화 코드예요', true);
     });
+
+    if (showMsg) showToast('클라우드 동기화를 연결했어요');
   }
+
+  function connectSyncCode() {
+    const raw = ($('sync-code-input').value || '').trim();
+    if (!raw || raw === '••••••••') { showToast('비밀 코드를 입력해 주세요', true); return; }
+    if (/[.#$\[\]\/]/.test(raw)) { showToast('특수문자(. # $ [ ] /)는 쓸 수 없어요', true); return; }
+    triggerHaptic(8);
+    try { localStorage.setItem('min_sync_code', raw); } catch (e) {}
+    attachFirebaseByCode(raw, true);
+  }
+
+  function disconnectSyncCode() {
+    triggerHaptic(6);
+    if (dbRef) { dbRef.off(); dbRef = null; }
+    syncCode = '';
+    try { localStorage.removeItem('min_sync_code'); } catch (e) {}
+    updateCloudUI();
+    showToast('클라우드 연결을 해제했어요 (로컬 전용)');
+  }
+
+  attachFirebaseByCode(syncCode, false);
 
   function syncPathsToFirebase(updatesObj) {
     if (!dbRef || isRemoteUpdating) return;
@@ -3533,10 +3611,12 @@
   }
 
   // 12. 설정, 안전 병합 백업 & 탭 전환
-  function openSettingsModal() {
+function openSettingsModal() {
     triggerHaptic(6);
     applyTheme(appTheme); applyFont(appFont); applyPhotoRatioMode(photoRatioMode);
+    updateCloudUI();
     setModalVisible('settings-modal', true);
+  } setModalVisible('settings-modal', true);
   }
   function closeSettingsModal() { triggerHaptic(6); setModalVisible('settings-modal', false); }
 

@@ -357,10 +357,18 @@
     /* Feed Section & Layouts */
     .cal-timeline-section { margin-top: 28px; display: flex; flex-direction: column; gap: 14px; padding-bottom: 64px; }
     .cal-timeline-title { font-size: 1.05rem; font-weight: 800; letter-spacing: -0.3px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .feed-layout-switcher {display: inline-flex;
-flex-direction: row;
-flex-wrap: nowrap;
-flex-shrink: 0;}
+   .feed-layout-switcher {
+      display: inline-flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      flex-shrink: 0;
+      align-items: center;
+      gap: 2px;
+      background: var(--card-inner);
+      border: 1px solid var(--border-subtle);
+      border-radius: 11px;
+      padding: 3px;
+    }
     .feed-layout-btn {
       width: 32px; height: 28px; border: none; background: transparent; border-radius: 8px;
       color: var(--text-sub); font-size: 0.78rem; display: flex; align-items: center; justify-content: center; cursor: pointer;
@@ -379,7 +387,7 @@ flex-shrink: 0;}
     .cal-timeline-card {
       background: var(--card-bg); border-radius: 24px; border: 1px solid var(--border-subtle);
       overflow: hidden; display: flex; flex-direction: column; cursor: pointer;
-      box-shadow: var(--shadow-md); transform: translateZ(0); transition: transform 0.14s ease;
+      box-shadow: var(--shadow-md); transition: transform 0.14s ease;
     }
     .cal-timeline-card:active { transform: scale(0.985); }
     .cal-card-single-photo { width: 100%; height: 240px; background: var(--card-inner); position: relative; overflow: hidden; }
@@ -1030,7 +1038,6 @@ flex-shrink: 0;}
             <button type="button" class="feed-layout-btn" id="feed-btn-grid2" onclick="setFeedLayoutMode('grid2')" title="2열 갤러리" aria-label="2열 갤러리"><i class="fa-solid fa-border-all"></i></button>
             <button type="button" class="feed-layout-btn" id="feed-btn-list" onclick="setFeedLayoutMode('list')" title="리스트형" aria-label="리스트형"><i class="fa-solid fa-list"></i></button>
             <button type="button" class="feed-layout-btn" id="feed-btn-photobook" onclick="setFeedLayoutMode('photobook')" title="포토북 집중 모드" aria-label="포토북 모드"><i class="fa-solid fa-book-open"></i></button>
-          <button type="button" class="feed-layout-btn" onclick="openFlipbookModal()" title="3D 플립북" aria-label="3D 플립북"><i class="fa-solid fa-book"></i></button>
           </div>
         </div>
         <div id="cal-timeline-feed"></div>

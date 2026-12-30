@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>OOK 연감 · FlipYear</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#08080a">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    :root {
+      --bg: #08080a;
+      --surface: #16161a;
+      --text: #ffffff;
+      --text-dim: rgba(255, 255, 255, 0.45);
+      --border: rgba(255, 255, 255, 0.1);
+      --year-accent: #2ed55b;
+      --font: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      width: 100%; height: 100%; background: #000; color: var(--text);
+      font-family: var(--font); overflow: hidden; overscroll-behavior: none;
+      user-select: none; -webkit-user-select: none;
+    }
+
+    #app {
+      width: 100%; max-width: 440px; height: 100%; margin: 0 auto;
+      position: relative; overflow: hidden; background: var(--bg);
+    }
+
+    /* 공통 상단 바 */
+    .top-bar {
+      position: absolute; top: 0; left: 0; right: 0; z-index: 50;
+      padding: calc(env(safe-area-inset-top, 12px) + 10px) 16px 10px;
+      display: flex; align-items: center; justify-content: space-between;
+      pointer-events: none;
+    }
+    .top-bar > * { pointer-events: auto; }
+
+    .pill-btn {
+      height: 38px; padding: 0 14px; border-radius: 99px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(28, 28, 34, 0.72); color: #fff;
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      font-size: 0.82rem; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
+      text-decoration: none; transition: transform 0.12s, background 0.15s;
+    }
+    .pill-btn:active { transform: scale(0.93); background: rgba(255,255,255,0.18); }
+    .icon-btn {
+      width: 40px; height: 40px; border-radius: 50%; padding: 0;
+      justify-content: center; font-size: 0.95rem;
+    }
+
+    /* 화면 전환 */
+    .screen {
+      position: absolute; inset: 0; display: none; flex-direction: column;
+      overflow: hidden;
+    }
+    .screen.active { display: flex; }
+
+    /* =========================================
+       [화면 1] 곡선 회전 연도 책장 (FlipYear Shelf)
+       ========================================= */
+    #screen-shelf {
+      background: radial-gradient(circle at 75% 50%, #16161d 0%, #070709 70%);
+    }
+
+    .shelf-stage {
+      position: relative; flex: 1; width: 100%; overflow: hidden;
+      touch-action: none;
+    }
+
+    /* 왼쪽 곡선 연도 리스트 */
+    .shelf-year-item {
+      position: absolute; left: 22px; top: 50%;
+      font-size: 1.55rem; font-weight: 900; letter-spacing: -0.5px;
+      color: rgba(255, 255, 255, 0.25); cursor: pointer;
+      display: flex; align-items: center; gap: 8px;
+      transform-origin: left center;
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s, opacity 0.3s;
+      z-index: 20;
+    }
+    .shelf-year-item.active { color: #fff; font-size: 1.75rem; }
+    .shelf-year-arrow {
+      font-size: 0.72rem; color: #fff; opacity: 0; transform: translateX(-6px);
+      transition: opacity 0.25s, transform 0.25s;
+    }
+    .shelf-year-item.active .shelf-year-arrow { opacity: 1; transform: translateX(0); }
+
+    /* 오른쪽 곡선 회전 책 카드 */
+    .shelf-book-card {
+      position: absolute; right: 26px; top: 50%;
+      width: 196px; height: 238px;
+      cursor: pointer; transform-origin: center center;
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s, filter 0.35s;
+      will-change: transform;
+    }
+
+    /* 책 뒤쪽 흰 종이 + 컬러 띠 레이어 */
+    .book-pages-edge {
+      position: absolute; top: 4px; bottom: 4px; right: -16px; width: 28px;
+      background: #f4f4f6; border-radius: 0 18px 18px 0;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.55);
+      z-index: 1;
+    }
+    .book-color-edge {
+      position: absolute; top: 2px; bottom: 2px; right: -8px; width: 24px;
+      background: var(--book-color, #2ed55b); border-radius: 0 18px 18px 0;
+      box-shadow: inset -2px 0 6px rgba(0, 0, 0, 0.18);
+      z-index: 2;
+    }
+
+    /* 책 앞표지 (사진 꽉 채움) */
+    .book-front {
+      position: relative; z-index: 3; width: 100%; height: 100%;
+      border-radius: 6px 18px 18px 6px; overflow: hidden;
+      background: #1d1d24;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.65);
+    }
+    .book-front::before {
+      content: ""; position: absolute; inset: 0 auto 0 0; width: 14px; z-index: 4;
+      background: linear-gradient(90deg, rgba(0,0,0,0.38), rgba(255,255,255,0.12) 45%, transparent);
+      pointer-events: none;
+    }
+    .book-front img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+    .book-front-empty {
+      width: 100%; height: 100%; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 8px;
+      background: linear-gradient(145deg, #25252e, #14141a);
+      color: rgba(255, 255, 255, 0.35); font-size: 0.78rem; font-weight: 700;
+    }
+    .book-front-year {
+      position: absolute; top: 10px; left: 14px; right: 12px; z-index: 3;
+      font-size: 2.35rem; font-weight: 900; letter-spacing: -1.5px; line-height: 1;
+      color: rgba(255, 255, 255, 0.92);
+      text-shadow: 0 3px 16px rgba(0, 0, 0, 0.45);
+      pointer-events: none;
+    }
+    .book-front-badge {
+      position: absolute; bottom: 10px; right: 10px; z-index: 4;
+      padding: 4px 9px; border-radius: 99px;
+      background: rgba(0, 0, 0, 0.55); backdrop-filter: blur(8px);
+      font-size: 0.68rem; font-weight: 700; color: #fff;
+    }
+
+    .shelf-bottom-bar {
+      position: absolute; left: 0; right: 0;
+      bottom: calc(env(safe-area-inset-bottom, 16px) + 18px);
+      padding: 0 20px; display: flex; justify-content: space-between; align-items: center;
+      z-index: 40; pointer-events: none;
+    }
+    .shelf-bottom-bar > * { pointer-events: auto; }
+    .shelf-hint { font-size: 0.74rem; color: var(--text-dim); font-weight: 600; }
+
+    /* =========================================
+       [화면 2] 책 펼침 1~12월 사진 달력 뷰
+       ========================================= */
+    #screen-book {
+      background: radial-gradient(circle at 25% 18%, var(--year-glow, rgba(46,213,91,0.28)) 0%, #0b0d0c 60%, #060707 100%);
+      transition: background 0.4s ease;
+    }
+
+    .book-header-title {
+      margin-top: calc(env(safe-area-inset-top, 12px) + 76px);
+      text-align: center; font-size: 1.32rem; font-weight: 800; letter-spacing: -0.5px;
+      color: #fff;
+    }
+
+    /* 가로 스와이프 트랙 */
+    .spread-viewport {
+      flex: 1; display: flex; align-items: center; overflow: hidden;
+      position: relative; touch-action: pan-y;
+    }
+    .spread-track {
+      display: flex; align-items: center;
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    .spread-track.is-dragging { transition: none; }
+
+    .spread-slide {
+      flex: 0 0 86%; margin: 0 2%;
+      transform: scale(0.93); opacity: 0.58;
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s;
+    }
+    .spread-slide.active { transform: scale(1); opacity: 1; }
+
+    /* 공통 책 펼침 카드 (중앙 접힘선 효과) */
+    .spread-card {
+      position: relative; width: 100%; aspect-ratio: 1.32 / 1;
+      border-radius: 22px; overflow: hidden;
+      box-shadow: 0 22px 46px rgba(0, 0, 0, 0.55);
+    }
+    .spread-card::after {
+      content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 22px;
+      transform: translateX(-50%); pointer-events: none; z-index: 10;
+      background: linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.09) 46%, rgba(0,0,0,0.16) 50%, rgba(255,255,255,0.12) 55%, transparent 100%);
+    }
+
+    /* 연도 컬러 표지 펼침 (Index 0) */
+    .spread-cover {
+      background: var(--year-accent, #2ed55b);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .spread-cover-year {
+      font-size: 4.1rem; font-weight: 900; letter-spacing: -2px;
+      color: rgba(255, 255, 255, 0.88);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+    .spread-cover-sub {
+      margin-top: 6px; font-size: 0.78rem; font-weight: 700;
+      color: rgba(255, 255, 255, 0.78); letter-spacing: 0.4px;
+    }
+
+    /* 월별 사진 달력 펼침 (Index 1~12) */
+    .spread-month {
+      background: #ffffff; color: #19191c;
+      padding: 12px 12px 10px; display: flex; flex-direction: column;
+    }
+    .sm-head {
+      display: flex; align-items: baseline; justify-content: space-between;
+      margin-bottom: 6px; padding: 0 2px;
+    }
+    .sm-title-left { display: flex; align-items: baseline; gap: 5px; }
+    .sm-month-ko { font-size: 1.25rem; font-weight: 900; color: #d66a78; letter-spacing: -0.6px; }
+    .sm-year-num { font-size: 0.68rem; font-weight: 700; color: #aaa; }
+    .sm-mini-months {
+      display: flex; gap: 3px; font-size: 0.46rem; color: #c5c5cb; font-weight: 700;
+    }
+    .sm-mini-months span.now { color: #d66a78; font-weight: 900; }
+    .sm-month-num {
+      font-size: 1.15rem; font-weight: 900; color: #d66a78;
+      font-family: Georgia, serif;
+    }
+
+    .sm-weekdays {
+      display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px;
+      margin-bottom: 3px;
+    }
+    .sm-weekdays span {
+      text-align: center; font-size: 0.56rem; font-weight: 700;
+      color: #b56576; background: #fbf0f2; padding: 2px 0; border-radius: 3px;
+    }
+
+    .sm-grid {
+      flex: 1; display: grid; grid-template-columns: repeat(7, 1fr);
+      grid-auto-rows: 1fr; gap: 2px; min-height: 0;
+    }
+    .sm-cell {
+      position: relative; border-radius: 3px; overflow: hidden;
+      background: #fafafa; border: 1px solid #f0f0f2;
+      display: flex; justify-content: flex-end; align-items: flex-start;
+      padding: 2px 3px;
+    }
+    .sm-cell.empty { background: transparent; border-color: transparent; }
+    .sm-cell-num {
+      position: relative; z-index: 2; font-size: 0.54rem; font-weight: 800;
+      color: #9e6b73; line-height: 1;
+    }
+    .sm-cell.has-photo { border: none; cursor: pointer; background: #222; }
+    .sm-cell.has-photo img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; display: block;
+    }
+    .sm-cell.has-photo .sm-cell-num {
+      color: #fff; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+    }
+
+    /* 하단 월 네비게이션 */
+    .book-bottom-controls {
+      padding: 0 20px calc(env(safe-area-inset-bottom, 16px) + 22px);
+      display: flex; align-items: center; justify-content: center; gap: 12px;
+    }
+
+    /* =========================================
+       모달 (표지 선택 시트 / 날짜 일기 미리보기)
+       ========================================= */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 200;
+      background: rgba(0, 0, 0, 0.78); backdrop-filter: blur(8px);
+      display: none; align-items: flex-end; justify-content: center;
+    }
+    .modal-backdrop.active { display: flex; }
+    .modal-backdrop.center { align-items: center; padding: 20px; }
+
+    .sheet-box {
+      width: 100%; max-width: 440px; max-height: 76vh;
+      background: #18181e; border-radius: 24px 24px 0 0;
+      border-top: 1px solid var(--border);
+      padding: 18px 16px calc(env(safe-area-inset-bottom, 16px) + 16px);
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .sheet-head {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.96rem; font-weight: 800;
+    }
+    .cover-picker-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+      overflow-y: auto; padding-bottom: 8px;
+    }
+    .picker-thumb {
+      aspect-ratio: 1; border-radius: 10px; overflow: hidden;
+      border: 2px solid transparent; cursor: pointer; position: relative;
+      background: #222;
+    }
+    .picker-thumb.selected { border-color: var(--year-accent); }
+    .picker-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .picker-date {
+      position: absolute; bottom: 4px; right: 5px; font-size: 0.6rem; font-weight: 700;
+      color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,0.9);
+    }
+
+    /* 날짜 상세 미리보기 카드 */
+    .day-preview-card {
+      width: 100%; max-width: 360px; background: #18181e;
+      border: 1px solid var(--border); border-radius: 22px; overflow: hidden;
+      box-shadow: 0 24px 50px rgba(0,0,0,0.7);
+    }
+    .day-preview-photos {
+      display: flex; overflow-x: auto; scroll-snap-type: x mandatory;
+      background: #0d0d10;
+    }
+    .day-preview-photos img {
+      flex: 0 0 100%; width: 100%; aspect-ratio: 1 / 1;
+      object-fit: cover; scroll-snap-align: start;
+    }
+    .day-preview-body { padding: 14px 16px 16px; }
+    .day-preview-meta {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.8rem; font-weight: 800; color: rgba(255,255,255,0.65);
+      margin-bottom: 8px;
+    }
+    .day-preview-text {
+      font-size: 0.9rem; line-height: 1.5; color: #f2f2f5; white-space: pre-wrap;
+      max-height: 140px; overflow-y: auto;
+    }
+  </style>
+</head>
+<body>
+<div id="app">
+  <!-- [화면 1] 곡선 회전 연도 책장 -->
+  <section id="screen-shelf" class="screen active" aria-label="연도별 책장">
+    <div class="top-bar">
+      <a href="./index.html" class="pill-btn" aria-label="일기장으로 돌아가기">
+        <i class="fa-solid fa-chevron-left"></i> 일기장
+      </a>
+      <button type="button" class="pill-btn" id="btn-shelf-cover" onclick="openCoverPicker(currentYear)">
+        <i class="fa-regular fa-image"></i> 표지
+      </button>
+    </div>
+
+    <div class="shelf-stage" id="shelf-stage"></div>
+
+    <div class="shelf-bottom-bar">
+      <span class="shelf-hint" id="shelf-hint">위아래로 돌려 연도 선택</span>
+      <button type="button" class="pill-btn" id="btn-shelf-open" onclick="openYearBook(currentYear)">
+        <i class="fa-solid fa-book-open"></i> 열기
+      </button>
+    </div>
+  </section>
+
+  <!-- [화면 2] 책 펼침 1~12월 사진 달력 -->
+  <section id="screen-book" class="screen" aria-label="연간 펼침 사진 달력">
+    <div class="top-bar">
+      <button type="button" class="pill-btn" onclick="closeYearBook()" aria-label="책장으로 돌아가기">
+        <i class="fa-solid fa-chevron-left"></i> 책장
+      </button>
+      <button type="button" class="pill-btn icon-btn" onclick="openCoverPicker(currentYear)" title="표지 사진 선택" aria-label="표지 사진 선택">
+        <i class="fa-regular fa-image"></i>
+      </button>
+    </div>
+
+    <div class="book-header-title" id="book-header-title">나의 2026</div>
+
+    <div class="spread-viewport" id="spread-viewport">
+      <div class="spread-track" id="spread-track"></div>
+    </div>
+
+    <div class="book-bottom-controls">
+      <button type="button" class="pill-btn icon-btn" id="btn-spread-prev" onclick="moveSpread(-1)" aria-label="이전 페이지">
+        <i class="fa-solid fa-chevron-left"></i>
+      </button>
+      <button type="button" class="pill-btn" id="btn-spread-label" onclick="jumpToSpread(0)">표지</button>
+      <button type="button" class="pill-btn icon-btn" id="btn-spread-next" onclick="moveSpread(1)" aria-label="다음 페이지">
+        <i class="fa-solid fa-chevron-right"></i>
+      </button>
+    </div>
+  </section>
+</div>
+
+<!-- [모달 1] 연도 표지 사진 선택 바텀 시트 -->
+<div class="modal-backdrop" id="cover-picker-modal" role="dialog" aria-modal="true" aria-label="표지 사진 선택" onclick="if (event.target === this) closeCoverPicker();">
+  <div class="sheet-box">
+    <div class="sheet-head">
+      <span id="cover-picker-title">2026년 표지 선택</span>
+      <div style="display: flex; gap: 6px; align-items: center;">
+        <button type="button" class="pill-btn" style="height: 32px; padding: 0 11px; font-size: 0.74rem;" onclick="resetYearCover()">기본값</button>
+        <button type="button" class="pill-btn icon-btn" style="width: 32px; height: 32px; font-size: 0.85rem;" onclick="closeCoverPicker()" aria-label="닫기">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+    </div>
+    <div class="cover-picker-grid" id="cover-picker-grid"></div>
+  </div>
+</div>
+
+<!-- [모달 2] 날짜 일기 상세 미리보기 -->
+<div class="modal-backdrop center" id="day-preview-modal" role="dialog" aria-modal="true" aria-label="일기 미리보기" onclick="if (event.target === this) closeDayPreview();">
+  <div class="day-preview-card">
+    <div style="position: relative;">
+      <div class="day-preview-photos" id="dp-photos"></div>
+      <span id="dp-photo-count" style="display:none; position:absolute; top:10px; right:10px; padding:3px 8px; border-radius:99px; background:rgba(0,0,0,0.62); color:#fff; font-size:0.68rem; font-weight:700;"></span>
+    </div>
+    <div class="day-preview-body">
+      <div class="day-preview-meta">
+        <span id="dp-date">2026. 01. 01</span>
+        <span id="dp-emojis"></span>
+      </div>
+      <div class="day-preview-text" id="dp-text"></div>
+      <div id="dp-tags" style="margin-top: 8px; font-size: 0.74rem; color: rgba(255,255,255,0.48);"></div>
+      <div style="display: flex; justify-content: space-between; gap: 8px; margin-top: 14px;">
+        <button type="button" class="pill-btn" id="dp-set-cover-btn" style="height: 34px; font-size: 0.75rem;" onclick="setPreviewPhotoAsCover()">
+          <i class="fa-regular fa-image"></i> 표지로 지정
+        </button>
+        <button type="button" class="pill-btn" style="height: 34px; font-size: 0.75rem;" onclick="closeDayPreview()">닫기</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // === 1. 유틸 · 상태 · 데이터 로드 ===
+  const $ = (id) => document.getElementById(id);
+  const escapeHtml = (str) => (str === null || str === undefined) ? '' : String(str)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  const haptic = (ms = 7) => {
+    try { if (typeof navigator.vibrate === 'function') navigator.vibrate(ms); } catch (_) {}
+  };
+
+  const YEAR_COLORS = {
+    2023: '#38b6ff',
+    2024: '#ffbe2e',
+    2025: '#ff473a',
+    2026: '#2ed55b'
+  };
+  const FALLBACK_COLORS = ['#38b6ff', '#ffbe2e', '#ff473a', '#2ed55b', '#a855f7', '#ff6b9d'];
+  const WEEKDAYS_KO = ['월', '화', '수', '목', '금', '토', '일'];
+  const DAY_LABELS = ['일', '월', '화', '수', '목', '금', '토'];
+  const STORAGE_DIARY = 'min_diaries';
+  const STORAGE_COVERS = 'min_flip_covers';
+
+  function getYearColor(yr) {
+    if (YEAR_COLORS[yr]) return YEAR_COLORS[yr];
+    return FALLBACK_COLORS[Math.abs(Number(yr)) % FALLBACK_COLORS.length];
+  }
+
+  function hexToRgba(hex, alpha) {
+    const clean = String(hex || '#2ed55b').replace('#', '');
+    const full = clean.length === 3 ? clean.split('').map(c => c + c).join('') : clean;
+    const n = parseInt(full, 16);
+    if (Number.isNaN(n)) return `rgba(46, 213, 91, ${alpha})`;
+    return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${alpha})`;
+  }
+
+  function loadJson(key) {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(key) || '{}');
+      return (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) ? parsed : {};
+    } catch (_) {
+      return {};
+    }
+  }
+
+  let diaryStore = loadJson(STORAGE_DIARY);
+  let coverMap = loadJson(STORAGE_COVERS);
+
+  function saveCoverMap() {
+    try { localStorage.setItem(STORAGE_COVERS, JSON.stringify(coverMap)); } catch (_) {}
+  }
+
+  const getBadges = (entry) => entry ? (Array.isArray(entry.badges) ? entry.badges : (entry.withWho ? [entry.withWho] : [])) : [];
+  const getEmojis = (entry) => entry ? (Array.isArray(entry.emojis) ? entry.emojis : (entry.emoji ? [entry.emoji] : [])) : [];
+  const getPhotos = (entry) => (entry && Array.isArray(entry.photos)) ? entry.photos.filter(Boolean) : [];
+
+  function getYearStats(yr) {
+    const prefix = `${yr}-`;
+    let photoDays = 0;
+    let totalPhotos = 0;
+    const dates = Object.keys(diaryStore).filter(d => d.startsWith(prefix)).sort();
+    dates.forEach(d => {
+      const photos = getPhotos(diaryStore[d]);
+      if (photos.length) {
+        photoDays++;
+        totalPhotos += photos.length;
+      }
+    });
+    return { photoDays, totalPhotos };
+  }
+
+  function getYearPhotos(yr, newestFirst = true) {
+    const prefix = `${yr}-`;
+    const list = [];
+    const dates = Object.keys(diaryStore).filter(d => d.startsWith(prefix)).sort();
+    if (newestFirst) dates.reverse();
+    dates.forEach(d => {
+      getPhotos(diaryStore[d]).forEach(src => list.push({ dateStr: d, src }));
+    });
+    return list;
+  }
+
+  function getYearCover(yr) {
+    const saved = coverMap[String(yr)];
+    if (saved) return saved;
+    const prefix = `${yr}-`;
+    const dates = Object.keys(diaryStore).filter(d => d.startsWith(prefix)).sort().reverse();
+    for (const d of dates) {
+      const entry = diaryStore[d];
+      const photos = getPhotos(entry);
+      if (entry && entry.favorite && photos.length) return photos[0];
+    }
+    for (const d of dates) {
+      const photos = getPhotos(diaryStore[d]);
+      if (photos.length) return photos[0];
+    }
+    return '';
+  }
+
+  // 전역 상태
+  let yearsList = [];
+  let shelfIndex = 0;
+  let currentYear = new Date().getFullYear();
+  let currentSpread = 0; // 0 = 표지, 1~12 = 1~12월
+  let pickerYear = currentYear;
+  let previewDateStr = '';
+  let previewPhotos = [];
+  let previewPhotoIdx = 0;
+
+  let shelfDidDrag = false;
+  let spreadDragging = false;
+  let spreadDidDrag = false;
+
+  // === 2. [화면 1] 곡선 회전 연도 책장 ===
+  function initShelf() {
+    const nowY = new Date().getFullYear();
+    const yearSet = new Set([nowY - 2, nowY - 1, nowY]);
+    Object.keys(diaryStore).forEach(k => {
+      if (/^\d{4}-\d{2}-\d{2}$/.test(k)) yearSet.add(Number(k.slice(0, 4)));
+    });
+    yearsList = Array.from(yearSet).sort((a, b) => a - b); // 위(과거) -> 아래(최신)
+    shelfIndex = Math.max(0, yearsList.indexOf(nowY));
+    currentYear = yearsList[shelfIndex];
+    renderShelf();
+  }
+
+  function renderShelf() {
+    const stage = $('shelf-stage');
+    stage.innerHTML = '';
+
+    yearsList.forEach((yr, idx) => {
+      const color = getYearColor(yr);
+      const cover = getYearCover(yr);
+      const { photoDays, totalPhotos } = getYearStats(yr);
+
+      // 왼쪽 연도 라벨
+      const yearEl = document.createElement('div');
+      yearEl.className = 'shelf-year-item';
+      yearEl.dataset.idx = String(idx);
+      yearEl.innerHTML = `<span class="shelf-year-arrow"><i class="fa-solid fa-play"></i></span><span>${yr}</span>`;
+      yearEl.addEventListener('click', () => {
+        if (shelfDidDrag) return;
+        if (idx === shelfIndex) {
+          openYearBook(yr);
+        } else {
+          haptic(6);
+          snapShelf(idx);
+        }
+      });
+
+      // 오른쪽 책 카드
+      const bookEl = document.createElement('div');
+      bookEl.className = 'shelf-book-card';
+      bookEl.dataset.idx = String(idx);
+      bookEl.style.setProperty('--book-color', color);
+      bookEl.innerHTML = `
+        <div class="book-pages-edge"></div>
+        <div class="book-color-edge"></div>
+        <div class="book-front">
+          ${cover
+            ? `<img src="${escapeHtml(cover)}" loading="lazy" decoding="async" alt="${yr}년 표지">`
+            : `<div class="book-front-empty"><i class="fa-regular fa-images" style="font-size:1.5rem;"></i><span>사진 없음</span></div>`
+          }
+          <div class="book-front-year">${yr}</div>
+          <div class="book-front-badge">${totalPhotos}장</div>
+        </div>
+      `;
+      bookEl.addEventListener('click', () => {
+        if (shelfDidDrag) return;
+        if (idx === shelfIndex) {
+          openYearBook(yr);
+        } else {
+          haptic(6);
+          snapShelf(idx);
+        }
+      });
+
+      stage.appendChild(yearEl);
+      stage.appendChild(bookEl);
+      void photoDays;
+    });
+
+    applyShelfLayout(shelfIndex, true);
+  }
+
+  function applyShelfLayout(pos, animate) {
+    const yearItems = document.querySelectorAll('#shelf-stage .shelf-year-item');
+    const bookItems = document.querySelectorAll('#shelf-stage .shelf-book-card');
+    const compact = window.innerHeight < 700;
+    const bookStepY = compact ? 242 : 268;
+    const yearStepY = compact ? 156 : 178;
+
+    yearsList.forEach((_, idx) => {
+      const d = idx - pos;
+      const absD = Math.abs(d);
+      const angle = Math.max(-44, Math.min(44, d * 21));
+
+      const yEl = yearItems[idx];
+      const bEl = bookItems[idx];
+      if (yEl) {
+        const yTx = -12 * d * d;
+        const yTy = d * yearStepY;
+        yEl.style.transition = animate ? '' : 'none';
+        yEl.style.transform = `translate3d(${yTx.toFixed(1)}px, calc(-50% + ${yTy.toFixed(1)}px), 0) rotate(${angle.toFixed(2)}deg)`;
+        yEl.style.opacity = absD > 2.4 ? '0' : String(Math.max(0.18, 1 - absD * 0.42));
+        yEl.classList.toggle('active', absD < 0.45);
+        yEl.style.pointerEvents = absD > 2.2 ? 'none' : 'auto';
+      }
+      if (bEl) {
+        const bTx = -22 * d * d;
+        const bTy = d * bookStepY;
+        const scale = Math.max(0.84, 1 - absD * 0.06);
+        bEl.style.transition = animate ? '' : 'none';
+        bEl.style.transform = `translate3d(${bTx.toFixed(1)}px, calc(-50% + ${bTy.toFixed(1)}px), 0) rotate(${angle.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+        bEl.style.opacity = absD > 2.2 ? '0' : String(Math.max(0.22, 1 - absD * 0.28));
+        bEl.style.zIndex = String(100 - Math.round(absD * 10));
+        bEl.style.filter = absD < 0.45 ? 'none' : `brightness(${Math.max(0.65, 1 - absD * 0.16).toFixed(2)})`;
+        bEl.style.pointerEvents = absD > 2.0 ? 'none' : 'auto';
+      }
+    });
+
+    const snapped = Math.max(0, Math.min(yearsList.length - 1, Math.round(pos)));
+    const yr = yearsList[snapped];
+    if (yr !== undefined) {
+      const { photoDays, totalPhotos } = getYearStats(yr);
+      $('shelf-hint').textContent = totalPhotos > 0
+        ? `${yr}년 · ${photoDays}일 기록 · 사진 ${totalPhotos}장`
+        : `${yr}년 · 위아래로 돌려 연도 선택`;
+    }
+  }
+
+  function snapShelf(idx) {
+    shelfIndex = Math.max(0, Math.min(yearsList.length - 1, idx));
+    currentYear = yearsList[shelfIndex];
+    applyShelfLayout(shelfIndex, true);
+  }
+
+  // 책장 터치/마우스 세로 드래그 + 휠 지원
+  (function initShelfControls() {
+    const stage = $('shelf-stage');
+    let dragging = false;
+    let startY = 0;
+    let startPos = 0;
+    let currentPos = 0;
+    let wheelLock = false;
+
+    const onStart = (y) => {
+      dragging = true;
+      shelfDidDrag = false;
+      startY = y;
+      startPos = shelfIndex;
+      currentPos = shelfIndex;
+    };
+    const onMove = (y) => {
+      if (!dragging) return;
+      const dy = y - startY;
+      if (Math.abs(dy) > 8) shelfDidDrag = true;
+      const maxIdx = Math.max(0, yearsList.length - 1);
+      currentPos = Math.max(-0.35, Math.min(maxIdx + 0.35, startPos - dy / 190));
+      applyShelfLayout(currentPos, false);
+    };
+    const onEnd = () => {
+      if (!dragging) return;
+      dragging = false;
+      const target = Math.max(0, Math.min(yearsList.length - 1, Math.round(currentPos)));
+      if (target !== shelfIndex) haptic(6);
+      snapShelf(target);
+      setTimeout(() => { shelfDidDrag = false; }, 40);
+    };
+
+    stage.addEventListener('touchstart', (e) => {
+      if (e.touches.length === 1) onStart(e.touches[0].clientY);
+    }, { passive: true });
+    stage.addEventListener('touchmove', (e) => {
+      if (dragging && e.touches.length === 1) {
+        onMove(e.touches[0].clientY);
+        e.preventDefault();
+      }
+    }, { passive: false });
+    stage.addEventListener('touchend', onEnd, { passive: true });
+    stage.addEventListener('touchcancel', onEnd, { passive: true });
+
+    stage.addEventListener('mousedown', (e) => {
+      if (e.button !== 0) return;
+      onStart(e.clientY);
+    });
+    window.addEventListener('mousemove', (e) => { if (dragging) onMove(e.clientY); });
+    window.addEventListener('mouseup', () => { if (dragging) onEnd(); });
+
+    stage.addEventListener('wheel', (e) => {
+      if (!$('screen-shelf').classList.contains('active')) return;
+      e.preventDefault();
+      if (wheelLock || Math.abs(e.deltaY) < 12) return;
+      wheelLock = true;
+      const next = shelfIndex + (e.deltaY > 0 ? 1 : -1);
+      if (next >= 0 && next < yearsList.length) {
+        haptic(5);
+        snapShelf(next);
+      }
+      setTimeout(() => { wheelLock = false; }, 220);
+    }, { passive: false });
+  })();
+
+  // === 3. [화면 2] 책 펼침 1~12월 사진 달력 ===
+  function applyYearTheme(yr) {
+    const color = getYearColor(yr);
+    document.documentElement.style.setProperty('--year-accent', color);
+    const screen = $('screen-book');
+    screen.style.setProperty('--year-accent', color);
+    screen.style.setProperty('--year-glow', hexToRgba(color, 0.34));
+  }
+
+  function openYearBook(yr) {
+    haptic(9);
+    currentYear = yr;
+    applyYearTheme(yr);
+    $('book-header-title').textContent = `나의 ${yr}`;
+    buildYearSpreads(yr);
+    currentSpread = 0;
+
+    $('screen-shelf').classList.remove('active');
+    $('screen-book').classList.add('active');
+    updateSpreadUI(false);
+    requestAnimationFrame(() => updateSpreadUI(false));
+  }
+
+  function closeYearBook() {
+    haptic(6);
+    $('screen-book').classList.remove('active');
+    $('screen-shelf').classList.add('active');
+    applyShelfLayout(shelfIndex, false);
+  }
+
+  function buildYearSpreads(yr) {
+    const track = $('spread-track');
+    track.style.width = '100%';
+    track.style.flexShrink = '0';
+
+    const { photoDays, totalPhotos } = getYearStats(yr);
+    const coverSlide = `
+      <div class="spread-slide" data-spread="0">
+        <div class="spread-card spread-cover">
+          <div class="spread-cover-year">${yr}</div>
+          <div class="spread-cover-sub">${photoDays}일의 기록 · 사진 ${totalPhotos}장</div>
+        </div>
+      </div>
+    `;
+
+    const monthSlides = [];
+    for (let m = 0; m < 12; m++) {
+      const mNum = m + 1;
+      const mPad = String(mNum).padStart(2, '0');
+      const mPrefix = `${yr}-${mPad}`;
+      const firstDow = (new Date(yr, m, 1).getDay() + 6) % 7; // 월요일 시작
+      const daysInMonth = new Date(yr, m + 1, 0).getDate();
+
+      let cells = '';
+      for (let i = 0; i < firstDow; i++) {
+        cells += `<div class="sm-cell empty"></div>`;
+      }
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dStr = `${mPrefix}-${String(d).padStart(2, '0')}`;
+        const photos = getPhotos(diaryStore[dStr]);
+        if (photos.length) {
+          cells += `
+            <div class="sm-cell has-photo" data-date="${dStr}" role="button" tabindex="0" aria-label="${mNum}월 ${d}일 기록 보기">
+              <img src="${escapeHtml(photos[0])}" loading="lazy" decoding="async" alt="${mNum}월 ${d}일">
+              <span class="sm-cell-num">${d}</span>
+            </div>
+          `;
+        } else {
+          cells += `<div class="sm-cell"><span class="sm-cell-num">${d}</span></div>`;
+        }
+      }
+
+      const miniMonths = Array.from({ length: 12 }, (_, idx) => {
+        const mm = idx + 1;
+        return `<span class="${mm === mNum ? 'now' : ''}">${mm}</span>`;
+      }).join('');
+
+      monthSlides.push(`
+        <div class="spread-slide" data-spread="${mNum}">
+          <div class="spread-card spread-month">
+            <div class="sm-head">
+              <div class="sm-title-left">
+                <span class="sm-month-ko">${mNum}월</span>
+                <span class="sm-year-num">${yr}</span>
+              </div>
+              <div class="sm-mini-months">${miniMonths}</div>
+              <div class="sm-month-num">${mPad}</div>
+            </div>
+            <div class="sm-weekdays">${WEEKDAYS_KO.map(w => `<span>${w}</span>`).join('')}</div>
+            <div class="sm-grid">${cells}</div>
+          </div>
+        </div>
+      `);
+    }
+
+    track.innerHTML = coverSlide + monthSlides.join('');
+
+    track.querySelectorAll('.sm-cell.has-photo').forEach(cell => {
+      cell.addEventListener('click', () => {
+        if (spreadDidDrag) return;
+        openDayPreview(cell.dataset.date);
+      });
+    });
+  }
+
+  function updateSpreadUI(animate = true, extraDx = 0) {
+    const viewport = $('spread-viewport');
+    const track = $('spread-track');
+    const slides = track.querySelectorAll('.spread-slide');
+    const vw = viewport.clientWidth || 390;
+    const baseTx = (0.05 - 0.90 * currentSpread) * vw;
+
+    track.classList.toggle('is-dragging', !animate);
+    track.style.transform = `translate3d(${(baseTx + extraDx).toFixed(1)}px, 0, 0)`;
+
+    slides.forEach((el, idx) => {
+      el.classList.toggle('active', idx === currentSpread);
+    });
+
+    $('btn-spread-prev').disabled = currentSpread <= 0;
+    $('btn-spread-next').disabled = currentSpread >= 12;
+    $('btn-spread-label').textContent = currentSpread === 0 ? '표지' : `${currentSpread}월`;
+  }
+
+  function moveSpread(delta) {
+    const next = Math.max(0, Math.min(12, currentSpread + delta));
+    if (next === currentSpread) {
+      updateSpreadUI(true, 0);
+      return;
+    }
+    haptic(6);
+    currentSpread = next;
+    updateSpreadUI(true, 0);
+  }
+
+  function jumpToSpread(idx) {
+    const next = Math.max(0, Math.min(12, idx));
+    if (next !== currentSpread) haptic(6);
+    currentSpread = next;
+    updateSpreadUI(true, 0);
+  }
+
+  // 펼침 달력 가로 스와이프 + 마우스 드래그
+  (function initSpreadSwipe() {
+    const vp = $('spread-viewport');
+    let sx = 0, sy = 0, dx = 0, axis = null;
+
+    const onStart = (x, y) => {
+      spreadDragging = true;
+      spreadDidDrag = false;
+      sx = x; sy = y; dx = 0; axis = null;
+    };
+    const onMove = (x, y, e) => {
+      if (!spreadDragging) return;
+      dx = x - sx;
+      const dy = y - sy;
+      if (!axis && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) {
+        axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+      }
+      if (axis === 'x') {
+        spreadDidDrag = true;
+        if (e && e.cancelable) e.preventDefault();
+        const atEdge = (currentSpread === 0 && dx > 0) || (currentSpread === 12 && dx < 0);
+        updateSpreadUI(false, atEdge ? dx * 0.28 : dx);
+      }
+    };
+    const onEnd = () => {
+      if (!spreadDragging) return;
+      spreadDragging = false;
+      if (axis === 'x') {
+        if (dx < -48 && currentSpread < 12) moveSpread(1);
+        else if (dx > 48 && currentSpread > 0) moveSpread(-1);
+        else updateSpreadUI(true, 0);
+      }
+      axis = null; dx = 0;
+      setTimeout(() => { spreadDidDrag = false; }, 40);
+    };
+
+    vp.addEventListener('touchstart', (e) => {
+      if (e.touches.length === 1) onStart(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: true });
+    vp.addEventListener('touchmove', (e) => {
+      if (spreadDragging && e.touches.length === 1) onMove(e.touches[0].clientX, e.touches[0].clientY, e);
+    }, { passive: false });
+    vp.addEventListener('touchend', onEnd, { passive: true });
+    vp.addEventListener('touchcancel', onEnd, { passive: true });
+
+    vp.addEventListener('mousedown', (e) => {
+      if (e.button !== 0) return;
+      onStart(e.clientX, e.clientY);
+    });
+    window.addEventListener('mousemove', (e) => { if (spreadDragging) onMove(e.clientX, e.clientY, e); });
+    window.addEventListener('mouseup', () => { if (spreadDragging) onEnd(); });
+  })();
+
+  // === 4. [모달 1] 연도 표지 사진 직접 선택 ===
+  function openCoverPicker(yr) {
+    haptic(7);
+    pickerYear = yr;
+    applyYearTheme(yr);
+    $('cover-picker-title').textContent = `${yr}년 표지 선택`;
+
+    const grid = $('cover-picker-grid');
+    const photos = getYearPhotos(yr, true);
+    const activeCover = getYearCover(yr);
+
+    if (!photos.length) {
+      grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:36px 10px; color:rgba(255,255,255,0.45); font-size:0.84rem;">${yr}년에 등록된 사진이 없습니다.</div>`;
+    } else {
+      grid.innerHTML = photos.map(item => {
+        const isSel = item.src === activeCover;
+        const shortDate = item.dateStr.slice(5).replace('-', '.');
+        return `
+          <div class="picker-thumb ${isSel ? 'selected' : ''}" data-src="${escapeHtml(item.src)}">
+            <img src="${escapeHtml(item.src)}" loading="lazy" decoding="async" alt="${shortDate}">
+            <span class="picker-date">${shortDate}</span>
+          </div>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.picker-thumb').forEach(el => {
+        el.addEventListener('click', () => {
+          haptic(9);
+          coverMap[String(pickerYear)] = el.dataset.src;
+          saveCoverMap();
+          renderShelf();
+          closeCoverPicker();
+        });
+      });
+    }
+
+    $('cover-picker-modal').classList.add('active');
+  }
+
+  function resetYearCover() {
+    haptic(6);
+    delete coverMap[String(pickerYear)];
+    saveCoverMap();
+    renderShelf();
+    closeCoverPicker();
+  }
+
+  function closeCoverPicker() {
+    $('cover-picker-modal').classList.remove('active');
+  }
+
+  // === 5. [모달 2] 날짜 일기 상세 미리보기 ===
+  function openDayPreview(dStr) {
+    const entry = diaryStore[dStr];
+    if (!entry) return;
+    haptic(7);
+
+    previewDateStr = dStr;
+    previewPhotos = getPhotos(entry);
+    previewPhotoIdx = 0;
+
+    const photoWrap = $('dp-photos');
+    photoWrap.innerHTML = previewPhotos.map(src => `<img src="${escapeHtml(src)}" decoding="async" alt="${dStr}">`).join('');
+    photoWrap.scrollLeft = 0;
+
+    const countEl = $('dp-photo-count');
+    if (previewPhotos.length > 1) {
+      countEl.style.display = 'inline-block';
+      countEl.textContent = `1 / ${previewPhotos.length}`;
+    } else {
+      countEl.style.display = 'none';
+    }
+
+    const [yy, mm, dd] = dStr.split('-').map(Number);
+    const dayName = DAY_LABELS[new Date(yy, mm - 1, dd).getDay()];
+    $('dp-date').textContent = `${yy}. ${String(mm).padStart(2, '0')}. ${String(dd).padStart(2, '0')} (${dayName})`;
+    $('dp-emojis').textContent = getEmojis(entry).join(' ');
+    $('dp-text').textContent = (entry.text || '').trim() || '작성된 일기 내용이 없습니다.';
+    const tags = getBadges(entry).map(b => `#${b}`).join(' ');
+    $('dp-tags').textContent = tags;
+    $('dp-tags').style.display = tags ? 'block' : 'none';
+    $('dp-set-cover-btn').innerHTML = `<i class="fa-regular fa-image"></i> 표지로 지정`;
+
+    $('day-preview-modal').classList.add('active');
+  }
+
+  $('dp-photos').addEventListener('scroll', function () {
+    if (!previewPhotos.length || !this.clientWidth) return;
+    const idx = Math.max(0, Math.min(previewPhotos.length - 1, Math.round(this.scrollLeft / this.clientWidth)));
+    if (idx !== previewPhotoIdx) {
+      previewPhotoIdx = idx;
+      $('dp-photo-count').textContent = `${idx + 1} / ${previewPhotos.length}`;
+    }
+  }, { passive: true });
+
+  function setPreviewPhotoAsCover() {
+    const src = previewPhotos[previewPhotoIdx];
+    if (!src || !previewDateStr) return;
+    haptic(9);
+    const yr = previewDateStr.slice(0, 4);
+    coverMap[yr] = src;
+    saveCoverMap();
+    renderShelf();
+    const btn = $('dp-set-cover-btn');
+    btn.innerHTML = `<i class="fa-solid fa-check"></i> 표지 저장됨`;
+    setTimeout(() => { btn.innerHTML = `<i class="fa-regular fa-image"></i> 표지로 지정`; }, 1100);
+  }
+
+  function closeDayPreview() {
+    $('day-preview-modal').classList.remove('active');
+  }
+
+  // === 6. 키보드 · 리사이즈 대응 & 초기 실행 ===
+  window.addEventListener('resize', () => {
+    if ($('screen-book').classList.contains('active')) updateSpreadUI(false);
+    else applyShelfLayout(shelfIndex, false);
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if ($('day-preview-modal').classList.contains('active')) return closeDayPreview();
+      if ($('cover-picker-modal').classList.contains('active')) return closeCoverPicker();
+      if ($('screen-book').classList.contains('active')) return closeYearBook();
+      return;
+    }
+    if ($('day-preview-modal').classList.contains('active') || $('cover-picker-modal').classList.contains('active')) return;
+    if ($('screen-book').classList.contains('active')) {
+      if (e.key === 'ArrowRight') moveSpread(1);
+      else if (e.key === 'ArrowLeft') moveSpread(-1);
+    } else if ($('screen-shelf').classList.contains('active')) {
+      if (e.key === 'ArrowDown' && shelfIndex < yearsList.length - 1) snapShelf(shelfIndex + 1);
+      else if (e.key === 'ArrowUp' && shelfIndex > 0) snapShelf(shelfIndex - 1);
+      else if (e.key === 'Enter') openYearBook(currentYear);
+    }
+  });
+
+  initShelf();
+</script>
+</body>
+</html>

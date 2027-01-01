@@ -1112,9 +1112,6 @@
         <button class="overview-mode-btn" id="ov-btn-collage" role="tab" aria-selected="false" onclick="switchOverviewMode('collage')">월간 콜라주</button>
         <button class="overview-mode-btn" id="ov-btn-year" role="tab" aria-selected="false" onclick="switchOverviewMode('year')">연간 365</button>
       </div>
-      <div style="display:flex;justify-content:flex-end;margin:8px 0 10px;">
-  <a href="./flipbook.html" style="display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:99px;background:var(--card-bg,#1c1c23);color:var(--text-main,#fff);border:1px solid var(--border-subtle,rgba(255,255,255,0.12));text-decoration:none;font-size:0.82rem;font-weight:700;"><i class="fa-solid fa-book-open"></i> 연간 결산 책장</a>
-</div>
 
       <div id="ov-panel-week">
         <div class="week-nav-bar">
@@ -1187,7 +1184,17 @@
           <div class="week-nav-title" id="year-nav-title">2026년</div>
           <button class="week-nav-btn" onclick="shiftYearInOverview(1)" aria-label="다음 연도"><i class="fa-solid fa-chevron-right"></i></button>
         </div>
-
+<a href="./flipbook.html" id="yearbook-banner-link" class="recap-section-card" style="flex-direction:row; align-items:center; gap:14px; padding:14px 16px; text-decoration:none; color:var(--text-main);">
+          <div id="yearbook-banner-thumb" style="width:52px; height:64px; border-radius:10px; background:var(--card-inner); border:1px solid var(--border-subtle); overflow:hidden; flex-shrink:0; display:flex; align-items:center; justify-content:center; color:var(--text-sub); font-size:1.15rem;">
+            <i class="fa-solid fa-book-open"></i>
+          </div>
+          <div style="flex:1; min-width:0; display:flex; flex-direction:column; gap:3px;">
+            <span style="font-size:0.68rem; font-weight:800; color:var(--accent-blue); letter-spacing:0.5px;">PHOTO YEARBOOK</span>
+            <span id="yearbook-banner-title" style="font-size:0.96rem; font-weight:800; color:var(--text-main);">포토 연감</span>
+            <span id="yearbook-banner-sub" style="font-size:0.74rem; color:var(--text-sub);">기록 0일 · 사진 0장</span>
+          </div>
+          <i class="fa-solid fa-chevron-right" style="font-size:0.8rem; color:var(--text-sub); flex-shrink:0;"></i>
+        </a>
         <div class="recap-section-card" id="yearly-recap-card">
           <div class="recap-header-row">
             <div class="recap-title">
@@ -1219,6 +1226,38 @@
           <div class="recap-rank-group">
             <div class="recap-rank-label">최다 무드 이모지</div>
             <div class="recap-pill-row" id="year-recap-top-emojis"></div>
+            // 포토 연감 배너 갱신 (min_flip_covers: 문자열 또는 { url, pos } 호환)
+    const ybLink = $('yearbook-banner-link');
+    if (ybLink) {
+      ybLink.href = `./flipbook.html?year=${y}`;
+      $('yearbook-banner-title').innerText = `${y}년 포토 연감`;
+      $('yearbook-banner-sub').innerText = `기록 ${yearEntries.length}일 · 사진 ${totalYearPhotos}장`;
+      const savedCovers = safeGetLocal('min_flip_covers', {});
+      const rawCover = (savedCovers && typeof savedCovers === 'object' && !Array.isArray(savedCovers)) ? savedCovers[String(y)] : null;
+      let coverUrl = '';
+      let coverPos = 'center center';
+      if (typeof rawCover === 'string') {
+        coverUrl = rawCover;
+      } else if (rawCover && typeof rawCover === 'object' && rawCover.url) {
+        coverUrl = String(rawCover.url);
+        coverPos = String(rawCover.pos || 'center center');
+      }
+      const safePos = /^[a-z0-9%\s.-]+$/i.test(coverPos) ? coverPos : 'center center';
+      if (!coverUrl) {
+        const revDates = [...yearEntries].reverse();
+        const favDate = revDates.find(d => diaryStore[d] && diaryStore[d].favorite && Array.isArray(diaryStore[d].photos) && diaryStore[d].photos.length > 0);
+        const photoDate = favDate || revDates.find(d => diaryStore[d] && Array.isArray(diaryStore[d].photos) && diaryStore[d].photos.length > 0);
+        if (photoDate) coverUrl = diaryStore[photoDate].photos[0];
+      }
+      const thumbEl = $('yearbook-banner-thumb');
+      if (coverUrl) {
+        thumbEl.innerHTML = `<img src="${escapeHtml(coverUrl)}" loading="lazy" decoding="async" style="width:100%; height:100%; object-fit:cover; object-position:${escapeHtml(safePos)}; display:block;" alt="${y}년 표지">`;
+        const cImg = thumbEl.querySelector('img');
+        if (cImg) cImg.onerror = () => { thumbEl.innerHTML = `<i class="fa-solid fa-book-open"></i>`; };
+      } else {
+        thumbEl.innerHTML = `<i class="fa-solid fa-book-open"></i>`;
+      }
+    }
           </div>
         </div>
 
